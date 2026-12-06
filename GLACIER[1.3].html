@@ -1,0 +1,2346 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="haven">
+  <title>हिमनद के कार्य एवं स्थलाकृतियाँ — कक्षा 10 भूगोल (WBBSE अध्याय 1.3)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600&family=Hanken+Grotesk:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Haven style tokens */
+      --background: #f5f6f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #e3ebe2;
+      --surface-container-high: #dbe2dd;
+
+      --on-surface: #23272a;
+      --on-surface-variant: #5c6468;
+
+      --outline: #c9d0cc;
+      --outline-variant: #dde2df;
+
+      --primary: #3c5a6e;
+      --on-primary: #ffffff;
+      --primary-container: #e2e9ee;
+      --on-primary-container: #2a4152;
+      --secondary: #4f6b53;
+      --tertiary: #5f7c63;
+      --error: #a63d32;
+      --on-error: #ffffff;
+
+      /* Semantic & extra soft tokens harmonized with Haven */
+      --positive: #3f6a49;
+      --positive-container: #e3ebe2;
+      --warning: #8c6223;
+      --warning-container: #f4ece0;
+      --error-container: #f5e6e4;
+      --focus: #3c5a6e;
+
+      /* Data series */
+      --data-1: #3c5a6e;
+      --data-2: #5f7c63;
+      --data-3: #a8694a;
+      --data-4: #8a7a68;
+      --data-context: #c3cac6;
+
+      /* Diagram surface accents */
+      --diagram-sky: #eef3f6;
+      --diagram-ice: #d7e5ee;
+      --diagram-rock: #e6e4e0;
+      --diagram-rock-stroke: #8a867e;
+      --diagram-water: #8eb3c9;
+
+      /* Fonts (Devanagari first for Hindi legibility) */
+      --font-headline: 'Noto Sans Devanagari', 'Outfit', sans-serif;
+      --font-body: 'Noto Sans Devanagari', 'Hanken Grotesk', sans-serif;
+      --font-label: 'Noto Sans Devanagari', 'Outfit', sans-serif;
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.5rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-control: 1px solid var(--outline);
+      --elevation: none;
+
+      /* Narrative type scale */
+      --display-size: clamp(2rem, 1.35rem + 2.4vw, 3.1rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.1rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.85rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    .headline {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      line-height: 1.22;
+      letter-spacing: 0;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .headline strong { font-weight: 600; }
+
+    .display-title {
+      font-size: var(--display-size);
+      margin-top: var(--space-xs);
+    }
+    .section-title {
+      font-size: var(--headline-size);
+      margin-bottom: var(--space-sm);
+    }
+    .subhead {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      line-height: 1.35;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0;
+      text-transform: none;
+      color: var(--on-surface-variant);
+      display: inline-block;
+    }
+    .caption-sage {
+      font-family: var(--font-body);
+      font-weight: 500;
+      color: var(--secondary);
+      margin: var(--space-xs) 0 0 0;
+    }
+    .measure {
+      max-width: 65ch;
+      margin: 0;
+    }
+
+    /* Hairline panels */
+    .panel {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--elevation);
+      padding: var(--space-lg);
+    }
+    .panel-sage {
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    /* Section divider */
+    .section + .section {
+      border-top: var(--hairline);
+      padding-top: var(--space-xl);
+    }
+
+    /* Header & navigation */
+    .hero-header {
+      padding-top: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-lg);
+    }
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-lg);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+    .quick-nav a {
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      padding: var(--space-xs) 0;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      border-bottom: 2px solid transparent;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quick-nav a:hover, .quick-nav a:focus-visible {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    /* Progress bar */
+    .progress-strip {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .progress-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .progress-fill--sage { background: var(--secondary); }
+    .progress-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 500;
+      background: var(--background);
+      color: var(--on-surface-variant);
+      border: var(--hairline);
+    }
+    .status-pill--done {
+      background: var(--surface-container);
+      color: var(--secondary);
+      border-color: var(--outline);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 500;
+      cursor: pointer;
+      border: var(--hairline-control);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover { background: var(--surface-container-high); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn--primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn--primary:hover { background: var(--on-primary-container); }
+    .btn--done {
+      background: var(--surface-container);
+      color: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn--sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+    }
+
+    /* Overview Asymmetric Grid */
+    .overview-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.75rem);
+      font-weight: 600;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+      margin: var(--space-xs) 0;
+    }
+
+    /* Concept sections */
+    .concept-list {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .concept-card {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .concept-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+    }
+    .concept-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .concept-points {
+      margin: var(--space-sm) 0 0 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .formula-box {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.95rem;
+      margin-top: var(--space-sm);
+    }
+    .example-box {
+      margin-top: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      font-size: 0.95rem;
+    }
+    .mistake-box {
+      border-left: 3px solid var(--error);
+      background: var(--error-container);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      font-size: 0.95rem;
+    }
+    .mistake-title {
+      font-weight: 600;
+      color: var(--error);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Diagram frames */
+    .diagram-box {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+    }
+    .diagram-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .diagram-caption {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0 0;
+    }
+
+    /* Flashcards */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .filter-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .flashcard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .flashcard {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: space-between;
+      min-height: 196px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .flashcard--flipped {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .flashcard-front-term {
+      font-family: var(--font-headline);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0;
+    }
+    .flashcard-back-def {
+      font-size: 0.95rem;
+      color: var(--on-primary-container);
+      margin: var(--space-xs) 0;
+    }
+    .flashcard-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+
+    /* Calculator / Simulator */
+    .calc-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .control-group {
+      display: grid;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .control-label {
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+    }
+    .slider-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 92px;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      min-height: 44px;
+      cursor: pointer;
+    }
+    input[type="number"] {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--hairline-control);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .output-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .output-tile {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .output-val {
+      font-family: var(--font-headline);
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Quiz */
+    .quiz-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .quiz-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quiz-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .quiz-opt {
+      text-align: left;
+      justify-content: flex-start;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      background: var(--background);
+    }
+    .quiz-opt--correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 600;
+    }
+    .quiz-opt--wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .quiz-feedback {
+      font-size: 0.92rem;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--background);
+      border: var(--hairline);
+    }
+
+    /* Exam Revision Tracker */
+    .tracker-top-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+    .countdown-unit {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      text-align: center;
+    }
+    .countdown-num {
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+      display: block;
+    }
+
+    .theme-progress-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .theme-bar-card {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .checklist-group {
+      margin-top: var(--space-md);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container-low);
+      overflow: hidden;
+    }
+    .checklist-group-head {
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border-bottom: var(--hairline);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .topic-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-sm);
+      align-items: center;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+    }
+    .topic-row:last-child { border-bottom: 0; }
+    .topic-check-label {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      cursor: pointer;
+      min-height: 44px;
+    }
+    .topic-check-label input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .conf-group {
+      display: inline-flex;
+      gap: var(--space-xs);
+      flex-wrap: wrap;
+    }
+    .conf-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: var(--hairline-control);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      cursor: pointer;
+    }
+    .conf-btn--weak[aria-pressed="true"] {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+      font-weight: 600;
+    }
+    .conf-btn--okay[aria-pressed="true"] {
+      background: var(--warning-container);
+      border-color: var(--warning);
+      color: var(--warning);
+      font-weight: 600;
+    }
+    .conf-btn--strong[aria-pressed="true"] {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 600;
+    }
+
+    /* Focus list & Timetable */
+    .focus-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+      gap: var(--space-lg);
+      align-items: start;
+      margin-top: var(--space-lg);
+    }
+    .focus-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) 0;
+      border-bottom: var(--hairline);
+    }
+    .focus-item:last-child { border-bottom: 0; }
+
+    .timetable-table-wrap {
+      overflow-x: auto;
+      margin-top: var(--space-sm);
+    }
+    table.timetable {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    table.timetable th {
+      text-align: left;
+      padding: var(--space-sm);
+      border-bottom: 2px solid var(--outline);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+      font-size: var(--label-size);
+    }
+    table.timetable td {
+      padding: var(--space-sm);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+    table.timetable tr.final-3-row {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    table.timetable tr.exam-day-row {
+      background: var(--surface-container);
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    footer {
+      border-top: var(--hairline);
+      padding: var(--space-lg) 0 var(--space-xl) 0;
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+    }
+
+    /* Responsive mobile */
+    @media (max-width: 780px) {
+      .overview-layout,
+      .concept-grid,
+      .calc-layout,
+      .tracker-top-grid,
+      .focus-grid {
+        grid-template-columns: 1fr;
+      }
+      .quiz-options {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .panel { padding: var(--space-md); }
+      .kpi-grid, .output-grid { grid-template-columns: 1fr; }
+      .countdown-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .topic-row { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- Header -->
+    <header class="hero-header">
+      <span class="label">कक्षा 10 भूगोल (WBBSE) · अध्याय 1.3 · बहिर्जात प्रक्रियाएँ</span>
+      <h1 class="headline display-title">हिमनद के कार्य और <strong>नदी घाटी से हिमनद स्थलाकृतियाँ</strong></h1>
+      <p class="caption-sage">अपरदन, निक्षेपण, इंटरैक्टिव आरेख, अभ्यास प्रश्न और माध्यमिक परीक्षा 2027 पुनरावृत्ति ट्रैकर</p>
+
+      <nav class="quick-nav" aria-label="अध्याय अनुभाग नेविगेशन">
+        <a href="#overview">अध्याय परिचय</a>
+        <a href="#concepts">मुख्य अवधारणाएँ (6 भाग)</a>
+        <a href="#flashcards">फ्लैशकार्ड्स (16)</a>
+        <a href="#simulator">अपरदन सिम्युलेटर</a>
+        <a href="#quiz">अभ्यास क्विज़ (20)</a>
+        <a href="#tracker">परीक्षा ट्रैकर (2027)</a>
+      </nav>
+    </header>
+
+    <!-- Section Completion Progress Bar -->
+    <section class="panel progress-strip" aria-label="अध्याय पूर्णता प्रगति">
+      <div class="progress-header">
+        <div>
+          <span class="label">अध्ययन पूर्णता प्रगति</span>
+          <div id="overall-study-text" class="subhead">0 / 6 अवधारणा भाग पूर्ण (0%)</div>
+        </div>
+        <button type="button" class="btn btn--sm" id="reset-study-btn" onclick="resetStudyProgress(this)">प्रगति रीसेट करें</button>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="study-progressbar">
+        <div class="progress-fill" id="study-progress-fill"></div>
+      </div>
+      <div class="progress-pills" id="section-status-pills"></div>
+    </section>
+
+    <!-- 1. Chapter Overview -->
+    <section id="overview" class="section">
+      <span class="label">1. अध्याय परिचय</span>
+      <h2 class="headline section-title">पर्वतीय नदियों से <strong>हिमानी स्थलाकृतियों की यात्रा</strong></h2>
+
+      <div class="overview-layout">
+        <div class="panel">
+          <p class="measure">
+            अध्याय 1.3 में हम सीखते हैं कि ऊँचे पर्वतों और ध्रुवीय क्षेत्रों में जमा विशाल बर्फ की नदियाँ — जिन्हें <strong>हिमनद (Glacier)</strong> कहते हैं — धीरे-धीरे खिसकते हुए पृथ्वी की सतह को कैसे बदलती हैं। जब हिमनद पहले से बनी नदी की सँकरी V-आकार की घाटी से होकर बहता है, तो वह अपने भारी भार से किनारों और तल को रगड़कर उसे चौड़ी <strong>U-आकार की घाटी</strong> में बदल देता है।
+          </p>
+          <p class="measure" style="margin-top: var(--space-sm);">
+            <strong>WBBSE माध्यमिक परीक्षा के लिए क्यों महत्वपूर्ण है?</strong> इस अध्याय से हर वर्ष 2 अंकों की परिभाषाएँ (सर्क, हिमरेखा, ड्रमलिन), 3 अंकों के अंतर प्रश्न (V-घाटी बनाम U-घाटी, पार्श्व बनाम अंतस्थ हिमोढ़), तथा 5 अंकों के आरेख-आधारित दीर्घ उत्तर प्रश्न पूछे जाते हैं। नीचे दिए गए 6 भागों, फ्लैशकार्ड्स और 20 प्रश्नों से आपकी पूरी तैयारी पक्की हो जाएगी।
+          </p>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="label">मुख्य अवधारणाएँ</span>
+            <div class="kpi-value">6 भाग</div>
+            <p class="caption-sage">हिमरेखा से आउटवाश मैदान तक</p>
+          </div>
+          <div class="kpi-card">
+            <span class="label">मुख्य शब्दावली</span>
+            <div class="kpi-value">16 कार्ड्स</div>
+            <p class="caption-sage">परिभाषा व भारतीय उदाहरण</p>
+          </div>
+          <div class="kpi-card">
+            <span class="label">बोर्ड अभ्यास क्विज़</span>
+            <div class="kpi-value">20 प्रश्न</div>
+            <p class="caption-sage">तुरंत उत्तर व सरल व्याख्या</p>
+          </div>
+          <div class="kpi-card">
+            <span class="label">लक्षित परीक्षा तिथि</span>
+            <div class="kpi-value">15 फ़रवरी 2027</div>
+            <p class="caption-sage">50 मिनट/दिन योजना शामिल</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Concept Sections -->
+    <section id="concepts" class="section">
+      <span class="label">2. मुख्य अवधारणाएँ (स्रोत क्रमानुसार)</span>
+      <h2 class="headline section-title">हिमनद के कार्य और <strong>सभी प्रमुख स्थलाकृतियाँ</strong></h2>
+
+      <div class="concept-list">
+
+        <!-- Concept 1 -->
+        <article id="concept-1" class="panel concept-card">
+          <div class="concept-header">
+            <div>
+              <span class="label">भाग 1 · परिचय और प्रकार</span>
+              <h3 class="subhead">हिमनद, हिमरेखा (Snowline) और हिमनद के प्रकार</h3>
+            </div>
+            <button type="button" class="btn btn--sm" data-sec-btn="c1" onclick="toggleSectionComplete('c1')">पूर्ण चिह्नित करें</button>
+          </div>
+
+          <div class="concept-grid">
+            <div>
+              <p class="measure">
+                ऊँचे पर्वतों या ध्रुवीय प्रदेशों में लंबे समय तक जमा हुआ बर्फ का विशाल पुंज जब गुरुत्वाकर्षण के कारण ढाल के सहारे बहुत धीरे-धीरे (कुछ सेंटीमीटर से मीटर प्रतिदिन) खिसकता है, तो उसे <strong>हिमनद (Glacier)</strong> कहते हैं। वह काल्पनिक रेखा, जिसके ऊपर वर्ष भर बर्फ जमी रहती है और नीचे ग्रीष्म ऋतु में पिघल जाती है, <strong>हिमरेखा (Snowline)</strong> कहलाती है। पर्वतों के शीर्ष पर चट्टान और हिमनद के बीच बनने वाली गहरी लंबवत दरार को <strong>बर्गश्रुंड (Bergschrund)</strong> तथा हिमनद की ऊपरी सतह की दरारों को <strong>क्रेवास (Crevasse)</strong> कहते हैं।
+              </p>
+              <ul class="concept-points">
+                <li><strong>महाद्वीपीय हिमनद (Continental Glacier):</strong> विशाल भूभाग को ढकने वाली हिमचादर (जैसे अंटार्कटिका, ग्रीनलैंड)।</li>
+                <li><strong>पर्वतीय या घाटी हिमनद (Valley Glacier):</strong> पहाड़ी नदी घाटियों में बहने वाले हिमनद (जैसे भारत का सियाचिन, गंगोत्री)।</li>
+                <li><strong>गिरिपद हिमनद (Piedmont Glacier):</strong> पर्वत की तलहटी में कई घाटी हिमनदों के मिलने से बना हिमनद (जैसे अलास्का का मालास्पीना)।</li>
+              </ul>
+              <div class="example-box">
+                <strong>वास्तविक उदाहरण:</strong> काराकोरम का <strong>सियाचिन हिमनद (76 किमी)</strong> भारत का सबसे बड़ा पर्वतीय हिमनद है। भूमध्य रेखा के पास हिमरेखा ~5,500 मी. और ध्रुवों के पास समुद्र तल (0 मी.) पर होती है।
+              </div>
+              <div class="mistake-box" style="margin-top: var(--space-sm);">
+                <span class="mistake-title">सामान्य गलती (ध्यान रखें):</span>
+                छात्र अक्सर <strong>हिमनद (Glacier)</strong> और <strong>हिमशैल (Iceberg)</strong> को एक समझ लेते हैं। हिमनद जमीन या पर्वत ढाल पर बहता है, जबकि समुद्र में तैरता हिमनद का टूटा हुआ बड़ा टुकड़ा हिमशैल होता है (जिसका लगभग 1/9 भाग पानी के ऊपर दिखता है)।
+              </div>
+            </div>
+
+            <div class="diagram-box">
+              <svg viewBox="0 0 420 260" aria-hidden="true">
+                <rect x="0" y="0" width="420" height="260" fill="var(--diagram-sky)" rx="4"/>
+                <!-- Mountain bedrock -->
+                <polygon points="15,240 15,45 95,120 215,175 405,215 405,240" fill="var(--diagram-rock)" stroke="var(--diagram-rock-stroke)" stroke-width="1.5"/>
+                <!-- Glacier ice body -->
+                <path d="M 35,58 L 95,120 L 215,175 L 340,202 C 335,190 322,182 300,178 L 210,152 L 105,98 L 48,50 Z" fill="var(--diagram-ice)" stroke="var(--primary)" stroke-width="1.5"/>
+                <!-- Bergschrund crack -->
+                <path d="M 46,52 L 50,74" stroke="var(--error)" stroke-width="2.5"/>
+                <!-- Crevasses -->
+                <path d="M 145,118 L 148,136 M 170,130 L 172,147 M 235,160 L 236,174" stroke="var(--primary)" stroke-width="2"/>
+                <!-- Snowline dashed -->
+                <line x1="10" y1="158" x2="410" y2="158" stroke="var(--secondary)" stroke-width="1.5" stroke-dasharray="5,4"/>
+                <!-- Labels -->
+                <text x="58" y="42" font-size="11" font-weight="600" fill="var(--error)">बर्गश्रुंड (दरार)</text>
+                <text x="155" y="108" font-size="11" font-weight="600" fill="var(--primary)">क्रेवास (सतही दरारें)</text>
+                <text x="275" y="150" font-size="11" font-weight="600" fill="var(--secondary)">हिमरेखा (Snowline)</text>
+                <text x="295" y="218" font-size="11" fill="var(--on-surface)">हिमनद का अग्रभाग</text>
+                <text x="25" y="230" font-size="10" fill="var(--on-surface-variant)">आधार शैल (Bedrock)</text>
+              </svg>
+              <p class="diagram-caption">चित्र 1: पर्वतीय हिमनद की संरचना — हिमरेखा, बर्गश्रुंड व क्रेवास।</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Concept 2 -->
+        <article id="concept-2" class="panel concept-card">
+          <div class="concept-header">
+            <div>
+              <span class="label">भाग 2 · प्रक्रिया और सूत्र</span>
+              <h3 class="subhead">हिमनद के अपरदन की प्रक्रियाएँ और द्रव्यमान संतुलन</h3>
+            </div>
+            <button type="button" class="btn btn--sm" data-sec-btn="c2" onclick="toggleSectionComplete('c2')">पूर्ण चिह्नित करें</button>
+          </div>
+
+          <div class="concept-grid">
+            <div>
+              <p class="measure">
+                नदी के जल की तुलना में हिमनद ठोस और अत्यंत भारी होता है, इसलिए वह मुख्यतः दो यांत्रिक विधियों से चट्टानों का अपरदन (कटाव) करता है। पहली विधि <strong>उत्पाटन (Plucking)</strong> है, जिसमें हिमनद की तली में जमी बर्फ चट्टान की दरारों में घुसकर बड़े-बड़े शिलाखंडों को उखाड़ लेती है। दूसरी विधि <strong>अपघर्षण (Abrasion)</strong> है, जिसमें बर्फ में फंसे नुकीले पत्थर रेगमाल (Sandpaper) की तरह घाटी के तल और दीवारों को घिसकर चिकना बनाते हैं।
+              </p>
+              <div class="formula-box">
+                <strong>हिमनद द्रव्यमान संतुलन (Mass Balance):</strong><br>
+                शुद्ध संतुलन = वार्षिक हिम संचयन (Accumulation) − वार्षिक पिघलाव/अपक्षरण (Ablation)<br>
+                <small>यदि संतुलन धनात्मक (+) है तो हिमनद आगे बढ़ता है; ऋणात्मक (−) होने पर पीछे हटता है।</small>
+              </div>
+              <div class="example-box">
+                <strong>वास्तविक उदाहरण:</strong> ग्लोबल वार्मिंग के कारण हिमालय का <strong>गंगोत्री हिमनद</strong> पिछले दशकों में ऋणात्मक संतुलन दिखाते हुए प्रतिवर्ष लगभग 15–20 मीटर पीछे खिसक रहा है।
+              </div>
+              <div class="mistake-box" style="margin-top: var(--space-sm);">
+                <span class="mistake-title">सामान्य गलती (ध्यान रखें):</span>
+                छात्र अपघर्षण (Abrasion) और सन्निघर्षण (Attrition) को मिला देते हैं। अपघर्षण में हिमनद के कंकड़ <strong>घाटी की तली</strong> को घिसते हैं, जबकि सन्निघर्षण में लुढ़कते पत्थर <strong>आपस में टकराकर</strong> छोटे होते हैं।
+              </div>
+            </div>
+
+            <div class="diagram-box">
+              <svg viewBox="0 0 420 220" aria-hidden="true">
+                <rect x="0" y="0" width="420" height="220" fill="var(--diagram-sky)" rx="4"/>
+                <!-- Bedrock -->
+                <path d="M 10,160 L 180,160 L 210,145 L 250,165 L 410,165 L 410,210 L 10,210 Z" fill="var(--diagram-rock)" stroke="var(--diagram-rock-stroke)" stroke-width="1.5"/>
+                <!-- Glacier moving right -->
+                <path d="M 10,55 L 410,65 L 410,165 L 250,165 L 210,145 L 180,160 L 10,160 Z" fill="var(--diagram-ice)" stroke="var(--primary)" stroke-width="1.5"/>
+                <!-- Embedded rocks doing abrasion -->
+                <polygon points="55,152 68,145 76,158" fill="var(--on-surface-variant)"/>
+                <polygon points="115,152 128,146 135,158" fill="var(--on-surface-variant)"/>
+                <!-- Plucked block -->
+                <polygon points="265,148 292,140 298,160 272,162" fill="var(--diagram-rock)" stroke="var(--error)" stroke-width="1.5"/>
+                <!-- Flow arrow -->
+                <line x1="60" y1="95" x2="200" y2="95" stroke="var(--primary)" stroke-width="2.5"/>
+                <polygon points="200,90 212,95 200,100" fill="var(--primary)"/>
+                <text x="65" y="84" font-size="11" font-weight="600" fill="var(--primary)">हिमनद प्रवाह की दिशा</text>
+                <text x="35" y="185" font-size="11" font-weight="600" fill="var(--secondary)">अपघर्षण (घिसना व धारियाँ)</text>
+                <text x="245" y="128" font-size="11" font-weight="600" fill="var(--error)">उत्पाटन (शिलाखंड उखाड़ना)</text>
+              </svg>
+              <p class="diagram-caption">चित्र 2: अपघर्षण (Abrasion) और उत्पाटन (Plucking) की यांत्रिक क्रिया।</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Concept 3 -->
+        <article id="concept-3" class="panel concept-card">
+          <div class="concept-header">
+            <div>
+              <span class="label">भाग 3 · पर्वतीय अपरदनात्मक स्थलाकृतियाँ</span>
+              <h3 class="subhead">सर्क (Cirque), टार्न झील, अरेट (Arête) और हॉर्न (Horn)</h3>
+            </div>
+            <button type="button" class="btn btn--sm" data-sec-btn="c3" onclick="toggleSectionComplete('c3')">पूर्ण चिह्नित करें</button>
+          </div>
+
+          <div class="concept-grid">
+            <div>
+              <p class="measure">
+                पर्वत के शीर्ष पर जब हिमनद उत्पाटन और अपघर्षण द्वारा एक गहरा, अर्ध-गोलाकार गड्ढा बना देता है जिसकी आकृति <strong>आरामकुर्सी (Armchair)</strong> जैसी दिखती है, तो उसे <strong>सर्क (Cirque)</strong> या कोरी (Corrie) कहते हैं। हिमनद पिघलने पर सर्क के गड्ढे में पानी भरने से बनने वाली छोटी पर्वतीय झील <strong>टार्न झील (Tarn)</strong> कहलाती है। जब एक पर्वत के दो विपरीत ढालों से बने दो सर्क पीछे हटकर आपस में मिल जाते हैं, तो उनके बीच कंघी की धार जैसा नुकीला कटक बनता है जिसे <strong>अरेट (Arête)</strong> कहते हैं; और तीन या अधिक सर्क के मिलने से बनी पिरामिडी चोटी <strong>हॉर्न (Horn)</strong> कहलाती है।
+              </p>
+              <div class="example-box">
+                <strong>वास्तविक उदाहरण:</strong> स्विट्जरलैंड का प्रसिद्ध <strong>मैटरहॉर्न (Matterhorn)</strong> तथा भारत के उत्तराखंड की <strong>नीलकंठ चोटी</strong> हॉर्न के श्रेष्ठ उदाहरण हैं। गढ़वाल हिमालय की हेमकुंड और चंद्रताल झीलें टार्न झीलें हैं।
+              </div>
+              <div class="mistake-box" style="margin-top: var(--space-sm);">
+                <span class="mistake-title">सामान्य गलती (ध्यान रखें):</span>
+                2 सर्क मिलने पर कटक (<strong>अरेट</strong>) बनता है, जबकि 3 या अधिक सर्क मिलने पर नुकीली चोटी (<strong>हॉर्न</strong>) बनती है। परीक्षा में "आरामकुर्सी जैसी आकृति" लिखना सर्क की मुख्य पहचान है।
+              </div>
+            </div>
+
+            <div class="diagram-box">
+              <svg viewBox="0 0 420 230" aria-hidden="true">
+                <rect x="0" y="0" width="420" height="230" fill="var(--diagram-sky)" rx="4"/>
+                <!-- Horn peak & arete ridge -->
+                <polygon points="20,215 95,160 140,170 205,40 265,155 315,148 400,215" fill="var(--diagram-rock)" stroke="var(--diagram-rock-stroke)" stroke-width="1.5"/>
+                <!-- Left Cirque basin + Tarn water -->
+                <path d="M 95,160 Q 125,188 155,162" fill="var(--diagram-water)" stroke="var(--primary)" stroke-width="1.5"/>
+                <!-- Right Cirque glacier -->
+                <path d="M 235,105 Q 258,158 308,152 L 265,155 Z" fill="var(--diagram-ice)" stroke="var(--primary)" stroke-width="1.2"/>
+                <!-- Labels -->
+                <text x="175" y="30" font-size="11" font-weight="600" fill="var(--primary)">हॉर्न (पिरामिडी चोटी)</text>
+                <text x="52" y="142" font-size="11" font-weight="600" fill="var(--secondary)">सर्क (आरामकुर्सी)</text>
+                <text x="102" y="198" font-size="11" font-weight="600" fill="var(--primary)">टार्न झील</text>
+                <text x="262" y="102" font-size="11" font-weight="600" fill="var(--on-surface)">अरेट (तीक्ष्ण कटक)</text>
+              </svg>
+              <p class="diagram-caption">चित्र 3: हॉर्न चोटी, अरेट कटक, सर्क बेसिन और टार्न झील।</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Concept 4 -->
+        <article id="concept-4" class="panel concept-card">
+          <div class="concept-header">
+            <div>
+              <span class="label">भाग 4 · नदी घाटी से हिमनद घाटी रूपांतरण</span>
+              <h3 class="subhead">V-आकार की नदी घाटी बनाम U-आकार की हिमनद घाटी, लटकती घाटी व फियोर्ड</h3>
+            </div>
+            <button type="button" class="btn btn--sm" data-sec-btn="c4" onclick="toggleSectionComplete('c4')">पूर्ण चिह्नित करें</button>
+          </div>
+
+          <div class="concept-grid">
+            <div>
+              <p class="measure">
+                पर्वतीय नदी नीचे की ओर (लंबवत) कटाव अधिक करती है, जिससे सँकरी और गहरी <strong>V-आकार की घाटी</strong> बनती है जिसमें अंतर्ग्रथित पर्वत-स्कंध (Interlocking Spurs) होते हैं। जब इसी नदी घाटी से होकर भारी हिमनद बहता है, तो वह तल के साथ-साथ दोनों दीवारों का भी भारी पार्श्विक अपरदन करता है और पर्वत-स्कंधों को काट देता है (Truncated Spurs) — इससे घाटी चौड़ी और चपटे तल वाली <strong>U-आकार की घाटी (हिमद्रोणी)</strong> बन जाती है। मुख्य हिमनद अधिक गहरा कटाव करता है, जिससे छोटे सहायक हिमनद की घाटी ऊपर लटकी हुई दिखती है — इसे <strong>लटकती घाटी (Hanging Valley)</strong> कहते हैं, जहाँ बर्फ पिघलने पर सुंदर <strong>जलप्रपात</strong> बनते हैं।
+              </p>
+              <ul class="concept-points">
+                <li><strong>फियोर्ड (Fjord):</strong> उच्च अक्षांशों में समुद्र तट के पास बनी गहरी U-घाटी जब समुद्र के जल में डूब जाती है, तो उसे फियोर्ड कहते हैं (जैसे <strong>नॉर्वे का तट</strong>)।</li>
+                <li><strong>अंतर का मुख्य बिंदु:</strong> V-घाटी = नदी द्वारा (ऊर्ध्वाधर कटाव); U-घाटी = हिमनद द्वारा (ऊर्ध्वाधर + पार्श्विक कटाव)।</li>
+              </ul>
+              <div class="example-box">
+                <strong>वास्तविक उदाहरण:</strong> सिक्किम की <strong>लाचुंग व युमथांग घाटी</strong> तथा कश्मीर की पहलगाम घाटी U-आकार की घाटियाँ हैं। योजेमाइट (USA) में लटकती घाटियों से विश्व प्रसिद्ध जलप्रपात गिरते हैं।
+              </div>
+              <div class="mistake-box" style="margin-top: var(--space-sm);">
+                <span class="mistake-title">सामान्य गलती (ध्यान रखें):</span>
+                हिमनद अपनी नई घाटी शून्य से नहीं खोदता, बल्कि <strong>पहले से बनी नदी की V-आकार की घाटी</strong> को घिसकर U-आकार में रूपांतरित करता है। साथ ही, लटकती घाटी में जलप्रपात हिमनद पिघलने के बाद ही दिखता है।
+              </div>
+            </div>
+
+            <div class="diagram-box">
+              <svg viewBox="0 0 420 245" aria-hidden="true">
+                <rect x="0" y="0" width="420" height="245" fill="var(--diagram-sky)" rx="4"/>
+                <!-- Left: River V-valley -->
+                <text x="38" y="24" font-size="11" font-weight="600" fill="var(--secondary)">1. नदी घाटी (V-आकार)</text>
+                <polygon points="15,65 95,180 175,65 175,220 15,220" fill="var(--diagram-rock)" stroke="var(--diagram-rock-stroke)" stroke-width="1.5"/>
+                <polygon points="88,170 95,180 102,170" fill="var(--diagram-water)"/>
+                <text x="58" y="205" font-size="10" fill="var(--on-surface)">सँकरा तल, गहरी कटान</text>
+
+                <!-- Divider -->
+                <line x1="195" y1="15" x2="195" y2="230" stroke="var(--outline)" stroke-dasharray="4,3"/>
+
+                <!-- Right: Glacial U-valley + Hanging Valley -->
+                <text x="220" y="24" font-size="11" font-weight="600" fill="var(--primary)">2. हिमनद घाटी (U-आकार)</text>
+                <path d="M 210,65 L 235,172 Q 295,196 345,172 L 368,112 L 405,112 L 405,220 L 210,220 Z" fill="var(--diagram-rock)" stroke="var(--diagram-rock-stroke)" stroke-width="1.5"/>
+                <!-- Main glacier fill -->
+                <path d="M 225,130 Q 290,155 352,130 L 345,172 Q 295,196 235,172 Z" fill="var(--diagram-ice)" stroke="var(--primary)" stroke-width="1.2"/>
+                <!-- Hanging valley waterfall stream -->
+                <path d="M 368,112 L 352,155" stroke="var(--diagram-water)" stroke-width="3" stroke-dasharray="3,2"/>
+                <text x="242" y="162" font-size="10" font-weight="600" fill="var(--primary)">चौड़ा सपाट U-तल</text>
+                <text x="325" y="98" font-size="10" font-weight="600" fill="var(--error)">लटकती घाटी</text>
+              </svg>
+              <p class="diagram-caption">चित्र 4: नदी की V-घाटी का हिमनद द्वारा U-घाटी में रूपांतरण व लटकती घाटी।</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Concept 5 -->
+        <article id="concept-5" class="panel concept-card">
+          <div class="concept-header">
+            <div>
+              <span class="label">भाग 5 · विशिष्ट शैल आकृतियाँ</span>
+              <h3 class="subhead">भेड़पीठ शैल (Roche Moutonnée) एवं क्रैग और टेल (Crag and Tail)</h3>
+            </div>
+            <button type="button" class="btn btn--sm" data-sec-btn="c5" onclick="toggleSectionComplete('c5')">पूर्ण चिह्नित करें</button>
+          </div>
+
+          <div class="concept-grid">
+            <div>
+              <p class="measure">
+                हिमनद के मार्ग में जब कोई कठोर चट्टानी टीला आ जाता है, तो हिमनद के आने वाली दिशा (आगम ढाल / Stoss side) को बर्फ अपघर्षण द्वारा घिसकर एकदम चिकना और मंद ढाल वाला बना देती है। इसके विपरीत, पीछे की दिशा (निर्गम ढाल / Lee side) पर उत्पाटन क्रिया से चट्टान टूटकर खुरदरी और सीढ़ीनुमा बन जाती है — दूर से बैठी हुई भेड़ की पीठ जैसी दिखने वाली इस आकृति को <strong>भेड़पीठ शैल (Roche Moutonnée)</strong> कहते हैं। वहीं, जब कठोर बेसाल्ट चट्टान (Crag) के पीछे कोमल अवसादी चट्टान (Tail) हिमनद के कटाव से सुरक्षित बचकर पूँछ की तरह फैली रहती है, तो उसे <strong>क्रैग और टेल (Crag and Tail)</strong> कहते हैं।
+              </p>
+              <div class="example-box">
+                <strong>वास्तविक उदाहरण:</strong> स्कॉटलैंड का प्रसिद्ध <strong>एडिनबर्ग कैसल रॉक (Edinburgh Castle Rock)</strong> क्रैग और टेल का सर्वोत्तम उदाहरण है। कश्मीर की लिद्दर घाटी में भेड़पीठ शैल देखे जा सकते हैं।
+              </div>
+              <div class="mistake-box" style="margin-top: var(--space-sm);">
+                <span class="mistake-title">सामान्य गलती (ध्यान रखें):</span>
+                छात्र भेड़पीठ शैल और ड्रमलिन में भ्रमित हो जाते हैं: <strong>भेड़पीठ शैल एक अपरदनात्मक (चट्टानी) आकृति</strong> है जिसका आगम भाग चिकना व पीछे का भाग खुरदरा होता है, जबकि <strong>ड्रमलिन एक निक्षेपणात्मक (मलबे से बना) टीला</strong> है!
+              </div>
+            </div>
+
+            <div class="diagram-box">
+              <svg viewBox="0 0 420 200" aria-hidden="true">
+                <rect x="0" y="0" width="420" height="200" fill="var(--diagram-sky)" rx="4"/>
+                <!-- Roche Moutonnee -->
+                <path d="M 35,165 Q 115,92 175,95 L 185,120 L 200,122 L 210,145 L 228,165 Z" fill="var(--diagram-rock)" stroke="var(--diagram-rock-stroke)" stroke-width="1.5"/>
+                <!-- Ice flow arrow -->
+                <line x1="35" y1="65" x2="170" y2="65" stroke="var(--primary)" stroke-width="2.5"/>
+                <polygon points="170,60 182,65 170,70" fill="var(--primary)"/>
+                <text x="40" y="55" font-size="11" font-weight="600" fill="var(--primary)">हिमनद दिशा →</text>
+                <text x="45" y="128" font-size="10" font-weight="600" fill="var(--secondary)">चिकना (अपघर्षण)</text>
+                <text x="195" y="112" font-size="10" font-weight="600" fill="var(--error)">खुरदरा (उत्पाटन)</text>
+                <text x="58" y="185" font-size="11" font-weight="600" fill="var(--on-surface)">भेड़पीठ शैल (Roche Moutonnée)</text>
+
+                <!-- Crag and Tail mini -->
+                <path d="M 275,165 L 285,105 L 305,100 L 395,165 Z" fill="var(--diagram-rock)" stroke="var(--diagram-rock-stroke)" stroke-width="1.5"/>
+                <text x="278" y="92" font-size="10" font-weight="600" fill="var(--primary)">क्रैग (कठोर)</text>
+                <text x="340" y="138" font-size="10" fill="var(--secondary)">टेल (नरम)</text>
+                <text x="285" y="185" font-size="11" font-weight="600" fill="var(--on-surface)">क्रैग एवं टेल</text>
+              </svg>
+              <p class="diagram-caption">चित्र 5: भेड़पीठ शैल (अपरदनात्मक) तथा क्रैग व टेल की आकृति।</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Concept 6 -->
+        <article id="concept-6" class="panel concept-card">
+          <div class="concept-header">
+            <div>
+              <span class="label">भाग 6 · निक्षेपणात्मक एवं हिमानी-जलीय स्थलाकृतियाँ</span>
+              <h3 class="subhead">हिमोढ़ (Moraines), ड्रमलिन, एस्कर व हिमानी-धौत मैदान</h3>
+            </div>
+            <button type="button" class="btn btn--sm" data-sec-btn="c6" onclick="toggleSectionComplete('c6')">पूर्ण चिह्नित करें</button>
+          </div>
+
+          <div class="concept-grid">
+            <div>
+              <p class="measure">
+                जब हिमनद निचले और गर्म भागों में पहुँचकर पिघलने लगता है, तो वह अपने साथ लाए कंकड़-पत्थर, मिट्टी और रेत (टिला/Boulder Clay) को जमा कर देता है। हिमनद द्वारा जमा किए गए इस मलबे की कटकों को <strong>हिमोढ़ (Moraine)</strong> कहते हैं — स्थान के अनुसार ये <strong>पार्श्व (Lateral)</strong>, <strong>मध्यस्थ (Medial)</strong>, <strong>तलस्थ (Ground)</strong> और हिमनद के अंतिम सिरे पर <strong>अंतस्थ हिमोढ़ (Terminal Moraine)</strong> कहलाते हैं। समूह में बने अंडाकार या <strong>उल्टी नाव जैसी आकृति</strong> के टीलों को <strong>ड्रमलिन (Drumlin)</strong> कहते हैं, जो 'अंडों की टोकरी' (Basket of Eggs) जैसी स्थलाकृति बनाते हैं।
+              </p>
+              <ul class="concept-points">
+                <li><strong>एस्कर (Esker):</strong> हिमनद के नीचे बहने वाली पिघली जलधारा द्वारा जमा की गई रेत-बजरी की लंबी, टेढ़ी-मेढ़ी कटक।</li>
+                <li><strong>हिमानी-धौत मैदान (Outwash Plain):</strong> अंतस्थ हिमोढ़ के आगे पिघले जल द्वारा बिछाया गया समतल जलोढ़ मैदान।</li>
+                <li><strong>केटल (Kettle) और केम (Kame):</strong> धौत मैदान में दबे बर्फ के टुकड़े पिघलने से बने गड्ढे 'केटल' व छोटे टीले 'केम' कहलाते हैं।</li>
+              </ul>
+              <div class="example-box">
+                <strong>वास्तविक उदाहरण:</strong> उत्तरी आयरलैंड और विस्कॉन्सिन (USA) में ड्रमलिन की 'अंडों की टोकरी' स्थलाकृति प्रसिद्ध है। भारत के तिस्ता और गंगा की ऊपरी घाटियों में अंतस्थ हिमोढ़ पाए जाते हैं।
+              </div>
+              <div class="mistake-box" style="margin-top: var(--space-sm);">
+                <span class="mistake-title">सामान्य गलती (ध्यान रखें):</span>
+                <strong>एस्कर</strong> और <strong>हिमानी-धौत मैदान</strong> केवल हिमनद से नहीं, बल्कि <strong>हिमनद और उसके पिघले जल (Fluvio-glacial)</strong> दोनों के संयुक्त निक्षेपण से बनते हैं!
+              </div>
+            </div>
+
+            <div class="diagram-box">
+              <svg viewBox="0 0 420 230" aria-hidden="true">
+                <rect x="0" y="0" width="420" height="230" fill="var(--diagram-sky)" rx="4"/>
+                <!-- Glacier snout -->
+                <path d="M 15,75 L 145,88 C 160,115 155,148 135,165 L 15,165 Z" fill="var(--diagram-ice)" stroke="var(--primary)" stroke-width="1.5"/>
+                <!-- Lateral & Medial lines -->
+                <line x1="15" y1="90" x2="145" y2="96" stroke="var(--data-3)" stroke-width="2.5"/>
+                <line x1="15" y1="125" x2="152" y2="125" stroke="var(--data-3)" stroke-width="2.5"/>
+                <!-- Terminal moraine ridge -->
+                <path d="M 148,165 Q 170,110 192,165 Z" fill="var(--diagram-rock)" stroke="var(--data-3)" stroke-width="2"/>
+                <!-- Drumlin -->
+                <path d="M 215,165 Q 245,138 285,165 Z" fill="var(--surface-container)" stroke="var(--secondary)" stroke-width="1.5"/>
+                <!-- Esker winding -->
+                <path d="M 195,182 Q 250,174 295,186 T 385,180" fill="none" stroke="var(--data-3)" stroke-width="3"/>
+                <!-- Outwash plain -->
+                <rect x="192" y="195" width="215" height="20" fill="var(--diagram-rock)" stroke="var(--diagram-rock-stroke)" stroke-width="1"/>
+                <!-- Labels -->
+                <text x="22" y="112" font-size="10" font-weight="600" fill="var(--primary)">मध्यस्थ हिमोढ़</text>
+                <text x="142" y="102" font-size="10" font-weight="600" fill="var(--error)">अंतस्थ हिमोढ़</text>
+                <text x="226" y="135" font-size="10" font-weight="600" fill="var(--secondary)">ड्रमलिन (उल्टी नाव)</text>
+                <text x="310" y="172" font-size="10" font-weight="600" fill="var(--data-3)">एस्कर कटक</text>
+                <text x="235" y="209" font-size="10" font-weight="600" fill="var(--on-surface)">हिमानी-धौत मैदान</text>
+              </svg>
+              <p class="diagram-caption">चित्र 6: हिमोढ़, ड्रमलिन, एस्कर तथा हिमानी-धौत मैदान की निक्षेपणात्मक व्यवस्था।</p>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 3A. Interactive Flip Cards -->
+    <section id="flashcards" class="section">
+      <span class="label">3. इंटरैक्टिव अध्ययन उपकरण · भाग A</span>
+      <h2 class="headline section-title">मुख्य भौगोलिक शब्दावली <strong>फ्लैशकार्ड्स (16 कार्ड्स)</strong></h2>
+      <p class="caption-sage" id="flashcard-mastery-text">याद किए गए शब्द: 0 / 16 · किसी भी कार्ड को पलटने के लिए बटन दबाएँ</p>
+
+      <div class="filter-row" style="margin-top: var(--space-md);">
+        <button type="button" class="btn btn--sm filter-btn" aria-pressed="true" onclick="filterFlashcards('all', this)">सभी (16)</button>
+        <button type="button" class="btn btn--sm filter-btn" aria-pressed="false" onclick="filterFlashcards('basic', this)">मूल अवधारणा (4)</button>
+        <button type="button" class="btn btn--sm filter-btn" aria-pressed="false" onclick="filterFlashcards('erosion', this)">अपरदन (7)</button>
+        <button type="button" class="btn btn--sm filter-btn" aria-pressed="false" onclick="filterFlashcards('deposition', this)">निक्षेपण (5)</button>
+      </div>
+
+      <div class="flashcard-grid" id="flashcard-grid"></div>
+    </section>
+
+    <!-- 3B. Interactive Glacier Erosion & Balance Simulator -->
+    <section id="simulator" class="section">
+      <span class="label">3. इंटरैक्टिव अध्ययन उपकरण · भाग B</span>
+      <h2 class="headline section-title">हिमनद अपरदन एवं <strong>द्रव्यमान संतुलन सिम्युलेटर</strong></h2>
+      <p class="measure">पर्वत की ढाल, बर्फ की मोटाई, चट्टान की कठोरता और वार्षिक हिम संचयन को बदलकर देखें कि हिमनद की गति, अपरदन शक्ति और घाटी के आकार पर क्या प्रभाव पड़ता है।</p>
+
+      <div class="filter-row" style="margin-top: var(--space-md);">
+        <button type="button" class="btn btn--sm" onclick="applySimPreset('gangotri')">प्रीसेट: गंगोत्री घाटी हिमनद</button>
+        <button type="button" class="btn btn--sm" onclick="applySimPreset('antarctica')">प्रीसेट: अंटार्कटिका हिमचादर</button>
+        <button type="button" class="btn btn--sm" onclick="applySimPreset('melting')">प्रीसेट: तीव्र पिघलाव स्थिति</button>
+      </div>
+
+      <div class="panel calc-layout">
+        <div>
+          <div class="control-group">
+            <label class="control-label" for="slider-slope">पर्वतीय ढाल का कोण (डिग्री °)</label>
+            <div class="slider-pair">
+              <input type="range" id="slider-slope" min="5" max="45" step="1" value="20" oninput="syncFromSliderSlope(this.value)">
+              <input type="number" id="input-slope" min="5" max="45" step="1" value="20" oninput="syncFromNumberSlope(this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="slider-thickness">बर्फ की मोटाई (मीटर)</label>
+            <div class="slider-pair">
+              <input type="range" id="slider-thickness" min="50" max="800" step="10" value="240" oninput="syncFromSliderThickness(this.value)">
+              <input type="number" id="input-thickness" min="50" max="800" step="10" value="240" oninput="syncFromNumberThickness(this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="slider-rock">आधार शैल कठोरता (1 = नरम, 10 = अत्यंत कठोर)</label>
+            <div class="slider-pair">
+              <input type="range" id="slider-rock" min="1" max="10" step="1" value="5" oninput="syncFromSliderRock(this.value)">
+              <input type="number" id="input-rock" min="1" max="10" step="1" value="5" oninput="syncFromNumberRock(this.value)">
+            </div>
+          </div>
+
+          <div class="control-group" style="margin-bottom: 0;">
+            <label class="control-label" for="slider-balance">वार्षिक हिम संचयन − पिघलाव (सेमी/वर्ष)</label>
+            <div class="slider-pair">
+              <input type="range" id="slider-balance" min="-200" max="200" step="10" value="-30" oninput="syncFromSliderBalance(this.value)">
+              <input type="number" id="input-balance" min="-200" max="200" step="10" value="-30" oninput="syncFromNumberBalance(this.value)">
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="output-grid">
+            <div class="output-tile">
+              <span class="label">अनुमानित हिमनद गति</span>
+              <div class="output-val" id="out-speed">0 मी./वर्ष</div>
+            </div>
+            <div class="output-tile">
+              <span class="label">द्रव्यमान संतुलन स्थिति</span>
+              <div class="output-val" id="out-balance-status">संतुलित</div>
+            </div>
+            <div class="output-tile">
+              <span class="label">अपरदन तीव्रता (उत्पाटन + अपघर्षण)</span>
+              <div class="output-val" id="out-erosion">मध्यम (0/100)</div>
+            </div>
+            <div class="output-tile">
+              <span class="label">घाटी रूपांतरण अवस्था</span>
+              <div class="output-val" id="out-valley-stage">संक्रमण काल</div>
+            </div>
+          </div>
+
+          <div class="diagram-box">
+            <svg id="sim-svg" viewBox="0 0 420 185" aria-hidden="true">
+              <rect x="0" y="0" width="420" height="185" fill="var(--diagram-sky)" rx="4"/>
+              <path id="sim-valley-rock" d="M 10,30 L 145,150 Q 210,165 275,150 L 410,30 L 410,180 L 10,180 Z" fill="var(--diagram-rock)" stroke="var(--diagram-rock-stroke)" stroke-width="1.5"/>
+              <path id="sim-glacier-fill" d="M 85,95 Q 210,108 335,95 L 275,150 Q 210,165 145,150 Z" fill="var(--diagram-ice)" stroke="var(--primary)" stroke-width="1.5"/>
+              <text id="sim-svg-label" x="210" y="130" text-anchor="middle" font-size="11" font-weight="600" fill="var(--primary)">U-आकार में रूपांतरण जारी</text>
+            </svg>
+            <p class="diagram-caption" id="sim-explanation">ढाल और बर्फ की मोटाई बढ़ने से घर्षण बल बढ़ता है और V-घाटी तेज़ी से U-घाटी में बदलती है।</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3C. 20-Question Practice Quiz -->
+    <section id="quiz" class="section">
+      <span class="label">3. इंटरैक्टिव अध्ययन उपकरण · भाग C</span>
+      <h2 class="headline section-title">20-प्रश्नों का <strong>बोर्ड परीक्षा अभ्यास क्विज़</strong></h2>
+
+      <div class="panel">
+        <div class="quiz-topbar">
+          <div>
+            <div class="subhead" id="quiz-score-heading">स्कोर: 0 / 20 सही (उत्तर दिए: 0 / 20)</div>
+            <p class="caption-sage">विकल्प चुनते ही तुरंत सही/गलत की जाँच और एक-पंक्ति व्याख्या देखें</p>
+          </div>
+          <div style="display: flex; gap: var(--space-sm); flex-wrap: wrap;">
+            <button type="button" class="btn btn--sm filter-btn" id="quiz-filter-all" aria-pressed="true" onclick="setQuizFilter('all')">सभी 20 प्रश्न</button>
+            <button type="button" class="btn btn--sm filter-btn" id="quiz-filter-wrong" aria-pressed="false" onclick="setQuizFilter('wrong')">केवल गलत उत्तर दोहराएँ</button>
+            <button type="button" class="btn btn--sm" onclick="resetQuiz(this)">क्विज़ रीसेट करें</button>
+          </div>
+        </div>
+
+        <div class="quiz-list" id="quiz-list"></div>
+      </div>
+    </section>
+
+    <!-- 4. Exam Revision Tracker -->
+    <section id="tracker" class="section">
+      <span class="label">4. परीक्षा पुनरावृत्ति ट्रैकर (लक्ष्य: 15 फ़रवरी 2027)</span>
+      <h2 class="headline section-title">माध्यमिक परीक्षा <strong>दैनिक तैयारी और समय-सारणी</strong></h2>
+
+      <!-- Countdown & Daily Study Time -->
+      <div class="tracker-top-grid">
+        <div class="panel">
+          <span class="label">परीक्षा उलटी गिनती (15 फ़रवरी 2027)</span>
+          <h3 class="subhead" id="countdown-headline" style="margin-top: var(--space-xs);">लक्ष्य तिथि की ओर शेष समय</h3>
+          <div class="countdown-grid">
+            <div class="countdown-unit">
+              <span class="countdown-num" id="cd-days">--</span>
+              <span class="label">दिन</span>
+            </div>
+            <div class="countdown-unit">
+              <span class="countdown-num" id="cd-hours">--</span>
+              <span class="label">घंटे</span>
+            </div>
+            <div class="countdown-unit">
+              <span class="countdown-num" id="cd-mins">--</span>
+              <span class="label">मिनट</span>
+            </div>
+            <div class="countdown-unit">
+              <span class="countdown-num" id="cd-secs">--</span>
+              <span class="label">सेकंड</span>
+            </div>
+          </div>
+          <p class="caption-sage" id="countdown-note">अंतिम 3 दिन (12–14 फ़रवरी 2027) संपूर्ण पुनरावृत्ति व अभ्यास के लिए आरक्षित हैं।</p>
+        </div>
+
+        <div class="panel">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-sm);">
+            <span class="label">दैनिक अध्ययन समय विभाजन</span>
+            <strong id="daily-mins-display" style="color: var(--primary);">50 मिनट / दिन</strong>
+          </div>
+          <div class="control-group" style="margin-top: var(--space-sm); margin-bottom: var(--space-sm);">
+            <label class="control-label" for="slider-daily-mins">उपलब्ध दैनिक समय (मिनट)</label>
+            <div class="slider-pair">
+              <input type="range" id="slider-daily-mins" min="20" max="120" step="5" value="50" oninput="syncFromSliderDailyMins(this.value)">
+              <input type="number" id="input-daily-mins" min="20" max="120" step="5" value="50" oninput="syncFromNumberDailyMins(this.value)">
+            </div>
+          </div>
+          <div class="kpi-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+            <div class="output-tile">
+              <span class="label">अवधारणा व आरेख</span>
+              <div class="output-val" id="split-read">20 मिनट</div>
+            </div>
+            <div class="output-tile">
+              <span class="label">फ्लैशकार्ड व परिभाषा</span>
+              <div class="output-val" id="split-cards">15 मिनट</div>
+            </div>
+            <div class="output-tile">
+              <span class="label">MCQ व कमजोर विषय</span>
+              <div class="output-val" id="split-practice">15 मिनट</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Overall + Per-Theme Dynamic Progress Bars -->
+      <div class="panel" style="margin-top: var(--space-lg);">
+        <div class="progress-header">
+          <div>
+            <span class="label">समग्र विषय-वार तैयारी प्रगति</span>
+            <h3 class="subhead" id="tracker-overall-text">कुल पूर्ण विषय: 0 / 18 (0%) · आत्मविश्वास स्कोर: 0%</h3>
+          </div>
+        </div>
+        <div class="progress-track" style="margin-top: var(--space-sm);">
+          <div class="progress-fill progress-fill--sage" id="tracker-overall-fill"></div>
+        </div>
+
+        <div class="theme-progress-grid" id="theme-progress-grid"></div>
+      </div>
+
+      <!-- Topic Checklist Grouped by Chapter Theme -->
+      <div style="margin-top: var(--space-lg);">
+        <h3 class="subhead">विषय-वार चेकलिस्ट एवं आत्मविश्वास स्तर (कमजोर / ठीक-ठाक / मजबूत)</h3>
+        <p class="caption-sage">हर विषय के लिए अपना आत्मविश्वास स्तर चुनें — 'कमजोर' चिह्नित विषय स्वतः नीचे फोकस सूची में जुड़ जाएँगे और समय-सारणी में प्राथमिकता पाएँगे।</p>
+        <div id="checklist-container"></div>
+      </div>
+
+      <!-- Automated Focus List + Day-by-Day Study Timetable -->
+      <div class="focus-grid">
+        <div class="panel">
+          <span class="label">स्वचालित फोकस सूची (Focus List)</span>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">कमजोर विषय (<span id="focus-count">0</span>)</h3>
+          <p class="caption-sage">यहाँ केवल वे विषय दिखते हैं जिन्हें आपने 'कमजोर' चिह्नित किया है।</p>
+          <div id="focus-list-body" style="margin-top: var(--space-md);"></div>
+        </div>
+
+        <div class="panel">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: var(--space-sm);">
+            <div>
+              <span class="label">परीक्षा तक दैनिक समय-सारणी (50 मिनट/दिन)</span>
+              <h3 class="subhead" style="margin-top: var(--space-xs);">दिन-प्रतिदिन अध्ययन योजना (अंतिम 3 दिन आरक्षित)</h3>
+            </div>
+            <div style="display: flex; gap: var(--space-xs); flex-wrap: wrap;">
+              <button type="button" class="btn btn--sm filter-btn" id="tt-view-compact" aria-pressed="true" onclick="setTimetableView('compact')">आगामी 10 दिन + अंतिम 3 दिन</button>
+              <button type="button" class="btn btn--sm filter-btn" id="tt-view-all" aria-pressed="false" onclick="setTimetableView('all')">सभी दिन देखें</button>
+            </div>
+          </div>
+
+          <div class="timetable-table-wrap">
+            <table class="timetable">
+              <thead>
+                <tr>
+                  <th>तिथि</th>
+                  <th>दैनिक फोकस विषय</th>
+                  <th>50-मिनट योजना</th>
+                </tr>
+              </thead>
+              <tbody id="timetable-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      स्रोत: पश्चिम बंगाल माध्यमिक शिक्षा बोर्ड (WBBSE) कक्षा 10 भूगोल पाठ्यक्रम — अध्याय 1.3 (बहिर्जात प्रक्रियाएँ: हिमनद के कार्य एवं स्थलाकृतियाँ)। आपकी अध्ययन प्रगति व ट्रैकर डेटा स्वतः सुरक्षित रहता है।
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const EXAM_DATE = new Date('2027-02-15T09:00:00');
+
+    const FLASHCARDS = [
+      { id: `fc1`, cat: `basic`, term: `हिमनद (Glacier)`, def: `पर्वतीय ढाल या ध्रुवीय क्षेत्रों में गुरुत्वाकर्षण के कारण धीरे-धीरे खिसकने वाली विशाल बर्फ की नदी। उदाहरण: सियाचिन, गंगोत्री।` },
+      { id: `fc2`, cat: `basic`, term: `हिमरेखा (Snowline)`, def: `वह ऊँचाई या काल्पनिक सीमा जिसके ऊपर वर्ष भर बर्फ जमी रहती है और नीचे ग्रीष्म में पिघल जाती है।` },
+      { id: `fc3`, cat: `basic`, term: `बर्गश्रुंड (Bergschrund)`, def: `पर्वतीय हिमनद के शीर्ष पर खड़ी चट्टानी दीवार और खिसकती बर्फ के बीच बनने वाली गहरी लंबवत दरार।` },
+      { id: `fc4`, cat: `basic`, term: `क्रेवास (Crevasse)`, def: `असमान ढाल पर हिमनद के तनाव के कारण उसकी ऊपरी सतह पर पड़ने वाली गहरी दरारें।` },
+      { id: `fc5`, cat: `erosion`, term: `उत्पाटन (Plucking)`, def: `हिमनद की तली में जमी बर्फ द्वारा चट्टान की दरारों से बड़े शिलाखंडों को उखाड़ कर ले जाने की प्रक्रिया।` },
+      { id: `fc6`, cat: `erosion`, term: `अपघर्षण (Abrasion)`, def: `बर्फ में फंसे पत्थरों द्वारा रेगमाल की तरह घाटी के तल और किनारों को घिसकर चिकना बनाने की क्रिया।` },
+      { id: `fc7`, cat: `erosion`, term: `सर्क / कोरी (Cirque)`, def: `पर्वतीय ढाल पर हिमनद के कटाव से बनी आरामकुर्सी (Armchair) जैसी अर्ध-गोलाकार गहरी आकृति।` },
+      { id: `fc8`, cat: `erosion`, term: `टार्न झील (Tarn Lake)`, def: `हिमनद पिघलने के बाद सर्क के गहरे बेसिन में पानी भर जाने से बनी छोटी पर्वतीय झील।` },
+      { id: `fc9`, cat: `erosion`, term: `अरेट (Arête) और हॉर्न (Horn)`, def: `दो सर्क मिलने पर बना तीक्ष्ण कटक 'अरेट' तथा तीन या अधिक सर्क मिलने पर बनी पिरामिडी चोटी 'हॉर्न' (जैसे मैटरहॉर्न) कहलाती है।` },
+      { id: `fc10`, cat: `erosion`, term: `U-आकार की घाटी (U-shaped Valley)`, def: `पहले से बनी नदी की V-घाटी को हिमनद द्वारा चौड़ा व सपाट तल में बदलने से निर्मित घाटी (हिमद्रोणी)।` },
+      { id: `fc11`, cat: `erosion`, term: `लटकती घाटी (Hanging Valley) व फियोर्ड`, def: `मुख्य हिमनद की गहरी घाटी के ऊपर टिकी सहायक घाटी 'लटकती घाटी' है; समुद्र में डूबी U-घाटी 'फियोर्ड' (नॉर्वे) कहलाती है।` },
+      { id: `fc12`, cat: `deposition`, term: `हिमोढ़ (Moraine)`, def: `हिमनद द्वारा लाए गए असंगठित कंकड़-मिट्टी के निक्षेप; प्रकार: पार्श्व, मध्यस्थ, तलस्थ और अंतस्थ हिमोढ़।` },
+      { id: `fc13`, cat: `deposition`, term: `भेड़पीठ शैल (Roche Moutonnée)`, def: `अपरदनात्मक शैल टीला जिसका आगम ढाल अपघर्षण से चिकना और पीछे का ढाल उत्पाटन से खुरदरा होता है।` },
+      { id: `fc14`, cat: `deposition`, term: `ड्रमलिन (Drumlin)`, def: `हिमोढ़ से बने उल्टी नाव या चम्मच जैसे अंडाकार टीलों का समूह, जिसे 'अंडों की टोकरी' स्थलाकृति कहते हैं।` },
+      { id: `fc15`, cat: `deposition`, term: `एस्कर (Esker)`, def: `हिमनद के नीचे बहने वाली पिघली जलधारा द्वारा जमा की गई रेत-बजरी की लंबी, टेढ़ी-मेढ़ी कटक।` },
+      { id: `fc16`, cat: `deposition`, term: `हिमानी-धौत मैदान (Outwash Plain)`, def: `अंतस्थ हिमोढ़ के आगे पिघले हुए हिमजल द्वारा बिछाया गया समतल जलोढ़ मैदान (केटल व केम इसी में मिलते हैं)।` }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      { q: `पर्वतीय ढाल के सहारे गुरुत्वाकर्षण से धीरे-धीरे खिसकने वाली बर्फ की विशाल राशि क्या कहलाती है?`, opts: [`हिमशैल`, `हिमनद`, `हिमवृष्टि`, `पाला`], ans: 1, exp: `गतिशील विशाल हिम राशि को हिमनद (Glacier) कहते हैं, जबकि समुद्र में तैरता बर्फ का टुकड़ा हिमशैल है।` },
+      { q: `भारत का सबसे बड़ा पर्वतीय हिमनद कौन-सा है?`, opts: [`गंगोत्री`, `सियाचिन`, `पिंडारी`, `जेमू`], ans: 1, exp: `काराकोरम पर्वत श्रेणी में स्थित सियाचिन हिमनद (लगभग 76 किमी) भारत का सबसे बड़ा पर्वतीय हिमनद है।` },
+      { q: `वह काल्पनिक रेखा जिसके ऊपर वर्ष भर बर्फ जमी रहती है, क्या कहलाती है?`, opts: [`समताप रेखा`, `हिमरेखा`, `समोच्च रेखा`, `अक्षांश रेखा`], ans: 1, exp: `हिमरेखा (Snowline) वह ऊँचाई सीमा है जिसके ऊपर साल भर हिम आवरण बना रहता है।` },
+      { q: `हिमनद के शीर्ष पर पर्वतीय दीवार और बर्फ के बीच की गहरी दरार को क्या कहते हैं?`, opts: [`क्रेवास`, `बर्गश्रुंड`, `अरेट`, `सर्क`], ans: 1, exp: `शीर्ष दीवार और हिमनद के बीच की दरार बर्गश्रुंड कहलाती है, जबकि सतह की अन्य दरारें क्रेवास होती हैं।` },
+      { q: `हिमनद द्वारा चट्टान की दरारों से बड़े शिलाखंड उखाड़ने की क्रिया क्या कहलाती है?`, opts: [`अपघर्षण`, `सन्निघर्षण`, `उत्पाटन`, `घोलन`], ans: 2, exp: `बर्फ द्वारा चट्टानी खंड उखाड़कर ले जाने को उत्पाटन (Plucking) और घिसने को अपघर्षण (Abrasion) कहते हैं।` },
+      { q: `आरामकुर्सी (Armchair) जैसी आकृति वाली हिमनद अपरदन स्थलाकृति कौन-सी है?`, opts: [`हॉर्न`, `सर्क`, `ड्रमलिन`, `एस्कर`], ans: 1, exp: `सर्क (या कोरी) हिमनद के शीर्ष पर अपरदन से बनी आरामकुर्सी जैसी अर्ध-गोलाकार घाटी होती है।` },
+      { q: `सर्क के गड्ढे में हिमनद पिघलने के बाद पानी भरने से कौन-सी झील बनती है?`, opts: [`गोखुर झील`, `टार्न झील`, `लैगून झील`, `क्रेटर झील`], ans: 1, exp: `सर्क बेसिन में निर्मित छोटी पर्वतीय झील टार्न झील (Tarn) कहलाती है, जबकि गोखुर झील नदी बनाती है।` },
+      { q: `जब तीन या अधिक सर्क पीछे की ओर कटकर एक बिंदु पर मिलते हैं, तो कौन-सी चोटी बनती है?`, opts: [`अरेट`, `हॉर्न`, `क्रैग`, `मेसा`], ans: 1, exp: `तीन या अधिक सर्क के मिलने से पिरामिडी चोटी 'हॉर्न' बनती है, जैसे स्विट्जरलैंड का मैटरहॉर्न।` },
+      { q: `दो विपरीत सर्क के मिलने से बना कंघी की धार जैसा तीक्ष्ण कटक क्या कहलाता है?`, opts: [`एस्कर`, `अरेट`, `पार्श्व हिमोढ़`, `केटल`], ans: 1, exp: `दो सर्क के मध्य बचे नुकीले पर्वतीय कटक को अरेट (Arête) कहते हैं।` },
+      { q: `नदी की V-आकार की घाटी को हिमनद किस आकार की घाटी में रूपांतरित कर देता है?`, opts: [`I-आकार`, `U-आकार`, `L-आकार`, `C-आकार`], ans: 1, exp: `हिमनद तल व किनारों दोनों को घिसकर नदी की V-घाटी को चौड़ी व चपटी U-आकार की घाटी बना देता है।` },
+      { q: `लटकती घाटी (Hanging Valley) में हिमनद पिघलने के बाद प्रायः क्या बनता है?`, opts: [`डेल्टा`, `जलप्रपात`, `गोखुर झील`, `बरखान`], ans: 1, exp: `मुख्य गहरी घाटी से ऊँचाई पर लटकी सहायक घाटी से गिरने वाली धारा जलप्रपात का निर्माण करती है।` },
+      { q: `समुद्र के जल में डूबी हुई गहरी U-आकार की हिमनद घाटी क्या कहलाती है?`, opts: [`रिया तट`, `फियोर्ड`, `एश्चुअरी`, `सर्क`], ans: 1, exp: `फियोर्ड जलमग्न हिमनद घाटी होती है; नॉर्वे का समुद्र तट फियोर्ड के लिए विश्व प्रसिद्ध है।` },
+      { q: `किस अपरदनात्मक स्थलाकृति में एक ढाल चिकना (अपघर्षण से) और दूसरा खुरदरा (उत्पाटन से) होता है?`, opts: [`ड्रमलिन`, `भेड़पीठ शैल`, `अंतस्थ हिमोढ़`, `एस्कर`], ans: 1, exp: `भेड़पीठ शैल (Roche Moutonnée) में हिमनद के आने की दिशा चिकनी और जाने की दिशा खुरदरी होती है।` },
+      { q: `क्रैग और टेल (Crag and Tail) स्थलाकृति में 'क्रैग' किससे बना होता है?`, opts: [`कोमल मिट्टी से`, `कठोर चट्टान से`, `केवल रेत से`, `बर्फ से`], ans: 1, exp: `आगे स्थित कठोर ज्वालामुखी/चट्टानी टीला 'क्रैग' कहलाता है जो अपने पीछे नरम चट्टान (टेल) को बचा लेता है।` },
+      { q: `हिमनद के अंतिम सिरे पर पिघलने से जमा हुए मलबे की कटक को क्या कहते हैं?`, opts: [`पार्श्व हिमोढ़`, `मध्यस्थ हिमोढ़`, `अंतस्थ हिमोढ़`, `तलस्थ हिमोढ़`], ans: 2, exp: `हिमनद के अग्र सिरे (Snout) पर मलबे के निक्षेपण से अंतस्थ या सीमांत हिमोढ़ (Terminal Moraine) बनता है।` },
+      { q: `दो घाटी हिमनदों के आपस में मिलने पर उनके आंतरिक पार्श्व हिमोढ़ जुड़कर क्या बनाते हैं?`, opts: [`मध्यस्थ हिमोढ़`, `अंतस्थ हिमोढ़`, `एस्कर`, `ड्रमलिन्स`], ans: 0, exp: `दो हिमनदों के संगम पर दोनों के भीतरी पार्श्व हिमोढ़ मिलकर बीच में मध्यस्थ हिमोढ़ (Medial Moraine) बनाते हैं।` },
+      { q: `'अंडों की टोकरी' (Basket of Eggs) स्थलाकृति किससे संबंधित है?`, opts: [`सर्क`, `ड्रमलिन`, `फियोर्ड`, `बर्गश्रुंड`], ans: 1, exp: `उल्टी नाव या अंडे के आधे हिस्से जैसे दिखने वाले ड्रमलिन टीले समूह में 'अंडों की टोकरी' स्थलाकृति बनाते हैं।` },
+      { q: `निम्नलिखित में से कौन-सी स्थलाकृति हिमनद और पिघले जल के संयुक्त (Fluvio-glacial) निक्षेपण से बनती है?`, opts: [`हॉर्न`, `भेड़पीठ शैल`, `एस्कर`, `लटकती घाटी`], ans: 2, exp: `एस्कर और हिमानी-धौत मैदान हिमनद के नीचे या आगे बहने वाले पिघले जल के संयुक्त निक्षेपण से बनते हैं।` },
+      { q: `हिमानी-धौत मैदान (Outwash Plain) में दबे बर्फ के खंड पिघलने से बने गड्ढे क्या कहलाते हैं?`, opts: [`केटल`, `अरेट`, `सर्क`, `क्रैग`], ans: 0, exp: `धौत मैदान में बर्फ के टुकड़ों के पिघलने से बने गड्ढे 'केटल' कहलाते हैं (जल भरने पर केटल झील)।` },
+      { q: `समुद्र में तैरते हुए हिमशैल (Iceberg) का लगभग कितना भाग जल की सतह के ऊपर दिखाई देता है?`, opts: [`1/2 भाग`, `1/9 भाग`, `3/4 भाग`, `2/3 भाग`], ans: 1, exp: `बर्फ के घनत्व के कारण हिमशैल का लगभग 1/9 भाग पानी के ऊपर और 8/9 भाग पानी के नीचे डूबा रहता है।` }
+    ];
+
+    const THEMES = [
+      {
+        id: `t1`,
+        name: `विषय 1: हिमनद का परिचय एवं प्रकार`,
+        conceptId: `concept-1`,
+        topics: [
+          { id: `top1`, title: `हिमनद की परिभाषा व महाद्वीपीय / पर्वतीय / गिरिपद प्रकार` },
+          { id: `top2`, title: `हिमरेखा (Snowline) एवं अक्षांश के अनुसार ऊँचाई` },
+          { id: `top3`, title: `बर्गश्रुंड, क्रेवास और हिमशैल (Iceberg) में अंतर` }
+        ]
+      },
+      {
+        id: `t2`,
+        name: `विषय 2: अपरदन प्रक्रिया व द्रव्यमान संतुलन`,
+        conceptId: `concept-2`,
+        topics: [
+          { id: `top4`, title: `उत्पाटन (Plucking) और अपघर्षण (Abrasion) क्रिया` },
+          { id: `top5`, title: `हिमनद द्रव्यमान संतुलन (संचयन बनाम पिघलाव)` },
+          { id: `top6`, title: `हिमनद गति को प्रभावित करने वाले कारक (ढाल, मोटाई)` }
+        ]
+      },
+      {
+        id: `t3`,
+        name: `विषय 3: पर्वतीय अपरदनात्मक स्थलाकृतियाँ`,
+        conceptId: `concept-3`,
+        topics: [
+          { id: `top7`, title: `सर्क (कोरी) एवं आरामकुर्सी आकृति का आरेख` },
+          { id: `top8`, title: `टार्न झील, अरेट कटक एवं हॉर्न चोटी (मैटरहॉर्न)` },
+          { id: `top9`, title: `शीर्ष अपरदन (Headward Erosion) की भूमिका` }
+        ]
+      },
+      {
+        id: `t4`,
+        name: `विषय 4: नदी की V-घाटी बनाम हिमनद की U-घाटी`,
+        conceptId: `concept-4`,
+        topics: [
+          { id: `top10`, title: `V-आकार की नदी घाटी का U-आकार की घाटी में रूपांतरण` },
+          { id: `top11`, title: `लटकती घाटी (Hanging Valley) व जलप्रपात निर्माण` },
+          { id: `top12`, title: `फियोर्ड (Fjord) तट एवं नॉर्वे का उदाहरण` }
+        ]
+      },
+      {
+        id: `t5`,
+        name: `विषय 5: भेड़पीठ शैल एवं क्रैग-टेल`,
+        conceptId: `concept-5`,
+        topics: [
+          { id: `top13`, title: `भेड़पीठ शैल (Roche Moutonnée) की चिकनी व खुरदरी ढाल` },
+          { id: `top14`, title: `क्रैग और टेल (Crag & Tail) एवं एडिनबर्ग उदाहरण` },
+          { id: `top15`, title: `भेड़पीठ शैल बनाम ड्रमलिन (मुख्य परीक्षा अंतर)` }
+        ]
+      },
+      {
+        id: `t6`,
+        name: `विषय 6: निक्षेपण एवं हिमानी-जलीय स्थलाकृतियाँ`,
+        conceptId: `concept-6`,
+        topics: [
+          { id: `top16`, title: `हिमोढ़ के प्रकार (पार्श्व, मध्यस्थ, तलस्थ, अंतस्थ)` },
+          { id: `top17`, title: `ड्रमलिन ('अंडों की टोकरी') एवं एस्कर कटक` },
+          { id: `top18`, title: `हिमानी-धौत मैदान, केटल और केम स्थलाकृतियाँ` }
+        ]
+      }
+    ];
+
+    let appState = {
+      completedSections: [],
+      flippedCards: [],
+      masteredCards: [],
+      quizAnswers: {},
+      quizFilter: `all`,
+      flashFilter: `all`,
+      sim: { slope: 20, thickness: 240, rock: 5, balance: -30 },
+      dailyMinutes: 50,
+      checkedTopics: [],
+      topicConfidence: {},
+      timetableView: `compact`
+    };
+
+    let saveTimer = null;
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          /* ignore sandbox preview rejections silently */
+        }
+      }
+    }
+
+    function scheduleSave() {
+      if (saveTimer) clearTimeout(saveTimer);
+      saveTimer = setTimeout(function () {
+        persistState();
+      }, 180);
+    }
+
+    // --- Section Completion Progress ---
+    function toggleSectionComplete(secId) {
+      const idx = appState.completedSections.indexOf(secId);
+      if (idx >= 0) {
+        appState.completedSections.splice(idx, 1);
+      } else {
+        appState.completedSections.push(secId);
+      }
+      renderSectionProgress();
+      scheduleSave();
+    }
+
+    function resetStudyProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `पुष्टि के लिए पुनः दबाएँ`;
+        setTimeout(function () {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = `प्रगति रीसेट करें`;
+          }
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `प्रगति रीसेट करें`;
+      appState.completedSections = [];
+      renderSectionProgress();
+      scheduleSave();
+    }
+
+    function renderSectionProgress() {
+      const total = 6;
+      const doneCount = appState.completedSections.length;
+      const pct = Math.round((doneCount / total) * 100);
+
+      const textEl = document.getElementById('overall-study-text');
+      const fillEl = document.getElementById('study-progress-fill');
+      const barEl = document.getElementById('study-progressbar');
+      const pillsEl = document.getElementById('section-status-pills');
+
+      if (textEl) textEl.textContent = `${doneCount} / ${total} अवधारणा भाग पूर्ण (${pct}%)`;
+      if (fillEl) fillEl.style.width = `${pct}%`;
+      if (barEl) barEl.setAttribute('aria-valuenow', String(pct));
+
+      const names = [`1. परिचय`, `2. प्रक्रिया`, `3. सर्क/हॉर्न`, `4. V बनाम U घाटी`, `5. भेड़पीठ शैल`, `6. निक्षेपण`];
+      if (pillsEl) {
+        pillsEl.innerHTML = names.map(function (nm, i) {
+          const id = `c${i + 1}`;
+          const isDone = appState.completedSections.indexOf(id) >= 0;
+          return `<span class="status-pill ${isDone ? 'status-pill--done' : ''}">${isDone ? '✓ ' : ''}${nm}</span>`;
+        }).join('');
+      }
+
+      for (let i = 1; i <= 6; i++) {
+        const id = `c${i}`;
+        const btn = document.querySelector(`[data-sec-btn="${id}"]`);
+        if (btn) {
+          const isDone = appState.completedSections.indexOf(id) >= 0;
+          btn.textContent = isDone ? `✓ पूर्ण हुआ` : `पूर्ण चिह्नित करें`;
+          btn.classList.toggle('btn--done', isDone);
+        }
+      }
+    }
+
+    // --- Flashcards ---
+    function filterFlashcards(cat, btnEl) {
+      appState.flashFilter = cat;
+      const buttons = document.querySelectorAll('#flashcards .filter-btn');
+      buttons.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+      if (btnEl) btnEl.setAttribute('aria-pressed', 'true');
+      renderFlashcards();
+      scheduleSave();
+    }
+
+    function toggleFlipCard(cardId) {
+      const idx = appState.flippedCards.indexOf(cardId);
+      if (idx >= 0) {
+        appState.flippedCards.splice(idx, 1);
+      } else {
+        appState.flippedCards.push(cardId);
+      }
+      renderFlashcards();
+      scheduleSave();
+    }
+
+    function toggleMasterCard(cardId) {
+      const idx = appState.masteredCards.indexOf(cardId);
+      if (idx >= 0) {
+        appState.masteredCards.splice(idx, 1);
+      } else {
+        appState.masteredCards.push(cardId);
+      }
+      renderFlashcards();
+      scheduleSave();
+    }
+
+    function renderFlashcards() {
+      const grid = document.getElementById('flashcard-grid');
+      const masteryText = document.getElementById('flashcard-mastery-text');
+      if (masteryText) {
+        masteryText.textContent = `याद किए गए शब्द: ${appState.masteredCards.length} / ${FLASHCARDS.length} · किसी भी कार्ड को पलटने के लिए बटन दबाएँ`;
+      }
+      if (!grid) return;
+
+      const filtered = FLASHCARDS.filter(function (c) {
+        return appState.flashFilter === 'all' || c.cat === appState.flashFilter;
+      });
+
+      const catNames = { basic: `मूल अवधारणा`, erosion: `अपरदन`, deposition: `निक्षेपण` };
+      grid.innerHTML = filtered.map(function (card) {
+        const isFlipped = appState.flippedCards.indexOf(card.id) >= 0;
+        const isMastered = appState.masteredCards.indexOf(card.id) >= 0;
+        return `
+          <div class="flashcard ${isFlipped ? 'flashcard--flipped' : ''}">
+            <div>
+              <span class="label">${catNames[card.cat] || ''}</span>
+              ${isFlipped
+                ? `<div class="flashcard-front-term">${card.term}</div><p class="flashcard-back-def">${card.def}</p>`
+                : `<div class="flashcard-front-term">${card.term}</div><p class="caption-sage">परिभाषा देखने के लिए कार्ड पलटें</p>`
+              }
+            </div>
+            <div class="flashcard-actions">
+              <button type="button" class="btn btn--sm" aria-pressed="${isFlipped}" onclick="toggleFlipCard('${card.id}')">${isFlipped ? 'सामने देखें' : 'परिभाषा देखें'}</button>
+              <button type="button" class="btn btn--sm ${isMastered ? 'btn--done' : ''}" aria-pressed="${isMastered}" onclick="toggleMasterCard('${card.id}')">${isMastered ? '✓ याद हुआ' : 'याद चिह्नित'}</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // --- Simulator (Dedicated Slider / Number Handlers) ---
+    function clampNum(v, min, max) {
+      const n = Number(v);
+      if (Number.isNaN(n)) return min;
+      return Math.min(max, Math.max(min, n));
+    }
+
+    function syncFromSliderSlope(val) {
+      const v = clampNum(val, 5, 45);
+      appState.sim.slope = v;
+      const inp = document.getElementById('input-slope');
+      if (inp) inp.value = v;
+      updateSimOutputs();
+      scheduleSave();
+    }
+    function syncFromNumberSlope(val) {
+      const v = clampNum(val, 5, 45);
+      appState.sim.slope = v;
+      const sld = document.getElementById('slider-slope');
+      if (sld) sld.value = v;
+      updateSimOutputs();
+      scheduleSave();
+    }
+
+    function syncFromSliderThickness(val) {
+      const v = clampNum(val, 50, 800);
+      appState.sim.thickness = v;
+      const inp = document.getElementById('input-thickness');
+      if (inp) inp.value = v;
+      updateSimOutputs();
+      scheduleSave();
+    }
+    function syncFromNumberThickness(val) {
+      const v = clampNum(val, 50, 800);
+      appState.sim.thickness = v;
+      const sld = document.getElementById('slider-thickness');
+      if (sld) sld.value = v;
+      updateSimOutputs();
+      scheduleSave();
+    }
+
+    function syncFromSliderRock(val) {
+      const v = clampNum(val, 1, 10);
+      appState.sim.rock = v;
+      const inp = document.getElementById('input-rock');
+      if (inp) inp.value = v;
+      updateSimOutputs();
+      scheduleSave();
+    }
+    function syncFromNumberRock(val) {
+      const v = clampNum(val, 1, 10);
+      appState.sim.rock = v;
+      const sld = document.getElementById('slider-rock');
+      if (sld) sld.value = v;
+      updateSimOutputs();
+      scheduleSave();
+    }
+
+    function syncFromSliderBalance(val) {
+      const v = clampNum(val, -200, 200);
+      appState.sim.balance = v;
+      const inp = document.getElementById('input-balance');
+      if (inp) inp.value = v;
+      updateSimOutputs();
+      scheduleSave();
+    }
+    function syncFromNumberBalance(val) {
+      const v = clampNum(val, -200, 200);
+      appState.sim.balance = v;
+      const sld = document.getElementById('slider-balance');
+      if (sld) sld.value = v;
+      updateSimOutputs();
+      scheduleSave();
+    }
+
+    function applySimPreset(preset) {
+      if (preset === 'gangotri') {
+        appState.sim = { slope: 22, thickness: 260, rock: 6, balance: -40 };
+      } else if (preset === 'antarctica') {
+        appState.sim = { slope: 7, thickness: 750, rock: 7, balance: 20 };
+      } else if (preset === 'melting') {
+        appState.sim = { slope: 30, thickness: 110, rock: 4, balance: -160 };
+      }
+      syncSimInputsToState();
+      updateSimOutputs();
+      scheduleSave();
+    }
+
+    function syncSimInputsToState() {
+      const pairs = [
+        ['slope', appState.sim.slope],
+        ['thickness', appState.sim.thickness],
+        ['rock', appState.sim.rock],
+        ['balance', appState.sim.balance]
+      ];
+      pairs.forEach(function (pair) {
+        const s = document.getElementById(`slider-${pair[0]}`);
+        const n = document.getElementById(`input-${pair[0]}`);
+        if (s) s.value = pair[1];
+        if (n) n.value = pair[1];
+      });
+    }
+
+    function updateSimOutputs() {
+      const slope = appState.sim.slope;
+      const thick = appState.sim.thickness;
+      const rock = appState.sim.rock;
+      const bal = appState.sim.balance;
+
+      const speed = Math.round((slope * 1.45) + (thick * 0.14) + Math.max(0, bal * 0.08));
+      const erosionRaw = Math.round(Math.min(100, Math.max(8, ((thick / 800) * 58 + (slope / 45) * 42) * (1.28 - rock * 0.06))));
+
+      let balStatus = `संतुलित (स्थिर)`;
+      if (bal > 20) balStatus = `बढ़ता हुआ (+${bal} सेमी/वर्ष)`;
+      else if (bal < -20) balStatus = `पीछे हटता (${bal} सेमी/वर्ष)`;
+
+      let erosionLabel = `मध्यम`;
+      let valleyStage = `V से U रूपांतरण`;
+      if (erosionRaw >= 68) {
+        erosionLabel = `तीव्र`;
+        valleyStage = `पूर्ण चौड़ी U-घाटी`;
+      } else if (erosionRaw <= 34) {
+        erosionLabel = `धीमा`;
+        valleyStage = `प्रारंभिक V-घाटी रूप`;
+      }
+
+      const outSpeed = document.getElementById('out-speed');
+      const outBal = document.getElementById('out-balance-status');
+      const outErosion = document.getElementById('out-erosion');
+      const outValley = document.getElementById('out-valley-stage');
+      const simExp = document.getElementById('sim-explanation');
+
+      if (outSpeed) outSpeed.textContent = `${speed} मी./वर्ष`;
+      if (outBal) outBal.textContent = balStatus;
+      if (outErosion) outErosion.textContent = `${erosionLabel} (${erosionRaw}/100)`;
+      if (outValley) outValley.textContent = valleyStage;
+
+      // Update live SVG valley cross-section width based on erosionRaw & ice height based on thickness
+      const halfWidth = 45 + Math.round((erosionRaw / 100) * 85); // 45..130
+      const floorY = 148 + Math.round((erosionRaw / 100) * 16);
+      const xLeft = 210 - halfWidth;
+      const xRight = 210 + halfWidth;
+      const iceTopY = Math.max(45, floorY - Math.round((thick / 800) * 95));
+
+      const rockPath = document.getElementById('sim-valley-rock');
+      const icePath = document.getElementById('sim-glacier-fill');
+      const svgLbl = document.getElementById('sim-svg-label');
+
+      if (rockPath) {
+        rockPath.setAttribute('d', `M 10,25 L ${xLeft},${floorY - 12} Q 210,${floorY + 14} ${xRight},${floorY - 12} L 410,25 L 410,180 L 10,180 Z`);
+      }
+      if (icePath) {
+        const wallXLeft = Math.round(xLeft - (floorY - iceTopY) * 0.45);
+        const wallXRight = Math.round(xRight + (floorY - iceTopY) * 0.45);
+        icePath.setAttribute('d', `M ${wallXLeft},${iceTopY} Q 210,${iceTopY + 12} ${wallXRight},${iceTopY} L ${xRight},${floorY - 12} Q 210,${floorY + 14} ${xLeft},${floorY - 12} Z`);
+      }
+      if (svgLbl) {
+        svgLbl.textContent = `${valleyStage} · गति ${speed} मी./वर्ष`;
+        svgLbl.setAttribute('y', String(Math.min(floorY - 4, iceTopY + 26)));
+      }
+      if (simExp) {
+        simExp.textContent = bal < -50
+          ? `ऋणात्मक संतुलन (${bal} सेमी/वर्ष) के कारण हिमनद पीछे हट रहा है, जिससे आगे अंतस्थ हिमोढ़ और आउटवाश मैदान बनेंगे।`
+          : `अपरदन शक्ति ${erosionRaw}/100 है: ${thick} मी. मोटी बर्फ ${slope}° ढाल पर प्रबल उत्पाटन और अपघर्षण कर रही है।`;
+      }
+    }
+
+    // --- 20-Question Quiz ---
+    function selectQuizOption(qIdx, optIdx) {
+      if (appState.quizAnswers[qIdx] !== undefined) return;
+      appState.quizAnswers[qIdx] = optIdx;
+      renderQuiz();
+      scheduleSave();
+    }
+
+    function setQuizFilter(mode) {
+      appState.quizFilter = mode;
+      const bAll = document.getElementById('quiz-filter-all');
+      const bWrong = document.getElementById('quiz-filter-wrong');
+      if (bAll) bAll.setAttribute('aria-pressed', mode === 'all' ? 'true' : 'false');
+      if (bWrong) bWrong.setAttribute('aria-pressed', mode === 'wrong' ? 'true' : 'false');
+      renderQuiz();
+      scheduleSave();
+    }
+
+    function resetQuiz(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `पुष्टि के लिए पुनः दबाएँ`;
+        setTimeout(function () {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = `क्विज़ रीसेट करें`;
+          }
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `क्विज़ रीसेट करें`;
+      appState.quizAnswers = {};
+      appState.quizFilter = 'all';
+      setQuizFilter('all');
+      scheduleSave();
+    }
+
+    function renderQuiz() {
+      let correctCount = 0;
+      let answeredCount = 0;
+      QUIZ_QUESTIONS.forEach(function (q, i) {
+        const chosen = appState.quizAnswers[i];
+        if (chosen !== undefined) {
+          answeredCount++;
+          if (chosen === q.ans) correctCount++;
+        }
+      });
+
+      const scoreHeading = document.getElementById('quiz-score-heading');
+      if (scoreHeading) {
+        scoreHeading.textContent = `स्कोर: ${correctCount} / ${QUIZ_QUESTIONS.length} सही (उत्तर दिए: ${answeredCount} / ${QUIZ_QUESTIONS.length})`;
+      }
+
+      const listEl = document.getElementById('quiz-list');
+      if (!listEl) return;
+
+      const visibleIndices = [];
+      QUIZ_QUESTIONS.forEach(function (q, i) {
+        if (appState.quizFilter === 'wrong') {
+          if (appState.quizAnswers[i] !== undefined && appState.quizAnswers[i] !== q.ans) {
+            visibleIndices.push(i);
+          }
+        } else {
+          visibleIndices.push(i);
+        }
+      });
+
+      if (visibleIndices.length === 0) {
+        listEl.innerHTML = `<p class="measure">अभी कोई गलत उत्तर नहीं है! सभी 20 प्रश्नों को देखने के लिए 'सभी 20 प्रश्न' चुनें।</p>`;
+        return;
+      }
+
+      listEl.innerHTML = visibleIndices.map(function (i) {
+        const q = QUIZ_QUESTIONS[i];
+        const chosen = appState.quizAnswers[i];
+        const isAnswered = chosen !== undefined;
+        const isCorrect = chosen === q.ans;
+
+        const optsHtml = q.opts.map(function (opt, oIdx) {
+          let cls = `btn quiz-opt`;
+          if (isAnswered) {
+            if (oIdx === q.ans) cls += ` quiz-opt--correct`;
+            else if (oIdx === chosen) cls += ` quiz-opt--wrong`;
+          }
+          return `<button type="button" class="${cls}" ${isAnswered ? 'disabled' : ''} onclick="selectQuizOption(${i}, ${oIdx})">${oIdx + 1}. ${opt}</button>`;
+        }).join('');
+
+        return `
+          <div class="quiz-card">
+            <div><span class="label">प्रश्न ${i + 1} / ${QUIZ_QUESTIONS.length}</span></div>
+            <div style="font-weight: 500;">${q.q}</div>
+            <div class="quiz-options">${optsHtml}</div>
+            ${isAnswered
+              ? `<div class="quiz-feedback"><strong>${isCorrect ? '✓ सही उत्तर:' : '✕ गलत उत्तर:'}</strong> ${q.exp}</div>`
+              : ``
+            }
+          </div>
+        `;
+      }).join('');
+    }
+
+    // --- Exam Revision Tracker ---
+    function syncFromSliderDailyMins(val) {
+      const v = clampNum(val, 20, 120);
+      appState.dailyMinutes = v;
+      const inp = document.getElementById('input-daily-mins');
+      if (inp) inp.value = v;
+      renderDailySplit();
+      renderTimetable();
+      scheduleSave();
+    }
+    function syncFromNumberDailyMins(val) {
+      const v = clampNum(val, 20, 120);
+      appState.dailyMinutes = v;
+      const sld = document.getElementById('slider-daily-mins');
+      if (sld) sld.value = v;
+      renderDailySplit();
+      renderTimetable();
+      scheduleSave();
+    }
+
+    function renderDailySplit() {
+      const mins = appState.dailyMinutes || 50;
+      const disp = document.getElementById('daily-mins-display');
+      const sRead = document.getElementById('split-read');
+      const sCards = document.getElementById('split-cards');
+      const sPrac = document.getElementById('split-practice');
+
+      const r = Math.round(mins * 0.4);
+      const c = Math.round(mins * 0.3);
+      const p = mins - r - c;
+
+      if (disp) disp.textContent = `${mins} मिनट / दिन`;
+      if (sRead) sRead.textContent = `${r} मिनट`;
+      if (sCards) sCards.textContent = `${c} मिनट`;
+      if (sPrac) sPrac.textContent = `${p} मिनट`;
+    }
+
+    function toggleTopicCheck(topicId) {
+      const idx = appState.checkedTopics.indexOf(topicId);
+      if (idx >= 0) {
+        appState.checkedTopics.splice(idx, 1);
+      } else {
+        appState.checkedTopics.push(topicId);
+      }
+      renderTrackerAll();
+      scheduleSave();
+    }
+
+    function setTopicConfidence(topicId, level) {
+      appState.topicConfidence[topicId] = level;
+      renderTrackerAll();
+      scheduleSave();
+    }
+
+    function setTimetableView(view) {
+      appState.timetableView = view;
+      const b1 = document.getElementById('tt-view-compact');
+      const b2 = document.getElementById('tt-view-all');
+      if (b1) b1.setAttribute('aria-pressed', view === 'compact' ? 'true' : 'false');
+      if (b2) b2.setAttribute('aria-pressed', view === 'all' ? 'true' : 'false');
+      renderTimetable();
+      scheduleSave();
+    }
+
+    function renderTrackerAll() {
+      let totalTopics = 0;
+      let checkedCount = 0;
+      let confSum = 0;
+
+      const themeGrid = document.getElementById('theme-progress-grid');
+      const checklistEl = document.getElementById('checklist-container');
+      const focusEl = document.getElementById('focus-list-body');
+      const focusCountEl = document.getElementById('focus-count');
+
+      const weakItems = [];
+      let themeCardsHtml = ``;
+      let checklistHtml = ``;
+
+      THEMES.forEach(function (th) {
+        let thDone = 0;
+        const thTotal = th.topics.length;
+
+        const rowsHtml = th.topics.map(function (tp) {
+          totalTopics++;
+          const isChecked = appState.checkedTopics.indexOf(tp.id) >= 0;
+          const conf = appState.topicConfidence[tp.id] || 'okay';
+          if (isChecked) {
+            checkedCount++;
+            thDone++;
+          }
+          if (conf === 'strong') confSum += 100;
+          else if (conf === 'okay') confSum += 55;
+          else confSum += 15;
+
+          if (conf === 'weak') {
+            weakItems.push({ topic: tp, themeName: th.name, conceptId: th.conceptId });
+          }
+
+          return `
+            <div class="topic-row">
+              <label class="topic-check-label">
+                <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleTopicCheck('${tp.id}')">
+                <span>${tp.title}</span>
+              </label>
+              <div class="conf-group" role="group" aria-label="आत्मविश्वास स्तर">
+                <button type="button" class="conf-btn conf-btn--weak" aria-pressed="${conf === 'weak'}" onclick="setTopicConfidence('${tp.id}', 'weak')">कमजोर</button>
+                <button type="button" class="conf-btn conf-btn--okay" aria-pressed="${conf === 'okay'}" onclick="setTopicConfidence('${tp.id}', 'okay')">ठीक-ठाक</button>
+                <button type="button" class="conf-btn conf-btn--strong" aria-pressed="${conf === 'strong'}" onclick="setTopicConfidence('${tp.id}', 'strong')">मजबूत</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        const thPct = Math.round((thDone / thTotal) * 100);
+        themeCardsHtml += `
+          <div class="theme-bar-card">
+            <div style="display: flex; justify-content: space-between; gap: var(--space-xs); align-items: baseline;">
+              <span style="font-size: 0.9rem; font-weight: 500;">${th.name}</span>
+              <span class="label">${thDone}/${thTotal} (${thPct}%)</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width: ${thPct}%;"></div>
+            </div>
+          </div>
+        `;
+
+        checklistHtml += `
+          <div class="checklist-group">
+            <div class="checklist-group-head">
+              <strong>${th.name}</strong>
+              <span class="label">${thDone} / ${thTotal} पूर्ण</span>
+            </div>
+            ${rowsHtml}
+          </div>
+        `;
+      });
+
+      const overallPct = totalTopics > 0 ? Math.round((checkedCount / totalTopics) * 100) : 0;
+      const confAvg = totalTopics > 0 ? Math.round(confSum / totalTopics) : 0;
+
+      const overallText = document.getElementById('tracker-overall-text');
+      const overallFill = document.getElementById('tracker-overall-fill');
+      if (overallText) overallText.textContent = `कुल पूर्ण विषय: ${checkedCount} / ${totalTopics} (${overallPct}%) · आत्मविश्वास स्कोर: ${confAvg}%`;
+      if (overallFill) overallFill.style.width = `${overallPct}%`;
+      if (themeGrid) themeGrid.innerHTML = themeCardsHtml;
+      if (checklistEl) checklistEl.innerHTML = checklistHtml;
+
+      // Focus List
+      if (focusCountEl) focusCountEl.textContent = String(weakItems.length);
+      if (focusEl) {
+        if (weakItems.length === 0) {
+          focusEl.innerHTML = `<p class="measure" style="color: var(--on-surface-variant);">अभी कोई विषय 'कमजोर' के रूप में चिह्नित नहीं है। किसी भी कठिन विषय पर 'कमजोर' चुनें ताकि वह यहाँ प्राथमिकता सूची में आ जाए।</p>`;
+        } else {
+          focusEl.innerHTML = weakItems.map(function (w) {
+            return `
+              <div class="focus-item">
+                <div>
+                  <div style="font-weight: 500;">${w.topic.title}</div>
+                  <span class="label">${w.themeName} · सुझाव: आरेख बनाएँ व MCQ दोहराएँ</span>
+                </div>
+                <a href="#${w.conceptId}" class="btn btn--sm">पढ़ें</a>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+
+      renderTimetable();
+    }
+
+    function formatHindiDate(dt) {
+      const months = [`जनवरी`, `फ़रवरी`, `मार्च`, `अप्रैल`, `मई`, `जून`, `जुलाई`, `अगस्त`, `सितंबर`, `अक्तूबर`, `नवंबर`, `दिसंबर`];
+      return `${dt.getDate()} ${months[dt.getMonth()]} ${dt.getFullYear()}`;
+    }
+
+    function renderTimetable() {
+      const tbody = document.getElementById('timetable-tbody');
+      if (!tbody) return;
+
+      const mins = appState.dailyMinutes || 50;
+      const r = Math.round(mins * 0.4);
+      const c = Math.round(mins * 0.3);
+      const p = mins - r - c;
+
+      // Build weighted topic queue prioritizing Weak -> Okay -> Strong
+      const weakQueue = [];
+      const okayQueue = [];
+      const strongQueue = [];
+
+      THEMES.forEach(function (th) {
+        th.topics.forEach(function (tp) {
+          const conf = appState.topicConfidence[tp.id] || 'okay';
+          const item = { title: tp.title, theme: th.name, conf: conf };
+          if (conf === 'weak') weakQueue.push(item);
+          else if (conf === 'okay') okayQueue.push(item);
+          else strongQueue.push(item);
+        });
+      });
+
+      const cyclePool = [];
+      weakQueue.forEach(function (x) { cyclePool.push(x); cyclePool.push(x); });
+      okayQueue.forEach(function (x) { cyclePool.push(x); });
+      strongQueue.forEach(function (x) { cyclePool.push(x); });
+      if (cyclePool.length === 0) cyclePool.push({ title: `अध्याय 1.3 समग्र अभ्यास`, theme: `सभी विषय`, conf: `okay` });
+
+      // Generate day-by-day rows from today until Feb 15, 2027
+      const now = new Date();
+      const startDay = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const examDay = new Date(2027, 1, 15); // Feb 15, 2027
+
+      const allDays = [];
+      let cursor = new Date(startDay.getTime());
+      let guard = 0;
+      while (cursor <= examDay && guard < 180) {
+        allDays.push(new Date(cursor.getTime()));
+        cursor.setDate(cursor.getDate() + 1);
+        guard++;
+      }
+
+      if (allDays.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="3">परीक्षा तिथि पूर्ण हो चुकी है। अंतिम पुनरावृत्ति व 20-MCQ क्विज़ का अभ्यास करें।</td></tr>`;
+        return;
+      }
+
+      const totalDays = allDays.length;
+      const rows = allDays.map(function (dt, idx) {
+        const daysFromEnd = totalDays - 1 - idx; // 0 = exam day, 1 = Feb 14, 2 = Feb 13, 3 = Feb 12
+        let rowClass = ``;
+        let focusText = ``;
+        let planText = ``;
+
+        if (daysFromEnd === 0) {
+          rowClass = `exam-day-row`;
+          focusText = `परीक्षा दिवस (15 फ़रवरी 2027) — शांत रहें और आत्मविश्वास से उत्तर लिखें`;
+          planText = `सुबह केवल प्रमुख आरेख नामों की 10-मिनट झलक`;
+        } else if (daysFromEnd === 1) {
+          rowClass = `final-3-row`;
+          focusText = `अंतिम दिन (-1): संपूर्ण अध्याय 20-MCQ मॉक टेस्ट व फ्लैशकार्ड त्वरित दोहराव`;
+          planText = `${r} मि. सभी मुख्य परिभाषाएँ + ${c + p} मि. पूर्ण 20-MCQ अभ्यास`;
+        } else if (daysFromEnd === 2) {
+          rowClass = `final-3-row`;
+          focusText = `अंतिम दिन (-2): कमजोर विषय सूची एवं V-घाटी बनाम U-घाटी अंतर प्रश्न`;
+          planText = `${r} मि. कमजोर विषय पठन + ${c} मि. अंतर तालिका + ${p} मि. गलत MCQ सुधार`;
+        } else if (daysFromEnd === 3) {
+          rowClass = `final-3-row`;
+          focusText = `अंतिम दिन (-3): सभी अपरदनात्मक व निक्षेपात्मक आरेखों का अभ्यास (सर्क, हॉर्न, हिमोढ़)`;
+          planText = `${r} मि. आरेख निर्माण + ${c} मि. शब्दावली कार्ड्स + ${p} मि. दीर्घ-उत्तर रूपरेखा`;
+        } else {
+          const topicObj = cyclePool[idx % cyclePool.length];
+          const tag = topicObj.conf === 'weak' ? ` [प्राथमिकता: कमजोर]` : (topicObj.conf === 'okay' ? ` [मध्यम अभ्यास]` : ` [त्वरित दोहराव]`);
+          focusText = `${topicObj.title}${tag}`;
+          planText = `${r} मि. पठन/आरेख · ${c} मि. फ्लैशकार्ड्स · ${p} मि. MCQ`;
+        }
+
+        return { idx: idx, daysFromEnd: daysFromEnd, dt: dt, rowClass: rowClass, focusText: focusText, planText: planText };
+      });
+
+      const visibleRows = appState.timetableView === 'compact'
+        ? rows.filter(function (rw) { return rw.idx < 10 || rw.daysFromEnd <= 3; })
+        : rows;
+
+      let html = ``;
+      let gapInserted = false;
+      visibleRows.forEach(function (rw) {
+        if (appState.timetableView === 'compact' && !gapInserted && rw.idx >= 10 && rw.daysFromEnd <= 3) {
+          gapInserted = true;
+          html += `<tr><td colspan="3" style="text-align: center; color: var(--on-surface-variant);">… मध्यवर्ती दैनिक चक्र (सभी दिन देखने हेतु ऊपर बटन चुनें) …</td></tr>`;
+        }
+        html += `
+          <tr class="${rw.rowClass}">
+            <td style="white-space: nowrap;">${formatHindiDate(rw.dt)}</td>
+            <td>${rw.focusText}</td>
+            <td>${rw.planText}</td>
+          </tr>
+        `;
+      });
+
+      tbody.innerHTML = html;
+    }
+
+    function updateCountdown() {
+      const now = new Date();
+      const diff = EXAM_DATE.getTime() - now.getTime();
+      const dEl = document.getElementById('cd-days');
+      const hEl = document.getElementById('cd-hours');
+      const mEl = document.getElementById('cd-mins');
+      const sEl = document.getElementById('cd-secs');
+      const headEl = document.getElementById('countdown-headline');
+
+      if (diff <= 0) {
+        if (dEl) dEl.textContent = `0`;
+        if (hEl) hEl.textContent = `0`;
+        if (mEl) mEl.textContent = `0`;
+        if (sEl) sEl.textContent = `0`;
+        if (headEl) headEl.textContent = `परीक्षा दिवस आ गया है — शुभकामनाएँ!`;
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      if (dEl) dEl.textContent = String(days);
+      if (hEl) hEl.textContent = String(hours).padStart(2, '0');
+      if (mEl) mEl.textContent = String(mins).padStart(2, '0');
+      if (sEl) sEl.textContent = String(secs).padStart(2, '0');
+    }
+
+    // --- Initialization ---
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (Array.isArray(saved.completedSections)) appState.completedSections = saved.completedSections;
+            if (Array.isArray(saved.flippedCards)) appState.flippedCards = saved.flippedCards;
+            if (Array.isArray(saved.masteredCards)) appState.masteredCards = saved.masteredCards;
+            if (saved.quizAnswers && typeof saved.quizAnswers === 'object') appState.quizAnswers = saved.quizAnswers;
+            if (typeof saved.quizFilter === 'string') appState.quizFilter = saved.quizFilter;
+            if (typeof saved.flashFilter === 'string') appState.flashFilter = saved.flashFilter;
+            if (saved.sim && typeof saved.sim === 'object') appState.sim = Object.assign(appState.sim, saved.sim);
+            if (typeof saved.dailyMinutes === 'number') appState.dailyMinutes = saved.dailyMinutes;
+            if (Array.isArray(saved.checkedTopics)) appState.checkedTopics = saved.checkedTopics;
+            if (saved.topicConfidence && typeof saved.topicConfidence === 'object') appState.topicConfidence = saved.topicConfidence;
+            if (typeof saved.timetableView === 'string') appState.timetableView = saved.timetableView;
+          }
+        } catch (err) {
+          /* fallback to defaults */
+        }
+      }
+
+      // Sync daily minutes controls
+      const sDaily = document.getElementById('slider-daily-mins');
+      const nDaily = document.getElementById('input-daily-mins');
+      if (sDaily) sDaily.value = appState.dailyMinutes;
+      if (nDaily) nDaily.value = appState.dailyMinutes;
+
+      // Sync flashcard filter buttons
+      const flashBtns = document.querySelectorAll('#flashcards .filter-btn');
+      const fMap = { all: 0, basic: 1, erosion: 2, deposition: 3 };
+      flashBtns.forEach(function (b, i) {
+        b.setAttribute('aria-pressed', i === (fMap[appState.flashFilter] || 0) ? 'true' : 'false');
+      });
+
+      // Sync quiz filter buttons
+      const qb1 = document.getElementById('quiz-filter-all');
+      const qb2 = document.getElementById('quiz-filter-wrong');
+      if (qb1) qb1.setAttribute('aria-pressed', appState.quizFilter === 'all' ? 'true' : 'false');
+      if (qb2) qb2.setAttribute('aria-pressed', appState.quizFilter === 'wrong' ? 'true' : 'false');
+
+      // Sync timetable view buttons
+      const tb1 = document.getElementById('tt-view-compact');
+      const tb2 = document.getElementById('tt-view-all');
+      if (tb1) tb1.setAttribute('aria-pressed', appState.timetableView === 'compact' ? 'true' : 'false');
+      if (tb2) tb2.setAttribute('aria-pressed', appState.timetableView === 'all' ? 'true' : 'false');
+
+      syncSimInputsToState();
+      renderSectionProgress();
+      renderFlashcards();
+      updateSimOutputs();
+      renderQuiz();
+      renderDailySplit();
+      renderTrackerAll();
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
