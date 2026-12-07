@@ -1,0 +1,2699 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="terracotta">
+  <title>वायु के कार्य (अध्याय १.४) — कक्षा १० WBBSE भूगोल अध्ययन एवं परीक्षा ट्रैकर</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Terracotta style palette */
+      --background: #f9f3eb;
+      --surface-container-low: #f3e9dc;
+      --surface-container: #ede0d0;
+      --surface-container-high: #e4d4c0;
+      --surface-card: #fcf8f2;
+
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
+
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+      --secondary-border: #c4b29e;
+      --primary-border: #c98a6b;
+      --tertiary-border: #b5d6c9;
+      --error-border: #e2b4b4;
+
+      --primary: #b84a24;
+      --on-primary: #ffffff;
+      --primary-container: #f7ebe0;
+      --on-primary-container: #7d2e12;
+      --secondary: #8f6524;
+      --secondary-container: #f5ebd8;
+      --on-secondary-container: #5c4014;
+      --tertiary: #1d6356;
+      --tertiary-container: #e1efe9;
+      --on-tertiary-container: #13473d;
+      --error: #b82929;
+      --on-error: #ffffff;
+      --error-container: #fbeaea;
+      --on-error-container: #7d1919;
+
+      --positive: #1d6356;
+      --warning: #8f6524;
+      --focus: #b84a24;
+
+      --data-1: #b84a24;
+      --data-2: #1d6356;
+      --data-3: #b5893e;
+      --data-4: #8c3838;
+      --data-context: #a39384;
+
+      /* Typography — Devanagari first, matching Terracotta serif/sans pairing */
+      --font-headline: 'Noto Serif Devanagari', 'Cormorant Garamond', serif;
+      --font-body: 'Noto Sans Devanagari', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Noto Sans Devanagari', 'Plus Jakarta Sans', sans-serif;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.15rem, 1.4rem + 2.8vw, 3.45rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.2rem);
+      --subhead-size: clamp(1.15rem, 1.02rem + 0.45vw, 1.4rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.1rem);
+      --label-size: clamp(0.78rem, 0.75rem + 0.12vw, 0.85rem);
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-arch: 28px 28px 6px 6px;
+      --rounded-full: 9999px;
+
+      /* Effects */
+      --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.04);
+      --soft-shadow-raised: 0 8px 28px rgb(38 27 21 / 0.07);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-gradient: linear-gradient(90deg, #d8c3b0, #b5893e, #d8c3b0);
+      --focus-shadow: 0 0 0 3px var(--background), 0 0 0 5px var(--focus);
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: none;
+      box-shadow: var(--focus-shadow);
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1140px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography helpers */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      font-weight: 600;
+      letter-spacing: 0;
+    }
+    p {
+      margin: 0;
+      max-width: 68ch;
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      letter-spacing: 0;
+      color: var(--on-surface);
+      margin-top: var(--space-sm);
+    }
+    .title em {
+      font-style: normal;
+      color: var(--primary);
+      text-decoration: underline;
+      text-decoration-color: var(--secondary);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 6px;
+    }
+
+    .section-title {
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      margin-top: var(--space-xs);
+      margin-bottom: var(--space-sm);
+    }
+    .section-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .subhead {
+      font-size: var(--subhead-size);
+      line-height: 1.35;
+      color: var(--on-surface);
+    }
+
+    .lede {
+      font-size: clamp(1.05rem, 1rem + 0.3vw, 1.2rem);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-md);
+      max-width: 64ch;
+    }
+
+    /* Terracotta Defining Treatments */
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-block: var(--space-lg);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+
+    .badge-emerald {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--tertiary-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .badge-terracotta {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--primary-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    .badge-brass {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    /* Arch Metric Cards */
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+
+    .arch-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .arch-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .arch-card.is-featured {
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+    }
+    .arch-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .arch-figure {
+      font-family: var(--font-headline);
+      font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.35rem);
+      font-weight: 700;
+      color: var(--on-surface);
+      line-height: 1.15;
+    }
+    .arch-caption {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+
+    /* Quick Section Jump Navigation */
+    .chapter-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--soft-shadow);
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-card);
+      border: 1px solid var(--outline-variant);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: var(--label-size);
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .nav-pill:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Section Containers & Tonal Bands */
+    .study-section {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--soft-shadow);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .study-section.band-alt {
+      background: var(--surface-container);
+    }
+
+    .section-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--warm-hairline);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--on-primary-container);
+    }
+
+    .btn-secondary {
+      background: var(--surface-card);
+      color: var(--on-surface);
+      border-color: var(--secondary-border);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-high);
+    }
+
+    .btn-complete {
+      background: var(--surface-card);
+      color: var(--on-surface);
+      border-color: var(--secondary-border);
+    }
+    .btn-complete.is-done {
+      background: var(--tertiary);
+      color: var(--on-primary);
+      border-color: var(--tertiary);
+    }
+
+    .btn-filter {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-card);
+      color: var(--on-surface-variant);
+      border: 1px solid var(--outline-variant);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn-filter:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .btn-filter.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Adaptive Card Grid & Container Query */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .card-wrapper { container-type: inline-size; }
+
+    .info-card {
+      background: var(--surface-card);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      box-shadow: var(--soft-shadow);
+    }
+
+    /* Interactive Diagram Lab Layout */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .lab-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .diagram-stage {
+      background: var(--surface-card);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      min-height: 290px;
+    }
+    .diagram-svg {
+      width: 100%;
+      height: auto;
+      min-height: 230px;
+      display: block;
+      border-radius: var(--rounded);
+      background: var(--background);
+    }
+    .lab-detail {
+      background: var(--surface-card);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      justify-content: space-between;
+    }
+    .detail-facts {
+      display: grid;
+      gap: var(--space-sm);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .detail-facts li {
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      border-left: 3px solid var(--primary);
+      font-size: 0.96rem;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--rounded-lg);
+      border: var(--warm-hairline);
+      background: var(--surface-card);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.96rem;
+    }
+    thead tr {
+      background: var(--surface-container);
+    }
+    th, td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    th {
+      font-family: var(--font-label);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    tbody tr:last-child td { border-bottom: none; }
+
+    /* Progress Bar */
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      width: 0%;
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .progress-fill.is-terracotta {
+      background: var(--primary);
+    }
+
+    /* Flip Cards */
+    .flashcard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .flip-card {
+      perspective: 1000px;
+      min-height: 235px;
+      cursor: pointer;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      min-height: 235px;
+      transition: transform var(--dur-long) var(--ease-in-out);
+      transform-style: preserve-3d;
+    }
+    .flip-card.is-flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      background: var(--surface-card);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--soft-shadow);
+    }
+    .flip-face.is-back {
+      transform: rotateY(180deg);
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+    }
+    .flip-face.is-mastered {
+      border-color: var(--tertiary);
+    }
+    .flip-term {
+      font-family: var(--font-headline);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .flip-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Common Mistakes Cards */
+    .mistake-card {
+      background: var(--surface-card);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .mistake-wrong {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      border: 1px solid var(--error-border);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.95rem;
+    }
+    .mistake-right {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--tertiary-border);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.95rem;
+    }
+
+    /* 20-Question Quiz */
+    .quiz-summary-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-card);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+    }
+    .quiz-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quiz-item {
+      background: var(--surface-card);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .quiz-opt {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      text-align: left;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .quiz-opt.is-correct {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-color: var(--tertiary);
+      font-weight: 700;
+    }
+    .quiz-opt.is-wrong {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      border-color: var(--error);
+    }
+    .quiz-feedback {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.93rem;
+      background: var(--surface-container-low);
+      border-left: 3px solid var(--secondary);
+    }
+
+    /* Exam Revision Tracker */
+    .tracker-dashboard {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .tracker-panel {
+      background: var(--surface-card);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .topic-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+    }
+    .topic-left {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .topic-check {
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      margin-top: 2px;
+      accent-color: var(--tertiary);
+      cursor: pointer;
+    }
+    .conf-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .conf-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-card);
+      color: var(--on-surface-variant);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .conf-btn.is-weak {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      border-color: var(--error);
+    }
+    .conf-btn.is-okay {
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+      border-color: var(--secondary);
+    }
+    .conf-btn.is-strong {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-color: var(--tertiary);
+    }
+
+    .focus-card {
+      background: var(--primary-container);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .focus-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-card);
+      border-radius: var(--rounded);
+      border-left: 3px solid var(--error);
+    }
+
+    .timer-box {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .timer-display {
+      font-family: var(--font-headline);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .inline-status {
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-weight: 600;
+      min-height: 1.2em;
+    }
+
+    .footer-source {
+      text-align: center;
+      padding: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      border-top: var(--warm-hairline);
+    }
+
+    /* Container Queries */
+    @container (min-width: 520px) {
+      .split-inner {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-md);
+      }
+    }
+    @container (max-width: 519px) {
+      .split-inner {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: var(--space-md);
+      }
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 860px) {
+      .lab-grid,
+      .tracker-dashboard {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-lg);
+      }
+      .study-section {
+        padding: var(--space-md);
+      }
+      .topic-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Hero Header -->
+    <header>
+      <div class="kicker">
+        <i data-lucide="compass" aria-hidden="true"></i>
+        <span>कक्षा १० • WBBSE भूगोल • अध्याय १.४</span>
+      </div>
+      <h1 class="title">मरुभूमि के शिल्पकार: <em>वायु के कार्य</em> और स्थलाकृतियाँ</h1>
+      <p class="lede">
+        मरुस्थलीय एवं अर्ध-मरुस्थलीय क्षेत्रों में वनस्पति की कमी और शुष्क जलवायु के कारण वायु (पवन) अपरदन, परिवहन तथा निक्षेपण की सबसे प्रभावशाली बहिर्जात शक्ति है। यहाँ अध्याय १.४ के प्रत्येक सिद्धांत, आरेख, फ़्लैशकार्ड, २०-प्रश्न परीक्षा और १५ फ़रवरी २०२७ पुनरावृत्ति ट्रैकर का क्रमबद्ध अध्ययन करें।
+      </p>
+
+      <!-- 4 Terracotta Arch Summary Cards -->
+      <div class="arch-grid" aria-label="अध्ययन और परीक्षा सारांश">
+        <div class="arch-card">
+          <span class="arch-label">अध्याय पूर्णता</span>
+          <span class="arch-figure" id="hero-sections-count">0 / 6</span>
+          <span class="arch-caption" id="hero-sections-pct">0% अध्ययन पूर्ण</span>
+        </div>
+        <div class="arch-card">
+          <span class="arch-label">लक्ष्य परीक्षा तिथि</span>
+          <span class="arch-figure" id="hero-countdown-days">-- दिन</span>
+          <span class="arch-caption">१५ फ़रवरी २०२७</span>
+        </div>
+        <div class="arch-card">
+          <span class="arch-label">दैनिक अध्ययन समय</span>
+          <span class="arch-figure">50 मिनट</span>
+          <span class="arch-caption">स्मार्ट समय विभाजन</span>
+        </div>
+        <div class="arch-card is-featured">
+          <span class="arch-label">अभ्यास व कमज़ोर विषय</span>
+          <span class="arch-figure" id="hero-weak-count">0 विषय</span>
+          <span class="arch-caption" id="hero-quiz-score">क्विज़ स्कोर: 0 / 20</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Quick Jump Navigation -->
+    <nav class="chapter-nav" aria-label="अध्याय के अनुभाग">
+      <a class="nav-pill" href="#sec-overview">१. परिचय व प्रक्रियाएँ</a>
+      <a class="nav-pill" href="#sec-erosion">२. अपरदन स्थलाकृतियाँ</a>
+      <a class="nav-pill" href="#sec-deposition">३. निक्षेपण स्थलाकृतियाँ</a>
+      <a class="nav-pill" href="#sec-joint">४. वायु व जल का संयुक्त कार्य</a>
+      <a class="nav-pill" href="#sec-desertification">५. मरुस्थल व मरुस्थलीकरण</a>
+      <a class="nav-pill" href="#sec-flashcards">६. फ़्लैशकार्ड्स</a>
+      <a class="nav-pill" href="#sec-mistakes">७. सामान्य भ्रांतियाँ</a>
+      <a class="nav-pill" href="#sec-quiz">८. २०-प्रश्न परीक्षा</a>
+      <a class="nav-pill" href="#sec-tracker">९. १५ फ़रवरी २०२७ ट्रैकर</a>
+    </nav>
+
+    <div class="ornament-rule" aria-hidden="true"><span>◆ अध्ययन मार्गदर्शिका ◆</span></div>
+
+    <!-- Section 1: Overview, Transport & Wind Erosion Processes -->
+    <section id="sec-overview" class="study-section">
+      <div class="section-header-row">
+        <div>
+          <span class="badge-emerald">अनुभाग १ • आधारभूत अवधारणा</span>
+          <h2 class="section-title">मरुस्थलों में वायु ही प्रमुख शिल्पकार क्यों है?</h2>
+          <p>वनस्पति का अभाव, अत्यधिक शुष्कता और ढीली रेत वायु को अपरदन व निक्षेपण का सबसे शक्तिशाली कारक बनाते हैं।</p>
+        </div>
+        <button type="button" class="btn btn-complete" id="btn-sec-overview" onclick="toggleSectionComplete('overview')">
+          अनुभाग १ पूर्ण चिह्नित करें
+        </button>
+      </div>
+
+      <div class="card-grid">
+        <article class="info-card">
+          <span class="kicker">१. मरुस्थल में सक्रियता</span>
+          <h3 class="subhead">भौगोलिक परिस्थितियाँ</h3>
+          <p>सहारा, थार, कालाहारी, अटाकामा और गोबी जैसे उष्ण व शीतोष्ण मरुस्थलों में वार्षिक वर्षा बहुत कम (२५ सेमी से कम) होती है। पौधों की जड़ें मिट्टी को बाँध नहीं पातीं, इसलिए तेज पवन बिना रुकावट धूल व रेत को उड़ा ले जाती है।</p>
+        </article>
+        <article class="info-card">
+          <span class="kicker">२. परिवहन की तीन विधियाँ</span>
+          <h3 class="subhead">रेत व धूल की गति</h3>
+          <p><strong>निलंबन (Suspension):</strong> अत्यंत सूक्ष्म धूलकण हवा में तैरकर सैकड़ों किमी दूर उड़ते हैं।<br>
+          <strong>उत्परिवर्तन / उछलन (Saltation):</strong> मध्यम रेत के कण सतह पर उछल-उछल कर आगे बढ़ते हैं।<br>
+          <strong>कर्षण (Surface Creep):</strong> भारी कंकड़-पत्थर सतह पर लुढ़कते हुए चलते हैं।</p>
+        </article>
+        <article class="info-card">
+          <span class="kicker">३. निक्षेपण के कारण</span>
+          <h3 class="subhead">पवन का जमाव कार्य</h3>
+          <p>जब वायु के मार्ग में कोई चट्टान या झाड़ी जैसा अवरोध आता है, या पवन का वेग कम हो जाता है, या वह नमी वाले क्षेत्र में प्रवेश करती है, तो वह अपने साथ लाए कणों को जमा कर देती है।</p>
+        </article>
+      </div>
+
+      <!-- Interactive Process Explorer -->
+      <div>
+        <h3 class="subhead" style="margin-bottom: var(--space-sm);">वायु अपरदन की तीन प्रक्रियाएँ (चुनकर आरेख देखें)</h3>
+        <div class="lab-tabs" role="group" aria-label="वायु अपरदन प्रक्रियाएँ">
+          <button type="button" class="btn-filter is-active" id="proc-btn-deflation" onclick="selectProcess('deflation')">अपवाहन (Deflation)</button>
+          <button type="button" class="btn-filter" id="proc-btn-abrasion" onclick="selectProcess('abrasion')">अवघर्ष / अपघर्षण (Abrasion)</button>
+          <button type="button" class="btn-filter" id="proc-btn-attrition" onclick="selectProcess('attrition')">सन्निघर्षण (Attrition)</button>
+        </div>
+      </div>
+
+      <div class="lab-grid">
+        <div class="diagram-stage">
+          <svg id="svg-process" class="diagram-svg" viewBox="0 0 520 250" role="img" aria-label="वायु अपरदन प्रक्रिया का आरेख"></svg>
+          <span class="arch-label" id="proc-caption">पवन द्वारा ढीली मिट्टी व रेत का उड़ना</span>
+        </div>
+        <div class="lab-detail">
+          <div>
+            <span class="badge-terracotta" id="proc-tag">प्रक्रिया १</span>
+            <h3 class="subhead" id="proc-title" style="margin-top: var(--space-sm);">अपवाहन (Deflation)</h3>
+            <p id="proc-desc" style="margin-top: var(--space-sm);">तेज गति से चलने वाली वायु द्वारा मरुस्थल की सूखी, ढीली मिट्टी और रेत के कणों को उड़ाकर ले जाने की प्रक्रिया को अपवाहन कहते हैं।</p>
+          </div>
+          <ul class="detail-facts" id="proc-facts"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Erosional Landforms -->
+    <section id="sec-erosion" class="study-section band-alt">
+      <div class="section-header-row">
+        <div>
+          <span class="badge-emerald">अनुभाग २ • अपरदनात्मक स्थलाकृतियाँ</span>
+          <h2 class="section-title">वायु अपरदन से निर्मित <em>७ प्रमुख स्थलाकृतियाँ</em></h2>
+          <p>कठोर और कोमल चट्टानों की व्यवस्था तथा पवन की ऊँचाई के अनुसार मरुस्थल में विचित्र आकृतियाँ बनती हैं। नीचे किसी भी स्थलाकृति को चुनें।</p>
+        </div>
+        <button type="button" class="btn btn-complete" id="btn-sec-erosion" onclick="toggleSectionComplete('erosion')">
+          अनुभाग २ पूर्ण चिह्नित करें
+        </button>
+      </div>
+
+      <div class="lab-tabs" role="group" aria-label="अपरदन स्थलाकृतियाँ">
+        <button type="button" class="btn-filter is-active" id="ero-btn-mushroom" onclick="selectErosion('mushroom')">छत्रक शिला / गारा</button>
+        <button type="button" class="btn-filter" id="ero-btn-zeugen" onclick="selectErosion('zeugen')">ज्यूगेन (Zeugen)</button>
+        <button type="button" class="btn-filter" id="ero-btn-yardang" onclick="selectErosion('yardang')">यारडांग (Yardang)</button>
+        <button type="button" class="btn-filter" id="ero-btn-inselberg" onclick="selectErosion('inselberg')">इनसेलबर्ग</button>
+        <button type="button" class="btn-filter" id="ero-btn-deflation_basin" onclick="selectErosion('deflation_basin')">अपवाहन गर्त</button>
+        <button type="button" class="btn-filter" id="ero-btn-oasis" onclick="selectErosion('oasis')">मरुद्यान (Oasis)</button>
+        <button type="button" class="btn-filter" id="ero-btn-pavement" onclick="selectErosion('pavement')">डेजर्ट पेवमेंट</button>
+      </div>
+
+      <div class="lab-grid">
+        <div class="diagram-stage">
+          <svg id="svg-erosion" class="diagram-svg" viewBox="0 0 520 260" role="img" aria-label="अपरदनात्मक स्थलाकृति आरेख"></svg>
+          <span class="arch-label" id="ero-caption">कठोर ऊपरी चट्टान और पतला निचला स्तंभ</span>
+        </div>
+        <div class="lab-detail">
+          <div>
+            <span class="badge-terracotta" id="ero-tag">अवघर्ष द्वारा निर्मित</span>
+            <h3 class="subhead" id="ero-title" style="margin-top: var(--space-sm);">छत्रक शिला या गारा (Mushroom Rock / Gour)</h3>
+            <p id="ero-desc" style="margin-top: var(--space-sm);"></p>
+          </div>
+          <ul class="detail-facts" id="ero-facts"></ul>
+        </div>
+      </div>
+
+      <!-- Comparison Table: Zeugen vs Yardang -->
+      <div>
+        <h3 class="subhead" style="margin-bottom: var(--space-sm);">बोर्ड परीक्षा तुलना: ज्यूगेन बनाम यारडांग</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>तुलना का आधार</th>
+                <th>ज्यूगेन (Zeugen)</th>
+                <th>यारडांग (Yardang)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>चट्टानों की व्यवस्था</strong></td>
+                <td>कठोर और कोमल चट्टानें <strong>क्षैतिज (समतल)</strong> रूप में एक के ऊपर एक पाई जाती हैं।</td>
+                <td>कठोर और कोमल चट्टानें <strong>ऊर्ध्वाधर (खड़ी)</strong> रूप में समानांतर पाई जाती हैं।</td>
+              </tr>
+              <tr>
+                <td><strong>आकृति</strong></td>
+                <td>दवात, मेज के ढक्कन या मशरूम जैसी समतल शीर्ष वाली संरचना।</td>
+                <td>मुर्गे की कलगी या नाक जैसी लंबी, संकरी व तीक्ष्ण कटक (दीवारें)।</td>
+              </tr>
+              <tr>
+                <td><strong>प्रमुख प्रक्रिया</strong></td>
+                <td>ऊपरी कठोर परत की दरारों से घुसकर पवन नीचे की कोमल परत को काटती है।</td>
+                <td>पवन कोमल परतों को गहरी नालियों में काटती है और कठोर परतें खड़ी रह जाती हैं।</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Depositional Landforms -->
+    <section id="sec-deposition" class="study-section">
+      <div class="section-header-row">
+        <div>
+          <span class="badge-emerald">अनुभाग ३ • निक्षेपात्मक स्थलाकृतियाँ</span>
+          <h2 class="section-title">बालुका स्तूप (<em>बरखान व सीफ़</em>) तथा लोएस</h2>
+          <p>पवन का वेग कम होने या मार्ग में अवरोध आने पर रेत के टीले (बालुका स्तूप) तथा मरुस्थल के बाहर महीन धूल के मैदान (लोएस) बनते हैं।</p>
+        </div>
+        <button type="button" class="btn btn-complete" id="btn-sec-deposition" onclick="toggleSectionComplete('deposition')">
+          अनुभाग ३ पूर्ण चिह्नित करें
+        </button>
+      </div>
+
+      <div class="lab-tabs" role="group" aria-label="निक्षेपण स्थलाकृतियाँ">
+        <button type="button" class="btn-filter is-active" id="dep-btn-barchan" onclick="selectDeposition('barchan')">बरखान (Barchan)</button>
+        <button type="button" class="btn-filter" id="dep-btn-seif" onclick="selectDeposition('seif')">सीफ़ (Seif)</button>
+        <button type="button" class="btn-filter" id="dep-btn-loess" onclick="selectDeposition('loess')">लोएस (Loess)</button>
+      </div>
+
+      <div class="lab-grid">
+        <div class="diagram-stage">
+          <svg id="svg-deposition" class="diagram-svg" viewBox="0 0 520 260" role="img" aria-label="निक्षेपात्मक स्थलाकृति आरेख"></svg>
+          <span class="arch-label" id="dep-caption">अर्धचंद्राकार स्तूप — दोनों सींग पवन की दिशा में आगे</span>
+        </div>
+        <div class="lab-detail">
+          <div>
+            <span class="badge-terracotta" id="dep-tag">निक्षेपण स्थलाकृति</span>
+            <h3 class="subhead" id="dep-title" style="margin-top: var(--space-sm);">बरखान (Barchan)</h3>
+            <p id="dep-desc" style="margin-top: var(--space-sm);"></p>
+          </div>
+          <ul class="detail-facts" id="dep-facts"></ul>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>विशेषता</th>
+              <th>बरखान (Barchan)</th>
+              <th>सीफ़ (Seif)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>आकार व अर्थ</strong></td>
+              <td>अर्धचंद्राकार (Crescent) बालुका स्तूप।</td>
+              <td>अरबी में अर्थ ‘तलवार’ — लंबी, सीधी व तीक्ष्ण कटक।</td>
+            </tr>
+            <tr>
+              <td><strong>पवन से संबंध</strong></td>
+              <td>पवन की दिशा के <strong>लंबवत (आड़ा)</strong> बनता है; दो सींग हवा की दिशा में आगे बढ़ते हैं।</td>
+              <td>पवन की दिशा के <strong>समानांतर (अनुलंब)</strong> कई किलोमीटर तक फैला रहता है।</td>
+            </tr>
+            <tr>
+              <td><strong>पवन परिवर्तन</strong></td>
+              <td>एक ही दिशा से निरंतर बहने वाली पवन से बनता है।</td>
+              <td>जब पवन की दिशा बदलती है तो बरखान का एक सींग बढ़कर सीफ़ बन जाता है।</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 4: Joint Action of Wind and Water -->
+    <section id="sec-joint" class="study-section band-alt">
+      <div class="section-header-row">
+        <div>
+          <span class="badge-emerald">अनुभाग ४ • संयुक्त कार्य</span>
+          <h2 class="section-title">वायु एवं जल के संयुक्त कार्य से निर्मित स्थलाकृतियाँ</h2>
+          <p>मरुस्थलों में आकस्मिक मूसलाधार वर्षा से अस्थायी जलधाराएँ बहती हैं। पर्वतों से घिरे बेसिन (<strong>बोलसन</strong>) में जल और वायु मिलकर चार प्रमुख स्थलाकृतियाँ बनाते हैं।</p>
+        </div>
+        <button type="button" class="btn btn-complete" id="btn-sec-joint" onclick="toggleSectionComplete('joint')">
+          अनुभाग ४ पूर्ण चिह्नित करें
+        </button>
+      </div>
+
+      <div class="lab-tabs" role="group" aria-label="संयुक्त कार्य स्थलाकृतियाँ">
+        <button type="button" class="btn-filter is-active" id="jnt-btn-pediment" onclick="selectJoint('pediment')">पेडिमेंट (Pediment)</button>
+        <button type="button" class="btn-filter" id="jnt-btn-bajada" onclick="selectJoint('bajada')">बजादा (Bajada)</button>
+        <button type="button" class="btn-filter" id="jnt-btn-wadi" onclick="selectJoint('wadi')">वादी (Wadi)</button>
+        <button type="button" class="btn-filter" id="jnt-btn-playa" onclick="selectJoint('playa')">प्लाया (Playa)</button>
+      </div>
+
+      <div class="lab-grid">
+        <div class="diagram-stage">
+          <svg id="svg-joint" class="diagram-svg" viewBox="0 0 520 260" role="img" aria-label="बोलसन क्षेत्र में पेडिमेंट, बजादा, वादी और प्लाया का आरेख"></svg>
+          <span class="arch-label" id="jnt-caption">पर्वत की तलहटी से केंद्र तक क्रम: पेडिमेंट → बजादा → प्लाया</span>
+        </div>
+        <div class="lab-detail">
+          <div>
+            <span class="badge-terracotta" id="jnt-tag">वायु + अस्थायी जल</span>
+            <h3 class="subhead" id="jnt-title" style="margin-top: var(--space-sm);">पेडिमेंट (Pediment)</h3>
+            <p id="jnt-desc" style="margin-top: var(--space-sm);"></p>
+          </div>
+          <ul class="detail-facts" id="jnt-facts"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Types of Deserts & Desertification -->
+    <section id="sec-desertification" class="study-section">
+      <div class="section-header-row">
+        <div>
+          <span class="badge-emerald">अनुभाग ५ • पर्यावरण एवं मरुस्थल</span>
+          <h2 class="section-title">मरुस्थल के प्रकार तथा <em>मरुस्थलीकरण</em> की रोकथाम</h2>
+          <p>सतह की बनावट के आधार पर मरुस्थलों का वर्गीकरण तथा उपजाऊ भूमि के मरुस्थल में बदलने (मरुस्थलीकरण) के कारण व समाधान।</p>
+        </div>
+        <button type="button" class="btn btn-complete" id="btn-sec-desertification" onclick="toggleSectionComplete('desertification')">
+          अनुभाग ५ पूर्ण चिह्नित करें
+        </button>
+      </div>
+
+      <div>
+        <h3 class="subhead" style="margin-bottom: var(--space-sm);">धरातल के अनुसार मरुस्थल के चार प्रकार</h3>
+        <div class="card-grid">
+          <article class="info-card">
+            <span class="badge-brass">१. रेतीला मरुस्थल</span>
+            <h4 class="subhead">अर्ग (Erg)</h4>
+            <p>रेत के विशाल समुद्र व बालुका स्तूपों से ढका मरुस्थल। उदाहरण: सहारा का ग्रैंड अर्ग तथा भारत का थार मरुस्थल।</p>
+          </article>
+          <article class="info-card">
+            <span class="badge-brass">२. पथरीला मरुस्थल</span>
+            <h4 class="subhead">रेग / सेरीर (Reg / Serir)</h4>
+            <p>वायु द्वारा बारीक रेत उड़ जाने के बाद कंकड़-पत्थरों की चादर से ढकी सतह (डेजर्ट पेवमेंट)। उदाहरण: अल्जीरिया का रेग।</p>
+          </article>
+          <article class="info-card">
+            <span class="badge-brass">३. चट्टानी मरुस्थल</span>
+            <h4 class="subhead">हम्मादा (Hamada)</h4>
+            <p>नंगी, कठोर और समतल चट्टानों से बनी ऊँची पठारी मरुभूमि जहाँ रेत लगभग नहीं होती। उदाहरण: सहारा का हम्मादा।</p>
+          </article>
+          <article class="info-card">
+            <span class="badge-brass">४. शीत मरुस्थल</span>
+            <h4 class="subhead">Cold Desert</h4>
+            <p>अत्यधिक ठंडे किंतु शुष्क एवं कम वर्षा वाले क्षेत्र। उदाहरण: मध्य एशिया का गोबी मरुस्थल व भारत का लद्दाख।</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="card-wrapper">
+        <div class="info-card">
+          <span class="kicker">पर्यावरणीय संकट — WBBSE दीर्घ उत्तरीय प्रश्न</span>
+          <h3 class="subhead">मरुस्थलीकरण (Desertification): परिभाषा, कारण और रोकथाम</h3>
+          <p><strong>परिभाषा:</strong> जलवायु परिवर्तन और मानवीय हस्तक्षेप के कारण जब अर्ध-शुष्क या उपजाऊ कृषि भूमि अपनी उत्पादकता खोकर मरुस्थल में बदल जाती है, तो उसे मरुस्थलीकरण कहते हैं।</p>
+          <div class="split-inner" style="margin-top: var(--space-sm);">
+            <div class="mistake-wrong">
+              <strong>मुख्य कारण:</strong>
+              <ul style="margin: var(--space-xs) 0 0; padding-left: var(--space-lg);">
+                <li><strong>अत्यधिक पशुचारण (Overgrazing):</strong> मवेशियों द्वारा घास चरने से मिट्टी ढीली हो जाती है।</li>
+                <li><strong>वनों की कटाई (Deforestation):</strong> मरुस्थल के किनारों पर पेड़ कटने से हवा रेत को आगे बढ़ाती है।</li>
+                <li><strong>त्रुटिपूर्ण कृषि व अत्यधिक सिंचाई:</strong> मिट्टी में लवणीकरण व क्षरण बढ़ना।</li>
+                <li><strong>सूखा व जलवायु परिवर्तन:</strong> अनियमित वर्षा और बढ़ता तापमान।</li>
+              </ul>
+            </div>
+            <div class="mistake-right">
+              <strong>रोकथाम के उपाय:</strong>
+              <ul style="margin: var(--space-xs) 0 0; padding-left: var(--space-lg);">
+                <li><strong>हरित मेखला (Green Belt) व वृक्षारोपण:</strong> मरुस्थल की सीमा पर पेड़ों की कतारें लगाना (जैसे थार के पूर्व में अरावली हरित पट्टी)।</li>
+                <li><strong>नियंत्रित पशुचारण:</strong> चरागाहों का बारी-बारी से उपयोग।</li>
+                <li><strong>बालुका स्तूप स्थिरीकरण:</strong> रेत के टीलों पर काँटेदार झाड़ियाँ व घास उगाकर उन्हें फैलने से रोकना।</li>
+                <li><strong>वैज्ञानिक कृषि व जल संरक्षण:</strong> समोच्च जुताई तथा टपक सिंचाई (Drip irrigation)।</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ornament-rule" aria-hidden="true"><span>◆ स्मरण एवं अभ्यास ◆</span></div>
+
+    <!-- Section 6: Interactive Flashcards -->
+    <section id="sec-flashcards" class="study-section band-alt">
+      <div class="section-header-row">
+        <div>
+          <span class="badge-emerald">अनुभाग ६ • त्वरित पुनरावृत्ति</span>
+          <h2 class="section-title">प्रमुख शब्दावली फ़्लैशकार्ड्स</h2>
+          <p>परिभाषा देखने के लिए कार्ड पर क्लिक करें (या कीबोर्ड से Enter/Space दबाएँ)। याद होने पर “याद हो गया” चिह्नित करें।</p>
+        </div>
+        <div class="badge-terracotta" id="flashcard-mastery-badge">0 / 14 याद</div>
+      </div>
+
+      <div class="lab-tabs" role="group" aria-label="फ़्लैशकार्ड श्रेणी फ़िल्टर">
+        <button type="button" class="btn-filter is-active" id="fc-cat-all" onclick="filterFlashcards('all')">सभी (14)</button>
+        <button type="button" class="btn-filter" id="fc-cat-process" onclick="filterFlashcards('process')">प्रक्रियाएँ</button>
+        <button type="button" class="btn-filter" id="fc-cat-erosion" onclick="filterFlashcards('erosion')">अपरदन</button>
+        <button type="button" class="btn-filter" id="fc-cat-deposition" onclick="filterFlashcards('deposition')">निक्षेपण</button>
+        <button type="button" class="btn-filter" id="fc-cat-joint" onclick="filterFlashcards('joint')">संयुक्त व मरुस्थल</button>
+      </div>
+
+      <div class="flashcard-grid" id="flashcard-grid"></div>
+    </section>
+
+    <!-- Section 7: Common Mistakes -->
+    <section id="sec-mistakes" class="study-section">
+      <div class="section-header-row">
+        <div>
+          <span class="badge-emerald">अनुभाग ७ • परीक्षा सावधानियाँ</span>
+          <h2 class="section-title">सामान्य भ्रांतियाँ जो छात्र परीक्षा में करते हैं</h2>
+          <p>माध्यमिक परीक्षा में अंक कटने से बचाने के लिए इन ६ प्रमुख अंतरों को स्पष्ट रखें।</p>
+        </div>
+        <button type="button" class="btn btn-complete" id="btn-sec-mistakes" onclick="toggleSectionComplete('mistakes')">
+          अनुभाग ६ पूर्ण चिह्नित करें
+        </button>
+      </div>
+
+      <div class="card-grid">
+        <article class="mistake-card">
+          <h3 class="subhead">१. ज्यूगेन बनाम यारडांग की चट्टानें</h3>
+          <div class="mistake-wrong"><strong>सामान्य भूल:</strong> दोनों में चट्टानें एक ही तरह की होती हैं और दोनों में सिर्फ़ आकार अलग है।</div>
+          <div class="mistake-right"><strong>सही तथ्य:</strong> <strong>ज्यूगेन</strong> में कठोर व कोमल चट्टानें <strong>क्षैतिज (आड़ी)</strong> परतों में होती हैं, जबकि <strong>यारडांग</strong> में वे <strong>ऊर्ध्वाधर (खड़ी)</strong> रूप में समानांतर होती हैं।</div>
+        </article>
+        <article class="mistake-card">
+          <h3 class="subhead">२. बरखान के सींगों की दिशा</h3>
+          <div class="mistake-wrong"><strong>सामान्य भूल:</strong> बरखान के दोनों नुकीले सींग हवा के आने की दिशा (पीछे) की ओर मुड़े होते हैं।</div>
+          <div class="mistake-right"><strong>सही तथ्य:</strong> बरखान के दोनों सींग सदैव <strong>हवा के बहने की दिशा (आगे)</strong> की ओर निकले रहते हैं, और पवनमुखी ढाल मंद होता है।</div>
+        </article>
+        <article class="mistake-card">
+          <h3 class="subhead">३. अवघर्ष बनाम सन्निघर्षण</h3>
+          <div class="mistake-wrong"><strong>सामान्य भूल:</strong> हवा में कणों का आपस में टकराना ही अवघर्ष है।</div>
+          <div class="mistake-right"><strong>सही तथ्य:</strong> रेत के कणों का <strong>चट्टानों से रगड़ खाना अवघर्ष</strong> है, जबकि उड़ते कणों का <strong>आपस में टकराकर छोटा होना सन्निघर्षण</strong> है।</div>
+        </article>
+        <article class="mistake-card">
+          <h3 class="subhead">४. पेडिमेंट बनाम बजादा</h3>
+          <div class="mistake-wrong"><strong>सामान्य भूल:</strong> पेडिमेंट और बजादा दोनों निक्षेपण से बनने वाले मैदान हैं।</div>
+          <div class="mistake-right"><strong>सही तथ्य:</strong> पर्वत की तलहटी के पास का <strong>पेडिमेंट अपरदनात्मक</strong> चट्टानी मैदान है, जबकि उसके आगे का <strong>बजादा निक्षेपात्मक</strong> जलोढ़ मैदान है।</div>
+        </article>
+        <article class="mistake-card">
+          <h3 class="subhead">५. लोएस जमाव का स्थान</h3>
+          <div class="mistake-wrong"><strong>सामान्य भूल:</strong> लोएस के मैदान मरुस्थल के ठीक बीच में रेत से बनते हैं।</div>
+          <div class="mistake-right"><strong>सही तथ्य:</strong> लोएस अत्यंत महीन धूल (रेत नहीं) से <strong>मरुस्थल की सीमा से बहुत दूर</strong> आर्द्र या घास क्षेत्रों में जमता है (जैसे गोबी की धूल से चीन का लोएस मैदान)।</div>
+        </article>
+        <article class="mistake-card">
+          <h3 class="subhead">६. मरुद्यान बनाम प्लाया झील</h3>
+          <div class="mistake-wrong"><strong>सामान्य भूल:</strong> मरुद्यान और प्लाया दोनों मरुस्थल की खारे पानी की झीलें हैं।</div>
+          <div class="mistake-right"><strong>सही तथ्य:</strong> <strong>मरुद्यान</strong> अपवाहन गर्त में भूमिगत जल प्रकट होने से बना उपजाऊ हरा-भरा स्थान है, जबकि <strong>प्लाया</strong> बोलसन के मध्य स्थित अस्थायी <strong>खारे पानी की झील</strong> है।</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 8: 20-Question MCQ Quiz -->
+    <section id="sec-quiz" class="study-section band-alt">
+      <div class="section-header-row">
+        <div>
+          <span class="badge-emerald">अनुभाग ८ • स्व-मूल्यांकन</span>
+          <h2 class="section-title">२०-प्रश्न बहुविकल्पीय अभ्यास परीक्षा</h2>
+          <p>प्रत्येक प्रश्न के उत्तर चुनने पर तुरंत सही उत्तर और संक्षिप्त व्याख्या दिखाई देगी। आपका स्कोर स्वतः सुरक्षित रहता है।</p>
+        </div>
+      </div>
+
+      <div class="quiz-summary-bar">
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-md); align-items: center;">
+          <span class="badge-terracotta" id="quiz-answered-badge">उत्तर दिए: 0 / 20</span>
+          <span class="badge-emerald" id="quiz-score-badge">सही उत्तर: 0 (0%)</span>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center;">
+          <button type="button" class="btn-filter is-active" id="quiz-filter-all" onclick="setQuizFilter('all')">सभी प्रश्न (20)</button>
+          <button type="button" class="btn-filter" id="quiz-filter-review" onclick="setQuizFilter('review')">शेष व गलत प्रश्न</button>
+          <button type="button" class="btn btn-secondary" id="quiz-reset-btn" onclick="resetQuiz(this)">क्विज़ रीसेट करें</button>
+        </div>
+      </div>
+
+      <div class="progress-track" aria-label="क्विज़ प्रगति">
+        <div class="progress-fill is-terracotta" id="quiz-progress-bar"></div>
+      </div>
+
+      <div class="quiz-list" id="quiz-container"></div>
+    </section>
+
+    <div class="ornament-rule" aria-hidden="true"><span>◆ बोर्ड परीक्षा कार्ययोजना ◆</span></div>
+
+    <!-- Section 9: Exam Revision Tracker -->
+    <section id="sec-tracker" class="study-section">
+      <div class="section-header-row">
+        <div>
+          <span class="badge-emerald">अनुभाग ९ • १५ फ़रवरी २०२७ परीक्षा ट्रैकर</span>
+          <h2 class="section-title">पुनरावृत्ति ट्रैकर एवं <em>५०-मिनट दैनिक योजना</em></h2>
+          <p>प्रत्येक उप-विषय पर अपना आत्मविश्वास स्तर (कमज़ोर / मध्यम / मज़बूत) चुनें। “कमज़ोर” चिह्नित विषय स्वतः आपकी फोकस सूची में जुड़ जाएंगे।</p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+          <button type="button" class="btn btn-secondary" onclick="exportProgress()">प्रगति डाउनलोड करें (CSV)</button>
+          <button type="button" class="btn btn-secondary" id="tracker-reset-btn" onclick="resetTracker(this)">ट्रैकर रीसेट करें</button>
+        </div>
+      </div>
+
+      <!-- Countdown + Progress Overview -->
+      <div class="arch-grid">
+        <div class="arch-card is-featured">
+          <span class="arch-label">परीक्षा तक शेष दिन</span>
+          <span class="arch-figure" id="tracker-days-left">-- दिन</span>
+          <span class="arch-caption" id="tracker-weeks-left">लक्ष्य: १५ फ़रवरी २०२७</span>
+        </div>
+        <div class="arch-card">
+          <span class="arch-label">पूर्ण उप-विषय</span>
+          <span class="arch-figure" id="tracker-done-count">0 / 12</span>
+          <span class="arch-caption" id="tracker-done-pct">0% पुनरावृत्ति पूर्ण</span>
+        </div>
+        <div class="arch-card">
+          <span class="arch-label">मज़बूत बनाम कमज़ोर</span>
+          <span class="arch-figure" id="tracker-strong-weak">0 / 0</span>
+          <span class="arch-caption">मज़बूत / कमज़ोर विषय</span>
+        </div>
+        <div class="arch-card">
+          <span class="arch-label">समग्र अध्याय दक्षता</span>
+          <span class="arch-figure" id="tracker-mastery-pct">0%</span>
+          <span class="arch-caption">अध्ययन + क्विज़ + ट्रैकर</span>
+        </div>
+      </div>
+
+      <div>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-xs);">
+          <span class="arch-label">समग्र परीक्षा तैयारी प्रगति</span>
+          <span class="arch-label" id="tracker-mastery-label">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="tracker-mastery-bar"></div>
+        </div>
+      </div>
+
+      <div class="tracker-dashboard">
+        <!-- Topic Checklist -->
+        <div class="tracker-panel">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+            <h3 class="subhead">अध्याय १.४ विषयवार आत्मविश्वास सूची (१२ विषय)</h3>
+            <span class="inline-status" id="save-status-text"></span>
+          </div>
+          <div id="tracker-topics-list" style="display: grid; gap: var(--space-sm);"></div>
+        </div>
+
+        <!-- Right Column: Dynamic Focus List + 50-Min Daily Allocator & Timer -->
+        <div style="display: grid; gap: var(--space-lg);">
+          <div class="focus-card">
+            <div>
+              <span class="badge-terracotta">फोकस सूची (Focus List)</span>
+              <h3 class="subhead" style="margin-top: var(--space-sm);">कमज़ोर चिह्नित विषय</h3>
+              <p style="font-size: 0.92rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">
+                जिन विषयों को आप “कमज़ोर” चुनेंगे, वे प्राथमिकता के साथ यहाँ दिखेंगे।
+              </p>
+            </div>
+            <div id="focus-list-container" style="display: grid; gap: var(--space-sm);"></div>
+          </div>
+
+          <div class="tracker-panel">
+            <span class="badge-emerald">दैनिक लक्ष्य: ५० मिनट / दिन</span>
+            <h3 class="subhead">आज की ५०-मिनट अध्ययन योजना</h3>
+            <ul class="detail-facts" id="daily-plan-list"></ul>
+
+            <div class="timer-box">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+                <span class="arch-label">५०-मिनट अध्ययन टाइमर</span>
+                <span class="badge-brass" id="timer-state-badge">तैयार</span>
+              </div>
+              <div class="timer-display" id="timer-display">50:00</div>
+              <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+                <button type="button" class="btn btn-primary" id="timer-toggle-btn" onclick="toggleTimer()">शुरू करें</button>
+                <button type="button" class="btn btn-secondary" onclick="resetTimer()">५०:०० रीसेट</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-source">
+      स्रोत: पश्चिम बंगाल माध्यमिक शिक्षा पर्षद (WBBSE) कक्षा १० भूगोल — अध्याय १.४: वायु के कार्य (बहिर्जात प्रक्रियाएँ एवं स्थलाकृतियाँ)
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* ============================================================
+       DATA DEFINITIONS (Strictly WBBSE Class 10 Geography Ch. 1.4)
+       ============================================================ */
+
+    const SECTION_IDS = ['overview', 'erosion', 'deposition', 'joint', 'desertification', 'mistakes'];
+
+    const PROCESS_DATA = {
+      deflation: {
+        tag: `प्रक्रिया १ • अपवाहन`,
+        title: `अपवाहन (Deflation)`,
+        caption: `पवन द्वारा सतह की सूखी रेत व धूल को उड़ाकर ले जाना`,
+        desc: `तेज गति से चलने वाली वायु द्वारा मरुस्थल की सूखी, असंगठित मिट्टी और रेत के कणों को उठाकर व उड़ाकर दूसरे स्थान पर ले जाने की प्रक्रिया को अपवाहन कहते हैं।`,
+        facts: [
+          `यह प्रक्रिया मुख्यतः वनस्पति-विहीन सूखे मरुस्थलों में होती है।`,
+          `इसके निरंतर होने से धरातल गहरा हो जाता है और ‘अपवाहन गर्त’ (Deflation Hollow) बनता है।`,
+          `बारीक रेत उड़ जाने पर सतह पर बड़े कंकड़-पत्थर बचते हैं, जिससे ‘डेजर्ट पेवमेंट’ बनता है।`
+        ]
+      },
+      abrasion: {
+        tag: `प्रक्रिया २ • अवघर्ष`,
+        title: `अवघर्ष या अपघर्षण (Abrasion / Corrasion)`,
+        caption: `हवा में उड़ते रेत कणों द्वारा चट्टानों को रेगमाल की तरह घिसना`,
+        desc: `हवा अपने साथ उड़ते हुए तेज रेत और क्वार्ट्ज़ कणों को औजार बनाकर रास्ते में आने वाली चट्टानों को रगड़ती, खुरचती और पॉलिश करती है।`,
+        facts: [
+          `अवघर्ष का सर्वाधिक प्रभाव धरातल से लगभग १ से २ मीटर की ऊँचाई तक होता है क्योंकि भारी रेत कण अधिक ऊँचाई तक नहीं उड़ पाते।`,
+          `इसी कारण छत्रक शिला (गारा), ज्यूगेन और यारडांग जैसी स्थलाकृतियों का निचला भाग अधिक कटता है।`,
+          `यह ‘सैंडपेपर’ (रेगमाल) के समान घर्षण प्रभाव उत्पन्न करता है।`
+        ]
+      },
+      attrition: {
+        tag: `प्रक्रिया ३ • सन्निघर्षण`,
+        title: `सन्निघर्षण या घर्षण (Attrition)`,
+        caption: `उड़ते हुए कणों का आपस में टकराकर छोटा और चिकना होना`,
+        desc: `जब हवा में उड़ते और उछलते हुए रेत व पत्थर के कण स्वयं आपस में टकराते हैं, तो उनके नुकीले किनारे टूट जाते हैं और वे अत्यधिक सूक्ष्म व गोल कणों में बदल जाते हैं।`,
+        facts: [
+          `इसमें कण स्थिर चट्टानों से नहीं, बल्कि आपस में ही टकराते हैं।`,
+          `इसके परिणामस्वरूप कण गोल, चिकने और हल्के हो जाते हैं (जिन्हें ‘बाजरी जैसे गोल कण’ कहा जाता है)।`,
+          `यह सूक्ष्म धूल बनाकर ‘लोएस’ निक्षेपण में सहायक होता है।`
+        ]
+      }
+    };
+
+    const EROSION_DATA = {
+      mushroom: {
+        tag: `अवघर्ष स्थलाकृति`,
+        title: `छत्रक शिला या गारा (Mushroom Rock / Gour)`,
+        caption: `धरातल के पास तेज अवघर्ष से निचला भाग पतला, ऊपरी भाग छतरी जैसा`,
+        desc: `मरुस्थल में जब किसी खड़ी चट्टान के ऊपरी हिस्से में कठोर चट्टान और निचले हिस्से में कोमल चट्टान होती है, तो धरातल के पास (१–२ मी.) तेज अवघर्ष के कारण निचला भाग घिसकर पतला स्तंभ बन जाता है और ऊपरी कठोर भाग छतरी जैसा टिका रहता है।`,
+        facts: [
+          `सहारा मरुस्थल में इसे ‘गारा’ (Gara / Gour) कहा जाता है।`,
+          `जर्मनी में इसे ‘पिल्ज़फेलसन’ (Pilzfelsen) कहते हैं।`,
+          `मुख्य कारण: धरातल से १–२ मीटर ऊपर तक रेत कणों की सघनता सर्वाधिक होना।`
+        ]
+      },
+      zeugen: {
+        tag: `क्षैतिज चट्टान संरचना`,
+        title: `ज्यूगेन (Zeugen)`,
+        caption: `क्षैतिज परतों में दरारों से कोमल चट्टान का कटाव — दवात जैसी आकृति`,
+        desc: `जब मरुस्थल में कठोर और कोमल चट्टानों की परतें क्षैतिज (समतल) रूप में एक के ऊपर एक स्थित होती हैं, तो दरारों के माध्यम से पवन नीचे की कोमल चट्टान को तेजी से काट देती है। ऊपर की कठोर चट्टान ढक्कन या मेज के समान खड़ी रह जाती है।`,
+        facts: [
+          `इसका निर्माण अपक्षय (ताप व पाला) और वायु के अवघर्ष के संयुक्त प्रभाव से होता है।`,
+          `शीर्ष भाग समतल और किनारा लटका हुआ होता है (दवात जैसी आकृति)।`,
+          `मुख्य पहचान: चट्टानों की परतें हमेशा क्षैतिज (Horizontal) होती हैं।`
+        ]
+      },
+      yardang: {
+        tag: `ऊर्ध्वाधर चट्टान संरचना`,
+        title: `यारडांग (Yardang)`,
+        caption: `ऊर्ध्वाधर समानांतर परतों का कटाव — मुर्गे की कलगी जैसी कटक`,
+        desc: `जब कठोर और कोमल चट्टानों की परतें पवन की दिशा के समानांतर तथा ऊर्ध्वाधर (खड़ी) अवस्था में होती हैं, तो वायु कोमल चट्टानों को काटकर गहरी नालियाँ बना देती है और कठोर चट्टानें तीक्ष्ण कटक (दीवारों) के रूप में खड़ी रह जाती हैं।`,
+        facts: [
+          `ये दिखने में मुर्गे की कलगी या उल्टी नाव के पेंदे जैसे लगते हैं।`,
+          `तुर्की भाषा के शब्द ‘यारडांग’ का अर्थ खड़ी ढाल वाली कटक है।`,
+          `उदाहरण: मध्य एशिया (तकलामाकन), अटाकामा और ईरान के मरुस्थल।`
+        ]
+      },
+      inselberg: {
+        tag: `अंतिम अपरदन अवशेष`,
+        title: `इनसेलबर्ग (Inselberg)`,
+        caption: `समतल मरुस्थलीय मैदान में द्वीप की तरह खड़ी कठोर गुंबदनुमा पहाड़ी`,
+        desc: `वायु अपरदन के अंतिम चरण में जब पूरा क्षेत्र घिसकर लगभग समतल मैदान (पेडिप्लेन) बन जाता है, तो बीच-बीच में कठोर ग्रेनाइट या नीस की बनी एकाकी, खड़ी ढाल वाली पहाड़ियाँ बची रह जाती हैं।`,
+        facts: [
+          `‘इनसेलबर्ग’ जर्मन शब्द है जिसका अर्थ है ‘द्वीप पर्वत’ (Island Mountain); इसका नामकरण पासार्ज (Passarge) ने किया।`,
+          `इन्हें ‘बॉर्नहार्ट’ (Bornhardt) भी कहा जाता है।`,
+          `प्रसिद्ध उदाहरण: कालाहारी मरुस्थल तथा ऑस्ट्रेलिया का उलुरू (आयर्स रॉक)।`
+        ]
+      },
+      deflation_basin: {
+        tag: `अपवाहन द्वारा निर्मित`,
+        title: `अपवाहन गर्त (Deflation Hollow / Basin)`,
+        caption: `पवन द्वारा ढीली मिट्टी उड़ने से बना विशाल व गहरा गड्ढा`,
+        desc: `मरुस्थल के किसी क्षेत्र से जब तेज वायु अपवाहन प्रक्रिया द्वारा सारी ढीली रेत और मिट्टी उड़ा ले जाती है, तो वहाँ एक बड़े व उथले या गहरे गर्त (गड्ढे) का निर्माण हो जाता है।`,
+        facts: [
+          `अत्यधिक गहरा होने पर यह भूमिगत जल स्तर तक पहुँच सकता है।`,
+          `उदाहरण: मिस्र का ‘कत्तारा गर्त’ (Qattara Depression, समुद्र तल से १३३ मी. नीचे)।`,
+          `राजस्थान के थार मरुस्थल में इन्हें स्थानीय रूप से ‘ढांड’ (Dhand) कहते हैं।`
+        ]
+      },
+      oasis: {
+        tag: `मरुस्थल का हरा-भरा क्षेत्र`,
+        title: `मरुद्यान (Oasis)`,
+        caption: `अपवाहन गर्त के जल स्तर तक पहुँचने से बना जल व हरियाली केंद्र`,
+        desc: `जब कोई अपवाहन गर्त इतना गहरा हो जाता है कि वह भूमिगत जल स्तर (Water Table) को छू लेता है, तो सतह पर पानी निकल आता है। इस जल के चारों ओर खजूर के पेड़, घास व मानव बस्तियाँ विकसित हो जाती हैं।`,
+        facts: [
+          `इसे मरुस्थल का नखलिस्तान या हरा द्वीप भी कहा जाता है।`,
+          `यहाँ खजूर, जौ और कुछ सब्जियों की खेती संभव होती है।`,
+          `सहारा के ‘सिवा’ (Siwa) व ‘कुफ्रा’ और भारत में जैसलमेर के पास मरुद्यान प्रसिद्ध हैं।`
+        ]
+      },
+      pavement: {
+        tag: `अवशिष्ट पथरीली सतह`,
+        title: `डेजर्ट पेवमेंट — रेग व हम्मादा (Desert Pavement)`,
+        caption: `बारीक रेत उड़ने के बाद बची कंकड़-पत्थर व कठोर चट्टान की सतह`,
+        desc: `जब वायु किसी क्षेत्र से सारे बारीक रेत व धूल के कण उड़ा ले जाती है, तो सतह पर केवल बड़े पत्थर, कंकड़ या नंगी चट्टान शेष रह जाती है, जो फर्श जैसी दिखती है।`,
+        facts: [
+          `कंकड़-पत्थर से ढकी पथरीली सतह को अल्जीरिया में ‘रेग’ (Reg) और लीबिया/मिस्र में ‘सेरीर’ (Serir) कहते हैं।`,
+          `बिना रेत वाली नंगी कठोर चट्टानी सतह को ‘हम्मादा’ (Hamada) कहा जाता है।`,
+          `कंकड़ों की यह परत नीचे की मिट्टी को आगे और अपरदन से बचाती है।`
+        ]
+      }
+    };
+
+    const DEPOSITION_DATA = {
+      barchan: {
+        tag: `अनुप्रस्थ अर्धचंद्राकार स्तूप`,
+        title: `बरखान (Barchan)`,
+        caption: `हवा की दिशा में आगे निकले दो सींगों वाला अर्धचंद्राकार रेत का टीला`,
+        desc: `जब किसी क्षेत्र में पवन लगभग एक ही दिशा से बहती है और रेत की मात्रा मध्यम होती है, तो अर्धचंद्र के आकार का गतिशील बालुका स्तूप बनता है, जिसे बरखान कहते हैं।`,
+        facts: [
+          `पवनमुखी ढाल (Windward slope) मंद व उत्तल (लगभग ५°–१५°) होता है।`,
+          `पवनविमुखी ढाल (Leeward/Slip face) तीव्र व अवतल (लगभग ३०°–३५°) होता है।`,
+          `इसके दोनों नुकीले सिरे (सींग) हवा के बहने की दिशा में आगे की ओर निकले रहते हैं।`
+        ]
+      },
+      seif: {
+        tag: `अनुलंब (समानांतर) स्तूप`,
+        title: `सीफ़ (Seif / Longitudinal Dune)`,
+        caption: `पवन दिशा के समानांतर तलवार जैसी लंबी, संकरी रेत की कटक`,
+        desc: `‘सीफ़’ अरबी भाषा का शब्द है जिसका अर्थ ‘तलवार’ होता है। ये हवा की मुख्य दिशा के समानांतर लंबी, संकरी और तीक्ष्ण शिखर वाली रेत की पहाड़ियाँ होती हैं, जो कई किलोमीटर तक फैली रहती हैं।`,
+        facts: [
+          `अक्सर जब हवा की दिशा में बदलाव होता है, तो बरखान का एक सींग लंबा होकर सीफ़ में बदल जाता है।`,
+          `दो सीफ़ स्तूपों के बीच रेत-रहित गलियारा (गासी / Gassi) बनता है, जिसका उपयोग कारवाँ मार्ग के रूप में होता है।`,
+          `सहारा, थार और ऑस्ट्रेलिया के मरुस्थलों में ये बहुत पाए जाते हैं।`
+        ]
+      },
+      loess: {
+        tag: `पवन-वाहित महीन धूल जमाव`,
+        title: `लोएस (Loess)`,
+        caption: `मरुस्थल से दूर जमा अत्यंत महीन, पीली व उपजाऊ धूल की परत`,
+        desc: `वायु द्वारा निलंबन विधि से सैकड़ों किलोमीटर दूर उड़ाकर लाए गए अत्यंत महीन पीले धूलकणों (सिल्ट और क्वार्ट्ज़) का मरुस्थल की सीमा के बाहर विशाल जमाव ‘लोएस’ कहलाता है।`,
+        facts: [
+          `यह स्तर-रहित (Unstratified), छिद्रयुक्त और अत्यंत उपजाऊ मिट्टी होती है।`,
+          `इसका नाम फ्रांस के अलसेस (Alsace) के ‘लोएस’ गाँव पर पड़ा, और रिचथोफेन ने इसका वैज्ञानिक अध्ययन किया।`,
+          `विश्व का सबसे प्रसिद्ध उदाहरण: चीन की ह्वांगहो (पीली नदी) घाटी का लोएस मैदान, जो गोबी मरुस्थल से आई धूल से बना है।`
+        ]
+      }
+    };
+
+    const JOINT_DATA = {
+      pediment: {
+        tag: `अपरदनात्मक (पर्वतपाद मैदान)`,
+        title: `पेडिमेंट (Pediment)`,
+        caption: `पर्वत की तलहटी में अपरदन से बना कम ढाल वाला चट्टानी मैदान`,
+        desc: `मरुस्थलीय पर्वतों की तलहटी (पर्वतपाद) पर अस्थायी जलधाराओं के चादर-अपर्दन (Sheet flood) और वायु अपरदन से बनने वाला मंद ढाल (१°–७°) का नंगा चट्टानी मैदान पेडिमेंट कहलाता है।`,
+        facts: [
+          `यह पर्वत के ठीक नीचे और बजादा के ऊपर स्थित होता है।`,
+          `यह मुख्यतः अपरदन (Erosion) से निर्मित स्थलाकृति है, जिस पर रेत-बजरी की बहुत पतली परत होती है।`,
+          `शब्दार्थ: ‘पेडी’ (पैर/आधार) + ‘मेंट’ (पर्वत का निचला भाग)।`
+        ]
+      },
+      bajada: {
+        tag: `निक्षेपात्मक (जलोढ़ पंखों का मिलन)`,
+        title: `बजादा (Bajada)`,
+        caption: `पेडिमेंट के नीचे जलोढ़ पंखों के जुड़ने से बना निक्षेपात्मक मैदान`,
+        desc: `पर्वतीय घाटियों से तेज़ी से उतरने वाली अस्थायी जलधाराएँ पेडिमेंट के निचले सिरे पर रेत, कंकड़ और मिट्टी को जलोढ़ पंखों (Alluvial Fans) के रूप में जमा करती हैं। ऐसे कई पंखों के आपस में मिलने से बना मंद ढाल वाला निक्षेपात्मक मैदान बजादा कहलाता है।`,
+        facts: [
+          `यह पेडिमेंट और प्लाया झील के बीच स्थित होता है।`,
+          `जहाँ पेडिमेंट अपरदन से बनता है, वहीं बजादा निक्षेपण (Deposition) से बनता है।`,
+          `स्पेनिश शब्द ‘बजादा’ (Bajada) का अर्थ ढलान है।`
+        ]
+      },
+      wadi: {
+        tag: `अस्थायी शुष्क नदी घाटी`,
+        title: `वादी (Wadi)`,
+        caption: `केवल आकस्मिक वर्षा के समय बहने वाली गहरी व सूखी मरुस्थलीय घाटी`,
+        desc: `मरुस्थलीय क्षेत्रों में आकस्मिक मूसलाधार वर्षा (Cloudburst/Flash flood) होने पर तेज़ जलधाराएँ संकरी व गहरी घाटियाँ काटती हैं। वर्षा समाप्त होते ही पानी सूख जाता है या रेत में विलीन हो जाता है। ऐसी सूखी नदी घाटियों को वादी कहते हैं।`,
+        facts: [
+          `इनके किनारे खड़े (खड़ी ढाल वाले) और तल रेत व कंकड़ों से भरे होते हैं।`,
+          `उत्तर अमेरिका में इन्हें ‘अरोयो’ (Arroyo) या ‘कैन्यन’ कहा जाता है, जबकि अरब व सहारा में ‘वादी’।`,
+          `वर्ष के अधिकांश समय ये बिल्कुल सूखी रहती हैं।`
+        ]
+      },
+      playa: {
+        tag: `खारे पानी की अस्थायी झील`,
+        title: `प्लाया (Playa)`,
+        caption: `बोलसन के केंद्र में स्थित उथली व खारे पानी की अस्थायी झील`,
+        desc: `पर्वतों से घिरे मरुस्थलीय बेसिन (बोलसन) के सबसे निचले मध्य भाग में वर्षा का जल एकत्रित होकर एक उथली अस्थायी झील बनाता है, जिसे प्लाया कहते हैं। तेज़ वाष्पीकरण के कारण पानी सूखने पर इसकी तली में नमक की परत जम जाती है।`,
+        facts: [
+          `उच्च लवणता वाले प्लाया को ‘सैलिना’ (Salina) तथा सहारा/अल्जीरिया में ‘शॉट’ (Chott) या ‘सेब्खा’ कहते हैं।`,
+          `भारत के थार मरुस्थल में सांभर, डीडवाना और पचपदरा इसके प्रमुख उदाहरण हैं।`,
+          `जब वायु और जल मिलकर बोलसन का कटाव पूरा कर देते हैं, तो विस्तृत समतल मैदान ‘पेडिप्लेन’ बनता है।`
+        ]
+      }
+    };
+
+    const FLASHCARDS = [
+      { id: `fc1`, cat: `process`, catLabel: `प्रक्रिया`, term: `अपवाहन (Deflation)`, def: `तेज पवन द्वारा मरुस्थल की ढीली व सूखी मिट्टी तथा रेत को उड़ाकर ले जाने की प्रक्रिया। इससे अपवाहन गर्त बनते हैं।` },
+      { id: `fc2`, cat: `process`, catLabel: `प्रक्रिया`, term: `अवघर्ष (Abrasion)`, def: `हवा में उड़ते रेत कणों द्वारा चट्टानों को रेगमाल की तरह रगड़ने व घिसने की प्रक्रिया (सर्वाधिक प्रभाव १–२ मी. ऊँचाई तक)।` },
+      { id: `fc3`, cat: `process`, catLabel: `प्रक्रिया`, term: `सन्निघर्षण (Attrition)`, def: `हवा में उड़ते रेत व कंकड़ कणों का आपस में ही टकराकर छोटे, गोल और चिकने कणों में बदल जाना।` },
+      { id: `fc4`, cat: `erosion`, catLabel: `अपरदन`, term: `छत्रक शिला / गारा`, def: `ऊपर कठोर व नीचे कोमल चट्टान होने पर निचले भाग के अधिक कटने से बनी छतरी जैसी शिला। सहारा में ‘गारा’ कहलाती है।` },
+      { id: `fc5`, cat: `erosion`, catLabel: `अपरदन`, term: `ज्यूगेन (Zeugen)`, def: `क्षैतिज (आड़ी) कठोर व कोमल चट्टानों की परतों में अपरदन से बनी दवात या मेज के ढक्कन जैसी स्थलाकृति।` },
+      { id: `fc6`, cat: `erosion`, catLabel: `अपरदन`, term: `यारडांग (Yardang)`, def: `ऊर्ध्वाधर (खड़ी) कठोर व कोमल चट्टानों के बीच कोमल परतों के कटने से बची मुर्गे की कलगी जैसी तीक्ष्ण कटक।` },
+      { id: `fc7`, cat: `erosion`, catLabel: `अपरदन`, term: `इनसेलबर्ग (Inselberg)`, def: `अपर्दन के अंतिम चरण में समतल मैदान (पेडिप्लेन) के बीच द्वीप की तरह खड़ी कठोर ग्रेनाइट की गुंबदनुमा पहाड़ी।` },
+      { id: `fc8`, cat: `erosion`, catLabel: `अपरदन`, term: `अपवाहन गर्त व मरुद्यान`, def: `अपवाहन से बना गहरा गड्ढा ‘अपवाहन गर्त’ (जैसे कत्तारा) है; भूमिगत जल सतह पर आने से वहाँ बना हरा-भरा क्षेत्र ‘मरुद्यान’ कहलाता है।` },
+      { id: `fc9`, cat: `deposition`, catLabel: `निक्षेपण`, term: `बरखान (Barchan)`, def: `पवन की दिशा के लंबवत बना अर्धचंद्राकार गतिशील बालुका स्तूप, जिसके दोनों सींग हवा की दिशा में आगे निकले रहते हैं।` },
+      { id: `fc10`, cat: `deposition`, catLabel: `निक्षेपण`, term: `सीफ़ (Seif)`, def: `अरबी अर्थ ‘तलवार’ — हवा की दिशा के समानांतर (अनुलंब) लंबी, संकरी रेत की कटक। पवन दिशा बदलने पर बरखान से बन सकती है।` },
+      { id: `fc11`, cat: `deposition`, catLabel: `निक्षेपण`, term: `लोएस (Loess)`, def: `मरुस्थल से दूर पवन द्वारा उड़ाकर जमा किए गए अत्यंत महीन, पीले और उपजाऊ धूलकण (उदा. चीन का ह्वांगहो मैदान)।` },
+      { id: `fc12`, cat: `joint`, catLabel: `संयुक्त कार्य`, term: `पेडिमेंट और बजादा`, def: `पर्वत के आधार पर अपरदन से बना चट्टानी मैदान ‘पेडिमेंट’ है, और उसके आगे जलोढ़ पंखों के निक्षेपण से बना मैदान ‘बजादा’ है।` },
+      { id: `fc13`, cat: `joint`, catLabel: `संयुक्त कार्य`, term: `वादी और प्लाया`, def: `‘वादी’ मरुस्थल की सूखी मौसमी नदी घाटी है, और ‘प्लाया’ बोलसन बेसिन के मध्य स्थित अस्थायी खारे पानी की झील है।` },
+      { id: `fc14`, cat: `joint`, catLabel: `मरुस्थल प्रकार`, term: `अर्ग, रेग व हम्मादा`, def: `‘अर्ग’ रेतीला मरुस्थल, ‘रेग’ कंकड़-पत्थर से ढका पथरीला मरुस्थल (डेजर्ट पेवमेंट) और ‘हम्मादा’ नंगा चट्टानी मरुस्थल है।` }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        q: `मरुस्थलीय क्षेत्रों में वायु द्वारा अपरदन (अवघर्ष) सर्वाधिक किस ऊँचाई तक प्रभावी होता है?`,
+        opts: [`धरातल से १ से २ मीटर तक`, `धरातल से १० से १५ मीटर तक`, `केवल पहाड़ों की चोटी पर`, `समुद्र तल से १०० मीटर ऊपर`],
+        ans: 0,
+        exp: `भारी रेत के कण बहुत ऊँचाई तक नहीं उड़ पाते, इसलिए धरातल से लगभग १–२ मीटर की ऊँचाई तक अवघर्ष सर्वाधिक होता है।`
+      },
+      {
+        q: `जब हवा में उड़ते हुए रेत व कंकड़ के कण आपस में ही टकराकर छोटे व गोल हो जाते हैं, तो इस प्रक्रिया को क्या कहते हैं?`,
+        opts: [`अपवाहन (Deflation)`, `अवघर्ष (Abrasion)`, `सन्निघर्षण (Attrition)`, `उत्परिवर्तन (Saltation)`],
+        ans: 2,
+        exp: `कणों का आपस में टकराकर छोटा और चिकना होना ‘सन्निघर्षण’ (Attrition) कहलाता है।`
+      },
+      {
+        q: `सहारा मरुस्थल में छत्रक शिला (Mushroom Rock) को स्थानीय रूप से किस नाम से जाना जाता है?`,
+        opts: [`सीफ़`, `गारा (Gour)`, `शॉट`, `अर्ग`],
+        ans: 1,
+        exp: `सहारा मरुस्थल में छत्रक शिला को ‘गारा’ (Gara/Gour) कहा जाता है।`
+      },
+      {
+        q: `निम्नलिखित में से किस स्थलाकृति का निर्माण क्षैतिज (आड़ी) कठोर और कोमल चट्टानों की परतों में वायु अपरदन से होता है?`,
+        opts: [`यारडांग`, `ज्यूगेन`, `बरखान`, `बजादा`],
+        ans: 1,
+        exp: `ज्यूगेन में कठोर व कोमल चट्टानें क्षैतिज (Horizontal) परतों में होती हैं, जबकि यारडांग में ऊर्ध्वाधर।`
+      },
+      {
+        q: `कठोर और कोमल चट्टानों की ऊर्ध्वाधर (खड़ी) समानांतर परतों के अपरदन से ‘मुर्गे की कलगी’ जैसी कौन-सी स्थलाकृति बनती है?`,
+        opts: [`ज्यूगेन`, `यारडांग`, `इनसेलबर्ग`, `पेडिमेंट`],
+        ans: 1,
+        exp: `ऊर्ध्वाधर परतों में कोमल चट्टान के कटने से कठोर चट्टानें कटक के रूप में बचती हैं, जिन्हें यारडांग कहते हैं।`
+      },
+      {
+        q: `‘इनसेलबर्ग’ (Inselberg) शब्द किस भाषा से लिया गया है और इसका शाब्दिक अर्थ क्या है?`,
+        opts: [`अरबी — तलवार`, `जर्मन — द्वीप पर्वत`, `स्पेनिश — ढलान`, `फ्रेंच — महीन मिट्टी`],
+        ans: 1,
+        exp: `इनसेलबर्ग जर्मन शब्द है जिसका अर्थ ‘द्वीप पर्वत’ (Island Mountain) होता है; इसका नामकरण पासार्ज ने किया।`
+      },
+      {
+        q: `मिस्र में स्थित ‘कत्तारा गर्त’ (Qattara Depression) किस प्रक्रिया का प्रसिद्ध उदाहरण है?`,
+        opts: [`निक्षेपण`, `अपवाहन (Deflation)`, `हिमानी अपरदन`, `ज्वालामुखी क्रिया`],
+        ans: 1,
+        exp: `तेज पवन द्वारा ढीली रेत व मिट्टी उड़ाने (अपवाहन) से कत्तारा जैसे विशाल अपवाहन गर्त बनते हैं।`
+      },
+      {
+        q: `जब कोई अपवाहन गर्त गहरा होकर भूमिगत जल स्तर (Water Table) को छू लेता है, तो वहाँ क्या विकसित होता है?`,
+        opts: [`हम्मादा`, `मरुद्यान (Oasis)`, `सीफ़`, `लोएस`],
+        ans: 1,
+        exp: `जल स्तर सतह पर आने से मरुस्थल में जल स्रोत और हरियाली विकसित होती है, जिसे मरुद्यान कहते हैं।`
+      },
+      {
+        q: `रेत के कणों के सतह पर उछल-उछल कर आगे बढ़ने की परिवहन विधि को क्या कहते हैं?`,
+        opts: [`निलंबन (Suspension)`, `उत्परिवर्तन / उछलन (Saltation)`, `कर्षण (Surface Creep)`, `अपवाहन`],
+        ans: 1,
+        exp: `मध्यम आकार के रेत कण उछल-उछल कर चलते हैं जिसे ‘उत्परिवर्तन’ या ‘साल्टेशन’ कहते हैं।`
+      },
+      {
+        q: `बरखान (Barchan) बालुका स्तूप के दोनों नुकीले सींग किस ओर निकले होते हैं?`,
+        opts: [`पवन के आने की दिशा (पीछे) की ओर`, `पवन के बहने की दिशा (आगे) की ओर`, `हमेशा उत्तर दिशा में`, `सूर्योदय की दिशा में`],
+        ans: 1,
+        exp: `बरखान के दोनों सींग सदैव हवा के बहने की दिशा में आगे की ओर निकले रहते हैं।`
+      },
+      {
+        q: `पवन की दिशा के समानांतर (अनुलंब) निर्मित लंबी, तलवार जैसी बालुका कटक को क्या कहते हैं?`,
+        opts: [`बरखान`, `सीफ़ (Seif)`, `गारा`, `रेग`],
+        ans: 1,
+        exp: `अरबी में ‘सीफ़’ का अर्थ तलवार होता है; ये पवन दिशा के समानांतर (अनुलंब) फैले रहते हैं।`
+      },
+      {
+        q: `विश्व का सबसे प्रसिद्ध व विशाल ‘लोएस का मैदान’ (चीन की ह्वांगहो घाटी) किस मरुस्थल से उड़ी धूल से बना है?`,
+        opts: [`सहारा मरुस्थल`, `गोबी मरुस्थल`, `अटाकामा मरुस्थल`, `कालाहारी मरुस्थल`],
+        ans: 1,
+        exp: `मध्य एशिया के गोबी मरुस्थल से उड़ी महीन पीली धूल के निक्षेपण से चीन का विशाल लोएस मैदान बना है।`
+      },
+      {
+        q: `बोलसन (पर्वतों से घिरे बेसिन) में पर्वत की तलहटी के पास अपरदन से निर्मित मंद ढाल वाले चट्टानी मैदान को क्या कहते हैं?`,
+        opts: [`बजादा`, `पेडिमेंट (Pediment)`, `प्लाया`, `वादी`],
+        ans: 1,
+        exp: `पेडिमेंट पर्वत की तलहटी पर अपरदन द्वारा निर्मित चट्टानी समतल मैदान है; इसके आगे बजादा बनता है।`
+      },
+      {
+        q: `पेडिमेंट के निचले हिस्से में जलोढ़ पंखों (Alluvial Fans) के आपस में मिलने से बनी निक्षेपात्मक स्थलाकृति कौन-सी है?`,
+        opts: [`बजादा (Bajada)`, `यारडांग`, `हम्मादा`, `इनसेलबर्ग`],
+        ans: 0,
+        exp: `अस्थायी नदियों द्वारा लाए गए जलोढ़ पंखों के जुड़ने से ‘बजादा’ का निक्षेपात्मक मैदान बनता है।`
+      },
+      {
+        q: `मरुस्थल में केवल वर्षा के समय बहने वाली और बाद में सूख जाने वाली गहरी नदी घाटी को क्या कहते हैं?`,
+        opts: [`लोएस`, `वादी (Wadi)`, `मरुद्यान`, `सीफ़`],
+        ans: 1,
+        exp: `मरुस्थल की सूखी मौसमी नदी घाटियों को अरब व सहारा क्षेत्र में ‘वादी’ कहा जाता है।`
+      },
+      {
+        q: `बोलसन के केंद्र में स्थित खारे पानी की अस्थायी झील (जैसे थार में सांभर झील) किसका उदाहरण है?`,
+        opts: [`प्लाया (Playa)`, `मरुद्यान`, `अपवाहन गर्त`, `ज्यूगेन`],
+        ans: 0,
+        exp: `मरुस्थलीय बेसिन के मध्य में अस्थायी खारे पानी की झील को ‘प्लाया’ (या सहारा में शॉट/सैलिना) कहते हैं।`
+      },
+      {
+        q: `सहारा मरुस्थल की नंगी, कठोर चट्टानी पठारी मरुभूमि (जहाँ रेत न हो) को क्या कहते हैं?`,
+        opts: [`अर्ग (Erg)`, `रेग (Reg)`, `हम्मादा (Hamada)`, `लोएस`],
+        ans: 2,
+        exp: `नंगी कठोर चट्टानों वाले मरुस्थल को ‘हम्मादा’, कंकड़ वाले को ‘रेग’ और रेतीले को ‘अर्ग’ कहते हैं।`
+      },
+      {
+        q: `राजस्थान के थार मरुस्थल में पाए जाने वाले चलित (गतिशील) बालुका स्तूपों को स्थानीय भाषा में क्या कहा जाता है?`,
+        opts: [`ध्रियान (Dhrian)`, `सेरीर`, `शॉट`, `अरोयो`],
+        ans: 0,
+        exp: `थार मरुस्थल में गतिशील बालुका स्तूपों को ‘ध्रियान’ और अपवाहन गर्त को ‘ढांड’ कहते हैं।`
+      },
+      {
+        q: `निम्नलिखित में से कौन-सा कारण मरुस्थलीकरण (Desertification) को बढ़ावा देता है?`,
+        opts: [`वृक्षारोपण व हरित मेखला`, `टपक सिंचाई का उपयोग`, `अत्यधिक पशुचारण और वनों की कटाई`, `बालुका स्तूपों पर घास लगाना`],
+        ans: 2,
+        exp: `अत्यधिक पशुचारण और वनों की कटाई से भूमि की ऊपरी परत ढीली होकर मरुस्थलीकरण को तेज करती है।`
+      },
+      {
+        q: `मरुस्थलीकरण को रोकने का सबसे प्रभावी उपाय क्या है?`,
+        opts: [`मरुस्थल की सीमा पर हरित मेखला (वृक्षारोपण) बनाना`, `नदियों का मार्ग रोकना`, `चरागाहों को पूरी तरह नष्ट करना`, `गहरी खुली नहरों से अत्यधिक सिंचाई`],
+        ans: 0,
+        exp: `मरुस्थल के किनारों पर पेड़ों की हरित मेखला (Green Belt) लगाने से रेत के प्रसार और हवा के वेग को रोका जाता है।`
+      }
+    ];
+
+    const TRACKER_TOPICS = [
+      { id: `t1`, title: `वायु के कार्य व परिवहन (निलंबन, उछलन, कर्षण)`, sec: `#sec-overview` },
+      { id: `t2`, title: `अपरदन प्रक्रियाएँ (अपवाहन, अवघर्ष, सन्निघर्षण)`, sec: `#sec-overview` },
+      { id: `t3`, title: `छत्रक शिला (गारा) व इनसेलबर्ग`, sec: `#sec-erosion` },
+      { id: `t4`, title: `ज्यूगेन और यारडांग (क्षैतिज बनाम ऊर्ध्वाधर तुलना)`, sec: `#sec-erosion` },
+      { id: `t5`, title: `अपवाहन गर्त, मरुद्यान और डेजर्ट पेवमेंट`, sec: `#sec-erosion` },
+      { id: `t6`, title: `बालुका स्तूप: बरखान और सीफ़`, sec: `#sec-deposition` },
+      { id: `t7`, title: `लोएस का निर्माण और विशेषताएँ`, sec: `#sec-deposition` },
+      { id: `t8`, title: `पेडिमेंट और बजादा (बोलसन क्षेत्र)`, sec: `#sec-joint` },
+      { id: `t9`, title: `वादी और प्लाया (संयुक्त कार्य)`, sec: `#sec-joint` },
+      { id: `t10`, title: `मरुस्थल के प्रकार (अर्ग, रेग, हम्मादा, शीत)`, sec: `#sec-desertification` },
+      { id: `t11`, title: `मरुस्थलीकरण के मानवीय व प्राकृतिक कारण`, sec: `#sec-desertification` },
+      { id: `t12`, title: `मरुस्थलीकरण रोकने के उपाय (हरित पट्टी आदि)`, sec: `#sec-desertification` }
+    ];
+
+    /* ============================================================
+       APPLICATION STATE (Persisted via notebookAppApi)
+       ============================================================ */
+
+    let appState = {
+      completedSections: {},
+      flashcardsMastered: {},
+      quizAnswers: {},
+      topicDone: {},
+      topicConfidence: {},
+      activeProcess: 'deflation',
+      activeErosion: 'mushroom',
+      activeDeposition: 'barchan',
+      activeJoint: 'pediment'
+    };
+
+    let currentFlashcardFilter = 'all';
+    let currentQuizFilter = 'all';
+    let timerSeconds = 50 * 60;
+    let timerInterval = null;
+
+    async function saveState(statusText) {
+      const statusEl = document.getElementById('save-status-text');
+      if (statusEl && statusText) {
+        statusEl.textContent = statusText;
+      }
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        /* Fail gracefully in non-host environments */
+      }
+    }
+
+    function restoreFromState(loaded) {
+      if (!loaded || typeof loaded !== 'object') return;
+      appState = {
+        completedSections: loaded.completedSections || {},
+        flashcardsMastered: loaded.flashcardsMastered || {},
+        quizAnswers: loaded.quizAnswers || {},
+        topicDone: loaded.topicDone || {},
+        topicConfidence: loaded.topicConfidence || {},
+        activeProcess: loaded.activeProcess || 'deflation',
+        activeErosion: loaded.activeErosion || 'mushroom',
+        activeDeposition: loaded.activeDeposition || 'barchan',
+        activeJoint: loaded.activeJoint || 'pediment'
+      };
+    }
+
+    /* ============================================================
+       SVG DIAGRAM RENDERERS (Using CSS Variables Only)
+       ============================================================ */
+
+    function renderProcessSVG(key) {
+      const svg = document.getElementById('svg-process');
+      if (!svg) return;
+      if (key === 'deflation') {
+        svg.innerHTML = `
+          <defs>
+            <marker id="arr-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)"/>
+            </marker>
+          </defs>
+          <rect x="0" y="0" width="520" height="250" fill="var(--background)"/>
+          <path d="M 0 165 L 140 165 Q 255 230 370 165 L 520 165 L 520 250 L 0 250 Z" fill="var(--surface-container-high)"/>
+          <line x1="140" y1="165" x2="370" y2="165" stroke="var(--outline)" stroke-dasharray="6 4" stroke-width="1.5"/>
+          <text x="255" y="155" text-anchor="middle" fill="var(--on-surface-variant)" font-size="12" font-weight="600">मूल सतह स्तर</text>
+          <path d="M 45 95 L 180 95" stroke="var(--primary)" stroke-width="3" marker-end="url(#arr-p)"/>
+          <path d="M 190 135 Q 260 190 345 110" fill="none" stroke="var(--primary)" stroke-width="2.5" marker-end="url(#arr-p)"/>
+          <circle cx="290" cy="125" r="3" fill="var(--secondary)"/>
+          <circle cx="325" cy="105" r="2.5" fill="var(--secondary)"/>
+          <circle cx="360" cy="95" r="2" fill="var(--secondary)"/>
+          <circle cx="395" cy="85" r="2.5" fill="var(--secondary)"/>
+          <text x="110" y="82" text-anchor="middle" fill="var(--primary)" font-size="13" font-weight="700">तेज पवन की दिशा</text>
+          <text x="255" y="218" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="700">अपवाहन गर्त (उड़ी हुई रेत का खाली स्थान)</text>
+          <text x="415" y="72" text-anchor="middle" fill="var(--tertiary)" font-size="12" font-weight="600">सूक्ष्म धूल व रेत बाहर उड़ती हुई</text>
+        `;
+      } else if (key === 'abrasion') {
+        svg.innerHTML = `
+          <defs>
+            <marker id="arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)"/>
+            </marker>
+          </defs>
+          <rect x="0" y="0" width="520" height="250" fill="var(--background)"/>
+          <rect x="0" y="205" width="520" height="45" fill="var(--surface-container-high)"/>
+          <path d="M 270 55 L 405 55 L 415 115 L 350 120 L 355 205 L 305 205 L 315 120 L 260 110 Z" fill="var(--outline)" stroke="var(--on-surface)" stroke-width="1.5"/>
+          <path d="M 45 170 L 285 170" stroke="var(--primary)" stroke-width="3" marker-end="url(#arr-a)"/>
+          <path d="M 60 145 L 285 145" stroke="var(--primary)" stroke-width="2.5" marker-end="url(#arr-a)"/>
+          <path d="M 85 188 L 285 188" stroke="var(--primary)" stroke-width="3" marker-end="url(#arr-a)"/>
+          <circle cx="150" cy="170" r="3" fill="var(--secondary)"/>
+          <circle cx="205" cy="145" r="2.5" fill="var(--secondary)"/>
+          <circle cx="240" cy="188" r="3.5" fill="var(--secondary)"/>
+          <line x1="25" y1="130" x2="25" y2="205" stroke="var(--tertiary)" stroke-width="2"/>
+          <text x="155" y="128" text-anchor="middle" fill="var(--primary)" font-size="13" font-weight="700">१–२ मी. ऊँचाई तक सर्वाधिक अवघर्ष</text>
+          <text x="335" y="90" text-anchor="middle" fill="var(--on-primary)" font-size="12" font-weight="700">कठोर चट्टान</text>
+          <text x="330" y="228" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="600">रेत के कण चट्टान के आधार को घिसते हुए</text>
+        `;
+      } else {
+        svg.innerHTML = `
+          <defs>
+            <marker id="arr-at" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)"/>
+            </marker>
+          </defs>
+          <rect x="0" y="0" width="520" height="250" fill="var(--background)"/>
+          <rect x="0" y="205" width="520" height="45" fill="var(--surface-container-high)"/>
+          <path d="M 45 95 L 145 95" stroke="var(--primary)" stroke-width="3" marker-end="url(#arr-at)"/>
+          <polygon points="165,110 195,95 215,125 175,140" fill="var(--outline)" stroke="var(--on-surface)" stroke-width="1.5"/>
+          <polygon points="245,95 275,115 260,145 225,130" fill="var(--outline)" stroke="var(--on-surface)" stroke-width="1.5"/>
+          <path d="M 218 118 L 235 118" stroke="var(--error)" stroke-width="3"/>
+          <path d="M 290 120 L 365 120" stroke="var(--tertiary)" stroke-width="2.5" marker-end="url(#arr-at)"/>
+          <circle cx="395" cy="110" r="9" fill="var(--secondary)" stroke="var(--on-surface)" stroke-width="1.2"/>
+          <circle cx="425" cy="130" r="7" fill="var(--secondary)" stroke="var(--on-surface)" stroke-width="1.2"/>
+          <circle cx="450" cy="112" r="5" fill="var(--secondary)" stroke="var(--on-surface)" stroke-width="1.2"/>
+          <circle cx="470" cy="135" r="4" fill="var(--secondary)" stroke="var(--on-surface)" stroke-width="1.2"/>
+          <text x="195" y="78" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="700">नुकीले कण</text>
+          <text x="226" y="165" text-anchor="middle" fill="var(--error)" font-size="12" font-weight="700">आपसी टकराव</text>
+          <text x="430" y="82" text-anchor="middle" fill="var(--tertiary)" font-size="13" font-weight="700">छोटे, गोल व चिकने कण</text>
+        `;
+      }
+    }
+
+    function renderErosionSVG(key) {
+      const svg = document.getElementById('svg-erosion');
+      if (!svg) return;
+      const defs = `
+        <defs>
+          <marker id="arr-e" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)"/>
+          </marker>
+        </defs>
+        <rect x="0" y="0" width="520" height="260" fill="var(--background)"/>
+      `;
+      if (key === 'mushroom') {
+        svg.innerHTML = defs + `
+          <rect x="0" y="210" width="520" height="50" fill="var(--surface-container-high)"/>
+          <path d="M 180 75 Q 275 45 370 75 L 365 115 Q 275 118 185 115 Z" fill="var(--on-surface-variant)" stroke="var(--on-surface)" stroke-width="1.5"/>
+          <path d="M 245 115 L 305 115 L 295 210 L 255 210 Z" fill="var(--secondary)" stroke="var(--on-surface)" stroke-width="1.5"/>
+          <path d="M 45 155 L 220 155" stroke="var(--primary)" stroke-width="3" marker-end="url(#arr-e)"/>
+          <path d="M 55 185 L 225 185" stroke="var(--primary)" stroke-width="3" marker-end="url(#arr-e)"/>
+          <text x="275" y="92" text-anchor="middle" fill="var(--on-primary)" font-size="13" font-weight="700">कठोर चट्टान (छतरी)</text>
+          <text x="375" y="168" text-anchor="start" fill="var(--on-surface)" font-size="12" font-weight="700">कोमल चट्टान (पतला स्तंभ)</text>
+          <text x="125" y="142" text-anchor="middle" fill="var(--primary)" font-size="12" font-weight="700">तेज अवघर्ष (१–२ मी.)</text>
+        `;
+      } else if (key === 'zeugen') {
+        svg.innerHTML = defs + `
+          <rect x="0" y="210" width="520" height="50" fill="var(--surface-container-high)"/>
+          <rect x="75" y="90" width="145" height="32" rx="4" fill="var(--on-surface-variant)" stroke="var(--on-surface)" stroke-width="1.5"/>
+          <path d="M 105 122 L 190 122 L 175 210 L 120 210 Z" fill="var(--secondary)" stroke="var(--on-surface)" stroke-width="1.5"/>
+          <rect x="295" y="90" width="150" height="32" rx="4" fill="var(--on-surface-variant)" stroke="var(--on-surface)" stroke-width="1.5"/>
+          <path d="M 325 122 L 415 122 L 398 210 L 342 210 Z" fill="var(--secondary)" stroke="var(--on-surface)" stroke-width="1.5"/>
+          <path d="M 225 70 L 255 170" stroke="var(--primary)" stroke-width="2.5" marker-end="url(#arr-e)"/>
+          <text x="148" y="110" text-anchor="middle" fill="var(--on-primary)" font-size="12" font-weight="700">कठोर परत (क्षैतिज)</text>
+          <text x="370" y="110" text-anchor="middle" fill="var(--on-primary)" font-size="12" font-weight="700">कठोर परत (क्षैतिज)</text>
+          <text x="260" y="232" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="700">निचली कोमल चट्टान कटने से बनी दवात जैसी आकृति</text>
+        `;
+      } else if (key === 'yardang') {
+        svg.innerHTML = defs + `
+          <rect x="0" y="210" width="520" height="50" fill="var(--surface-container-high)"/>
+          <path d="M 85 210 L 95 75 L 135 65 L 145 210 Z" fill="var(--on-surface-variant)" stroke="var(--on-surface)" stroke-width="1.5"/>
+          <path d="M 225 210 L 235 60 L 280 52 L 290 210 Z" fill="var(--on-surface-variant)" stroke="var(--on-surface)" stroke-width="1.5"/>
+          <path d="M 375 210 L 385 80 L 425 72 L 435 210 Z" fill="var(--on-surface-variant)" stroke="var(--on-surface)" stroke-width="1.5"/>
+          <path d="M 160 125 L 205 175" stroke="var(--primary)" stroke-width="2.5" marker-end="url(#arr-e)"/>
+          <path d="M 310 125 L 355 175" stroke="var(--primary)" stroke-width="2.5" marker-end="url(#arr-e)"/>
+          <text x="260" y="36" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="700">ऊर्ध्वाधर कठोर चट्टान कटक (मुर्गे की कलगी जैसी)</text>
+          <text x="185" y="232" text-anchor="middle" fill="var(--primary)" font-size="12" font-weight="700">कोमल चट्टान कटकर बनी नालियाँ</text>
+        `;
+      } else if (key === 'inselberg') {
+        svg.innerHTML = defs + `
+          <rect x="0" y="195" width="520" height="65" fill="var(--surface-container-high)"/>
+          <path d="M 155 195 Q 175 75 255 68 Q 335 75 360 195 Z" fill="var(--on-surface-variant)" stroke="var(--on-surface)" stroke-width="1.5"/>
+          <line x1="30" y1="195" x2="490" y2="195" stroke="var(--outline)" stroke-width="2"/>
+          <text x="258" y="140" text-anchor="middle" fill="var(--on-primary)" font-size="13" font-weight="700">इनसेलबर्ग (ग्रेनाइट पहाड़ी)</text>
+          <text x="95" y="220" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="600">समतल पेडिप्लेन मैदान</text>
+          <text x="425" y="220" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="600">समतल पेडिप्लेन मैदान</text>
+        `;
+      } else if (key === 'deflation_basin') {
+        svg.innerHTML = defs + `
+          <path d="M 0 140 L 125 140 Q 260 225 395 140 L 520 140 L 520 260 L 0 260 Z" fill="var(--surface-container-high)"/>
+          <line x1="125" y1="140" x2="395" y2="140" stroke="var(--outline)" stroke-dasharray="6 4" stroke-width="1.5"/>
+          <path d="M 140 120 Q 250 185 375 95" fill="none" stroke="var(--primary)" stroke-width="2.5" marker-end="url(#arr-e)"/>
+          <text x="260" y="130" text-anchor="middle" fill="var(--on-surface-variant)" font-size="12" font-weight="600">पूर्व सतह</text>
+          <text x="260" y="218" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="700">अपवाहन गर्त (उदा. मिस्र का कत्तारा गर्त)</text>
+        `;
+      } else if (key === 'oasis') {
+        svg.innerHTML = defs + `
+          <path d="M 0 125 L 130 125 Q 260 220 390 125 L 520 125 L 520 260 L 0 260 Z" fill="var(--surface-container-high)"/>
+          <line x1="0" y1="168" x2="520" y2="168" stroke="var(--tertiary)" stroke-dasharray="5 4" stroke-width="1.5"/>
+          <path d="M 190 168 Q 260 202 330 168 Z" fill="var(--tertiary)" opacity="0.85"/>
+          <line x1="165" y1="158" x2="165" y2="108" stroke="var(--on-surface)" stroke-width="3"/>
+          <circle cx="165" cy="103" r="14" fill="var(--tertiary)"/>
+          <line x1="355" y1="158" x2="355" y2="112" stroke="var(--on-surface)" stroke-width="3"/>
+          <circle cx="355" cy="107" r="13" fill="var(--tertiary)"/>
+          <text x="260" y="188" text-anchor="middle" fill="var(--on-primary)" font-size="12" font-weight="700">जल स्रोत</text>
+          <text x="80" y="158" text-anchor="middle" fill="var(--tertiary)" font-size="12" font-weight="700">भूमिगत जल स्तर</text>
+          <text x="260" y="232" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="700">मरुद्यान (खजूर व हरियाली)</text>
+        `;
+      } else {
+        svg.innerHTML = defs + `
+          <rect x="0" y="175" width="520" height="85" fill="var(--surface-container-high)"/>
+          <ellipse cx="95" cy="173" rx="22" ry="10" fill="var(--on-surface-variant)"/>
+          <ellipse cx="165" cy="174" rx="28" ry="11" fill="var(--outline)"/>
+          <ellipse cx="245" cy="172" rx="24" ry="10" fill="var(--on-surface-variant)"/>
+          <ellipse cx="325" cy="174" rx="30" ry="11" fill="var(--outline)"/>
+          <ellipse cx="410" cy="173" rx="25" ry="10" fill="var(--on-surface-variant)"/>
+          <path d="M 65 110 L 420 110" stroke="var(--primary)" stroke-width="3" marker-end="url(#arr-e)"/>
+          <circle cx="290" cy="100" r="2.5" fill="var(--secondary)"/>
+          <circle cx="360" cy="95" r="2.5" fill="var(--secondary)"/>
+          <circle cx="445" cy="102" r="2" fill="var(--secondary)"/>
+          <text x="255" y="88" text-anchor="middle" fill="var(--primary)" font-size="13" font-weight="700">बारीक रेत पवन द्वारा उड़ गई</text>
+          <text x="260" y="220" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="700">डेजर्ट पेवमेंट: बचे हुए कंकड़-पत्थर (रेग / हम्मादा)</text>
+        `;
+      }
+    }
+
+    function renderDepositionSVG(key) {
+      const svg = document.getElementById('svg-deposition');
+      if (!svg) return;
+      const defs = `
+        <defs>
+          <marker id="arr-d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)"/>
+          </marker>
+        </defs>
+        <rect x="0" y="0" width="520" height="260" fill="var(--background)"/>
+      `;
+      if (key === 'barchan') {
+        svg.innerHTML = defs + `
+          <rect x="15" y="15" width="490" height="230" rx="8" fill="var(--surface-container-low)"/>
+          <text x="260" y="38" text-anchor="middle" fill="var(--on-surface-variant)" font-size="12" font-weight="700">ऊपरी दृश्य (Top View): अर्धचंद्राकार बरखान</text>
+          <path d="M 45 130 L 145 130" stroke="var(--primary)" stroke-width="3" marker-end="url(#arr-d)"/>
+          <path d="M 45 95 L 130 95" stroke="var(--primary)" stroke-width="2" marker-end="url(#arr-d)"/>
+          <path d="M 45 165 L 130 165" stroke="var(--primary)" stroke-width="2" marker-end="url(#arr-d)"/>
+          <path d="M 185 130 C 215 65, 315 55, 415 65 C 330 90, 325 170, 415 195 C 315 205, 215 195, 185 130 Z" fill="var(--secondary)" stroke="var(--on-surface)" stroke-width="1.5"/>
+          <path d="M 275 80 Q 255 130 275 180" fill="none" stroke="var(--on-primary)" stroke-width="2" stroke-dasharray="4 3"/>
+          <text x="95" y="75" text-anchor="middle" fill="var(--primary)" font-size="12" font-weight="700">पवन की दिशा</text>
+          <text x="225" y="135" text-anchor="middle" fill="var(--on-primary)" font-size="12" font-weight="700">मंद ढाल</text>
+          <text x="415" y="55" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="700">सींग (आगे की ओर)</text>
+          <text x="415" y="218" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="700">सींग (आगे की ओर)</text>
+          <text x="335" y="135" text-anchor="start" fill="var(--tertiary)" font-size="12" font-weight="700">तीव्र पवनविमुख ढाल</text>
+        `;
+      } else if (key === 'seif') {
+        svg.innerHTML = defs + `
+          <rect x="15" y="15" width="490" height="230" rx="8" fill="var(--surface-container-low)"/>
+          <text x="260" y="38" text-anchor="middle" fill="var(--on-surface-variant)" font-size="12" font-weight="700">ऊपरी दृश्य: पवन दिशा के समानांतर सीफ़ स्तूप</text>
+          <path d="M 45 95 L 145 95" stroke="var(--primary)" stroke-width="3" marker-end="url(#arr-d)"/>
+          <path d="M 45 165 L 145 165" stroke="var(--primary)" stroke-width="3" marker-end="url(#arr-d)"/>
+          <path d="M 165 95 Q 320 75 475 95 Q 320 115 165 95 Z" fill="var(--secondary)" stroke="var(--on-surface)" stroke-width="1.5"/>
+          <path d="M 165 165 Q 320 145 475 165 Q 320 185 165 165 Z" fill="var(--secondary)" stroke="var(--on-surface)" stroke-width="1.5"/>
+          <line x1="175" y1="95" x2="465" y2="95" stroke="var(--on-primary)" stroke-width="1.8"/>
+          <line x1="175" y1="165" x2="465" y2="165" stroke="var(--on-primary)" stroke-width="1.8"/>
+          <text x="320" y="134" text-anchor="middle" fill="var(--tertiary)" font-size="12" font-weight="700">रेत-रहित गलियारा (गासी)</text>
+          <text x="320" y="215" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="700">तलवार जैसी लंबी अनुलंब कटक (सीफ़)</text>
+        `;
+      } else {
+        svg.innerHTML = defs + `
+          <rect x="0" y="185" width="520" height="75" fill="var(--surface-container-high)"/>
+          <path d="M 20 185 L 70 115 L 125 185 Z" fill="var(--outline)"/>
+          <rect x="20" y="185" width="145" height="20" fill="var(--secondary)"/>
+          <path d="M 235 185 Q 360 115 495 185 Z" fill="var(--data-3)" stroke="var(--on-surface)" stroke-width="1.5"/>
+          <path d="M 110 78 Q 250 55 375 95" fill="none" stroke="var(--primary)" stroke-width="2.5" marker-end="url(#arr-d)"/>
+          <circle cx="235" cy="70" r="2.5" fill="var(--primary)"/>
+          <circle cx="285" cy="75" r="2" fill="var(--primary)"/>
+          <circle cx="335" cy="84" r="2" fill="var(--primary)"/>
+          <text x="90" y="228" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="700">मरुस्थल (उदा. गोबी)</text>
+          <text x="240" y="54" text-anchor="middle" fill="var(--primary)" font-size="12" font-weight="700">निलंबन से उड़ती महीन पीली धूल</text>
+          <text x="365" y="165" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="700">लोएस का उपजाऊ मैदान (उदा. चीन)</text>
+        `;
+      }
+    }
+
+    function renderJointSVG(key) {
+      const svg = document.getElementById('svg-joint');
+      if (!svg) return;
+      const isPed = key === 'pediment';
+      const isBaj = key === 'bajada';
+      const isWad = key === 'wadi';
+      const isPla = key === 'playa';
+
+      svg.innerHTML = `
+        <rect x="0" y="0" width="520" height="260" fill="var(--background)"/>
+        <!-- Left Mountain -->
+        <polygon points="0,210 0,65 85,135 85,210" fill="var(--on-surface-variant)"/>
+        <!-- Right Mountain -->
+        <polygon points="435,210 435,135 520,65 520,210" fill="var(--on-surface-variant)"/>
+
+        <!-- Pediment -->
+        <polygon points="85,135 160,165 160,210 85,210" fill="${isPed ? 'var(--primary)' : 'var(--outline)'}" opacity="${isPed ? '0.9' : '0.75'}"/>
+        <polygon points="360,165 435,135 435,210 360,210" fill="${isPed ? 'var(--primary)' : 'var(--outline)'}" opacity="${isPed ? '0.9' : '0.75'}"/>
+
+        <!-- Bajada -->
+        <polygon points="160,165 225,186 225,210 160,210" fill="${isBaj ? 'var(--primary)' : 'var(--secondary)'}" opacity="${isBaj ? '0.95' : '0.8'}"/>
+        <polygon points="295,186 360,165 360,210 295,210" fill="${isBaj ? 'var(--primary)' : 'var(--secondary)'}" opacity="${isBaj ? '0.95' : '0.8'}"/>
+
+        <!-- Playa Lake -->
+        <rect x="225" y="184" width="70" height="12" fill="${isPla ? 'var(--primary)' : 'var(--tertiary)'}"/>
+        <rect x="225" y="196" width="70" height="14" fill="var(--surface-container-high)"/>
+
+        <!-- Wadi channel -->
+        <path d="M 45 102 L 105 145" stroke="${isWad ? 'var(--primary)' : 'var(--tertiary)'}" stroke-width="${isWad ? '5' : '2.5'}" stroke-dasharray="4 3"/>
+
+        <!-- Base fill -->
+        <rect x="0" y="210" width="520" height="50" fill="var(--surface-container-high)"/>
+
+        <!-- Labels -->
+        <text x="42" y="54" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="700">पर्वत</text>
+        <text x="122" y="122" text-anchor="middle" fill="${isPed ? 'var(--primary)' : 'var(--on-surface)'}" font-size="12" font-weight="700">पेडिमेंट</text>
+        <text x="192" y="156" text-anchor="middle" fill="${isBaj ? 'var(--primary)' : 'var(--on-surface)'}" font-size="12" font-weight="700">बजादा</text>
+        <text x="260" y="175" text-anchor="middle" fill="${isPla ? 'var(--primary)' : 'var(--tertiary)'}" font-size="13" font-weight="700">प्लाया झील</text>
+        <text x="72" y="88" text-anchor="start" fill="${isWad ? 'var(--primary)' : 'var(--tertiary)'}" font-size="12" font-weight="700">वादी (अस्थायी नाला)</text>
+        <text x="260" y="238" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="700">बोलसन (पर्वतों से घिरा मरुस्थलीय बेसिन)</text>
+      `;
+    }
+
+    /* ============================================================
+       INTERACTIVE SELECTORS
+       ============================================================ */
+
+    function selectProcess(key) {
+      const data = PROCESS_DATA[key];
+      if (!data) return;
+      appState.activeProcess = key;
+      ['deflation', 'abrasion', 'attrition'].forEach(function (k) {
+        const btn = document.getElementById('proc-btn-' + k);
+        if (btn) btn.classList.toggle('is-active', k === key);
+      });
+      const tag = document.getElementById('proc-tag');
+      const title = document.getElementById('proc-title');
+      const desc = document.getElementById('proc-desc');
+      const cap = document.getElementById('proc-caption');
+      const facts = document.getElementById('proc-facts');
+      if (tag) tag.textContent = data.tag;
+      if (title) title.textContent = data.title;
+      if (desc) desc.textContent = data.desc;
+      if (cap) cap.textContent = data.caption;
+      if (facts) {
+        facts.innerHTML = data.facts.map(function (f) { return `<li>${f}</li>`; }).join('');
+      }
+      renderProcessSVG(key);
+    }
+
+    function selectErosion(key) {
+      const data = EROSION_DATA[key];
+      if (!data) return;
+      appState.activeErosion = key;
+      Object.keys(EROSION_DATA).forEach(function (k) {
+        const btn = document.getElementById('ero-btn-' + k);
+        if (btn) btn.classList.toggle('is-active', k === key);
+      });
+      const tag = document.getElementById('ero-tag');
+      const title = document.getElementById('ero-title');
+      const desc = document.getElementById('ero-desc');
+      const cap = document.getElementById('ero-caption');
+      const facts = document.getElementById('ero-facts');
+      if (tag) tag.textContent = data.tag;
+      if (title) title.textContent = data.title;
+      if (desc) desc.textContent = data.desc;
+      if (cap) cap.textContent = data.caption;
+      if (facts) {
+        facts.innerHTML = data.facts.map(function (f) { return `<li>${f}</li>`; }).join('');
+      }
+      renderErosionSVG(key);
+    }
+
+    function selectDeposition(key) {
+      const data = DEPOSITION_DATA[key];
+      if (!data) return;
+      appState.activeDeposition = key;
+      Object.keys(DEPOSITION_DATA).forEach(function (k) {
+        const btn = document.getElementById('dep-btn-' + k);
+        if (btn) btn.classList.toggle('is-active', k === key);
+      });
+      const tag = document.getElementById('dep-tag');
+      const title = document.getElementById('dep-title');
+      const desc = document.getElementById('dep-desc');
+      const cap = document.getElementById('dep-caption');
+      const facts = document.getElementById('dep-facts');
+      if (tag) tag.textContent = data.tag;
+      if (title) title.textContent = data.title;
+      if (desc) desc.textContent = data.desc;
+      if (cap) cap.textContent = data.caption;
+      if (facts) {
+        facts.innerHTML = data.facts.map(function (f) { return `<li>${f}</li>`; }).join('');
+      }
+      renderDepositionSVG(key);
+    }
+
+    function selectJoint(key) {
+      const data = JOINT_DATA[key];
+      if (!data) return;
+      appState.activeJoint = key;
+      Object.keys(JOINT_DATA).forEach(function (k) {
+        const btn = document.getElementById('jnt-btn-' + k);
+        if (btn) btn.classList.toggle('is-active', k === key);
+      });
+      const tag = document.getElementById('jnt-tag');
+      const title = document.getElementById('jnt-title');
+      const desc = document.getElementById('jnt-desc');
+      const cap = document.getElementById('jnt-caption');
+      const facts = document.getElementById('jnt-facts');
+      if (tag) tag.textContent = data.tag;
+      if (title) title.textContent = data.title;
+      if (desc) desc.textContent = data.desc;
+      if (cap) cap.textContent = data.caption;
+      if (facts) {
+        facts.innerHTML = data.facts.map(function (f) { return `<li>${f}</li>`; }).join('');
+      }
+      renderJointSVG(key);
+    }
+
+    /* ============================================================
+       SECTION COMPLETION TRACKER
+       ============================================================ */
+
+    function toggleSectionComplete(secId) {
+      appState.completedSections[secId] = !appState.completedSections[secId];
+      renderSectionButtons();
+      updateAllProgressMetrics();
+      saveState('अध्ययन प्रगति सुरक्षित की गई');
+    }
+
+    function renderSectionButtons() {
+      const labels = {
+        overview: 'अनुभाग १',
+        erosion: 'अनुभाग २',
+        deposition: 'अनुभाग ३',
+        joint: 'अनुभाग ४',
+        desertification: 'अनुभाग ५',
+        mistakes: 'अनुभाग ६'
+      };
+      SECTION_IDS.forEach(function (id) {
+        const btn = document.getElementById('btn-sec-' + id);
+        if (!btn) return;
+        const done = !!appState.completedSections[id];
+        btn.classList.toggle('is-done', done);
+        btn.textContent = done ? (labels[id] + ' पूर्ण ✓') : (labels[id] + ' पूर्ण चिह्नित करें');
+      });
+    }
+
+    /* ============================================================
+       FLASHCARDS
+       ============================================================ */
+
+    function filterFlashcards(cat) {
+      currentFlashcardFilter = cat;
+      ['all', 'process', 'erosion', 'deposition', 'joint'].forEach(function (c) {
+        const btn = document.getElementById('fc-cat-' + c);
+        if (btn) btn.classList.toggle('is-active', c === cat);
+      });
+      renderFlashcards();
+    }
+
+    function flipCard(cardId) {
+      const card = document.getElementById('card-' + cardId);
+      if (card) card.classList.toggle('is-flipped');
+    }
+
+    function handleCardKey(event, cardId) {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        flipCard(cardId);
+      }
+    }
+
+    function toggleCardMastered(event, cardId) {
+      event.stopPropagation();
+      appState.flashcardsMastered[cardId] = !appState.flashcardsMastered[cardId];
+      renderFlashcards();
+      saveState('फ़्लैशकार्ड स्थिति सुरक्षित की गई');
+    }
+
+    function renderFlashcards() {
+      const grid = document.getElementById('flashcard-grid');
+      if (!grid) return;
+
+      const filtered = FLASHCARDS.filter(function (item) {
+        return currentFlashcardFilter === 'all' || item.cat === currentFlashcardFilter;
+      });
+
+      grid.innerHTML = filtered.map(function (item) {
+        const mastered = !!appState.flashcardsMastered[item.id];
+        return `
+          <div class="flip-card" id="card-${item.id}" tabindex="0" role="button"
+               aria-label="${item.term} — परिभाषा देखने के लिए क्लिक करें"
+               onclick="flipCard('${item.id}')"
+               onkeydown="handleCardKey(event, '${item.id}')">
+            <div class="flip-card-inner">
+              <div class="flip-face ${mastered ? 'is-mastered' : ''}">
+                <div>
+                  <span class="badge-brass">${item.catLabel}</span>
+                  <h3 class="flip-term" style="margin-top: var(--space-md);">${item.term}</h3>
+                </div>
+                <div class="flip-actions">
+                  <span style="font-size: var(--label-size); color: var(--on-surface-variant);">पलटने के लिए क्लिक करें</span>
+                  <span class="${mastered ? 'badge-emerald' : 'badge-terracotta'}">${mastered ? 'याद ✓' : 'अभ्यास'}</span>
+                </div>
+              </div>
+              <div class="flip-face is-back ${mastered ? 'is-mastered' : ''}">
+                <div>
+                  <span class="kicker">${item.term}</span>
+                  <p style="margin-top: var(--space-sm); font-size: 0.96rem;">${item.def}</p>
+                </div>
+                <div class="flip-actions">
+                  <button type="button" class="btn-filter ${mastered ? 'is-active' : ''}"
+                          onclick="toggleCardMastered(event, '${item.id}')">
+                    ${mastered ? 'याद हो गया ✓' : 'याद चिह्नित करें'}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const masteredCount = FLASHCARDS.filter(function (c) {
+        return !!appState.flashcardsMastered[c.id];
+      }).length;
+      const badge = document.getElementById('flashcard-mastery-badge');
+      if (badge) badge.textContent = masteredCount + ' / ' + FLASHCARDS.length + ' याद';
+    }
+
+    /* ============================================================
+       20-QUESTION INTERACTIVE QUIZ
+       ============================================================ */
+
+    function setQuizFilter(mode) {
+      currentQuizFilter = mode;
+      const btnAll = document.getElementById('quiz-filter-all');
+      const btnRev = document.getElementById('quiz-filter-review');
+      if (btnAll) btnAll.classList.toggle('is-active', mode === 'all');
+      if (btnRev) btnRev.classList.toggle('is-active', mode === 'review');
+      renderQuiz();
+    }
+
+    function answerQuiz(qIdx, optIdx) {
+      if (appState.quizAnswers[qIdx] !== undefined) return;
+      appState.quizAnswers[qIdx] = optIdx;
+      renderQuiz();
+      updateAllProgressMetrics();
+      saveState('क्विज़ उत्तर सुरक्षित किया गया');
+    }
+
+    function resetQuiz(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'पुष्टि के लिए पुनः दबाएँ';
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = 'क्विज़ रीसेट करें';
+      }
+      appState.quizAnswers = {};
+      renderQuiz();
+      updateAllProgressMetrics();
+      saveState('क्विज़ रीसेट हो गया');
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      if (!container) return;
+
+      let answeredCount = 0;
+      let correctCount = 0;
+      QUIZ_QUESTIONS.forEach(function (q, idx) {
+        const chosen = appState.quizAnswers[idx];
+        if (chosen !== undefined) {
+          answeredCount++;
+          if (chosen === q.ans) correctCount++;
+        }
+      });
+
+      const ansBadge = document.getElementById('quiz-answered-badge');
+      const scoreBadge = document.getElementById('quiz-score-badge');
+      const bar = document.getElementById('quiz-progress-bar');
+      const pct = answeredCount > 0 ? Math.round((correctCount / QUIZ_QUESTIONS.length) * 100) : 0;
+
+      if (ansBadge) ansBadge.textContent = 'उत्तर दिए: ' + answeredCount + ' / 20';
+      if (scoreBadge) scoreBadge.textContent = 'सही उत्तर: ' + correctCount + ' (' + pct + '%)';
+      if (bar) bar.style.width = Math.round((answeredCount / QUIZ_QUESTIONS.length) * 100) + '%';
+
+      const itemsHTML = QUIZ_QUESTIONS.map(function (item, idx) {
+        const chosen = appState.quizAnswers[idx];
+        const isAnswered = chosen !== undefined;
+        const isCorrect = chosen === item.ans;
+
+        if (currentQuizFilter === 'review' && isAnswered && isCorrect) {
+          return '';
+        }
+
+        const optsHTML = item.opts.map(function (optText, oIdx) {
+          let cls = 'quiz-opt';
+          if (isAnswered) {
+            if (oIdx === item.ans) cls += ' is-correct';
+            else if (oIdx === chosen) cls += ' is-wrong';
+          }
+          return `
+            <button type="button" class="${cls}" ${isAnswered ? 'disabled' : ''}
+                    onclick="answerQuiz(${idx}, ${oIdx})">
+              ${String.fromCharCode(2325 + oIdx)}. ${optText}
+            </button>
+          `;
+        }).join('');
+
+        const fbHTML = isAnswered ? `
+          <div class="quiz-feedback">
+            <strong>${isCorrect ? 'सही उत्तर ✓' : 'गलत उत्तर ✕'}</strong> — ${item.exp}
+          </div>
+        ` : '';
+
+        return `
+          <article class="quiz-item">
+            <div>
+              <span class="kicker">प्रश्न ${idx + 1} / 20</span>
+              <h3 class="subhead" style="margin-top: var(--space-xs);">${item.q}</h3>
+            </div>
+            <div class="quiz-options">${optsHTML}</div>
+            ${fbHTML}
+          </article>
+        `;
+      }).join('');
+
+      container.innerHTML = itemsHTML || `<div class="info-card"><p>बधाई! आपके सभी उत्तर सही हैं — समीक्षा के लिए कोई शेष या गलत प्रश्न नहीं है।</p></div>`;
+    }
+
+    /* ============================================================
+       EXAM REVISION TRACKER (15 FEB 2027, 50 MIN/DAY, FOCUS LIST)
+       ============================================================ */
+
+    function updateCountdown() {
+      const target = new Date('2027-02-15T00:00:00');
+      const now = new Date();
+      const diffMs = target.getTime() - now.getTime();
+      const daysLeft = Math.max(0, Math.ceil(diffMs / 86400000));
+      const weeksLeft = Math.max(0, Math.floor(daysLeft / 7));
+
+      const heroDays = document.getElementById('hero-countdown-days');
+      const trDays = document.getElementById('tracker-days-left');
+      const trWeeks = document.getElementById('tracker-weeks-left');
+      if (heroDays) heroDays.textContent = daysLeft + ' दिन';
+      if (trDays) trDays.textContent = daysLeft + ' दिन';
+      if (trWeeks) trWeeks.textContent = 'लगभग ' + weeksLeft + ' सप्ताह शेष (१५ फ़रवरी २०२७)';
+    }
+
+    function toggleTopicDone(topicId) {
+      appState.topicDone[topicId] = !appState.topicDone[topicId];
+      renderTracker();
+      updateAllProgressMetrics();
+      saveState('विषय स्थिति सुरक्षित की गई');
+    }
+
+    function setTopicConfidence(topicId, level) {
+      appState.topicConfidence[topicId] = level;
+      renderTracker();
+      updateAllProgressMetrics();
+      saveState('आत्मविश्वास स्तर सुरक्षित किया गया');
+    }
+
+    function resetTracker(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'पुष्टि के लिए पुनः दबाएँ';
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = 'ट्रैकर रीसेट करें';
+      }
+      appState.topicDone = {};
+      appState.topicConfidence = {};
+      renderTracker();
+      updateAllProgressMetrics();
+      saveState('ट्रैकर रीसेट किया गया');
+    }
+
+    function exportProgress() {
+      const lines = ['Topic,Completed,Confidence'];
+      TRACKER_TOPICS.forEach(function (t) {
+        const done = appState.topicDone[t.id] ? 'Yes' : 'No';
+        const conf = appState.topicConfidence[t.id] || 'Unset';
+        lines.push(`"${t.title}",${done},${conf}`);
+      });
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: lines.join('\n'),
+          contentType: 'text/csv',
+          encoding: 'UTF-8',
+          filename: 'wbbse_geography_ch1_4_tracker.csv'
+        });
+      }
+      const statusEl = document.getElementById('save-status-text');
+      if (statusEl) statusEl.textContent = 'CSV प्रगति फ़ाइल निर्यात की गई';
+    }
+
+    function renderTracker() {
+      const listEl = document.getElementById('tracker-topics-list');
+      const focusEl = document.getElementById('focus-list-container');
+      const planEl = document.getElementById('daily-plan-list');
+      if (!listEl || !focusEl || !planEl) return;
+
+      let doneCount = 0;
+      let weakTopics = [];
+      let okayCount = 0;
+      let strongCount = 0;
+
+      listEl.innerHTML = TRACKER_TOPICS.map(function (t) {
+        const isDone = !!appState.topicDone[t.id];
+        const conf = appState.topicConfidence[t.id] || '';
+        if (isDone) doneCount++;
+        if (conf === 'weak') weakTopics.push(t);
+        if (conf === 'okay') okayCount++;
+        if (conf === 'strong') strongCount++;
+
+        return `
+          <div class="topic-row">
+            <div class="topic-left">
+              <input type="checkbox" class="topic-check" id="chk-${t.id}" ${isDone ? 'checked' : ''}
+                     aria-label="${t.title} पूर्ण चिह्नित करें"
+                     onchange="toggleTopicDone('${t.id}')">
+              <div>
+                <label for="chk-${t.id}" style="font-weight: 600; cursor: pointer; display: block;">${t.title}</label>
+                <a href="${t.sec}" style="font-size: var(--label-size); color: var(--primary); font-weight: 600; text-decoration: none;">अध्याय में पढ़ें →</a>
+              </div>
+            </div>
+            <div class="conf-group" role="group" aria-label="${t.title} आत्मविश्वास स्तर">
+              <button type="button" class="conf-btn ${conf === 'weak' ? 'is-weak' : ''}" onclick="setTopicConfidence('${t.id}', 'weak')">कमज़ोर</button>
+              <button type="button" class="conf-btn ${conf === 'okay' ? 'is-okay' : ''}" onclick="setTopicConfidence('${t.id}', 'okay')">मध्यम</button>
+              <button type="button" class="conf-btn ${conf === 'strong' ? 'is-strong' : ''}" onclick="setTopicConfidence('${t.id}', 'strong')">मज़बूत</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      if (weakTopics.length === 0) {
+        focusEl.innerHTML = `
+          <div class="focus-item" style="border-left-color: var(--tertiary);">
+            <div>
+              <strong>अभी कोई विषय ‘कमज़ोर’ चिह्नित नहीं है</strong>
+              <p style="font-size: 0.88rem; color: var(--on-surface-variant);">
+                जिन विषयों में कठिनता हो, उनके आगे ‘कमज़ोर’ दबाएँ ताकि वे स्वतः आपकी प्राथमिकता सूची में आ जाएँ।
+              </p>
+            </div>
+          </div>
+        `;
+      } else {
+        const minsPerWeak = Math.max(5, Math.floor(25 / weakTopics.length));
+        focusEl.innerHTML = weakTopics.map(function (wt) {
+          return `
+            <div class="focus-item">
+              <div>
+                <strong style="display: block; font-size: 0.95rem;">${wt.title}</strong>
+                <span style="font-size: 0.82rem; color: var(--on-surface-variant);">सुझावित समय: ~${minsPerWeak} मिनट</span>
+              </div>
+              <a href="${wt.sec}" class="btn-filter" style="text-decoration: none;">अभी दोहराएँ</a>
+            </div>
+          `;
+        }).join('');
+      }
+
+      if (weakTopics.length > 0) {
+        planEl.innerHTML = `
+          <li><strong>२५ मिनट:</strong> आपकी फोकस सूची के ${weakTopics.length} कमज़ोर विषय (${weakTopics[0].title} से प्रारंभ करें)।</li>
+          <li><strong>१५ मिनट:</strong> आरेख व प्रमुख अंतर (ज्यूगेन बनाम यारडांग, बरखान बनाम सीफ़) और फ़्लैशकार्ड्स।</li>
+          <li><strong>१० मिनट:</strong> २०-प्रश्न क्विज़ से त्वरित स्व-मूल्यांकन।</li>
+        `;
+      } else if (okayCount > 0) {
+        planEl.innerHTML = `
+          <li><strong>२५ मिनट:</strong> ‘मध्यम’ स्तर के ${okayCount} विषयों को ‘मज़बूत’ बनाने हेतु आरेखों का अभ्यास।</li>
+          <li><strong>१५ मिनट:</strong> मरुस्थलीकरण के कारण व उपाय और सामान्य भ्रांतियों का पुनरीक्षण।</li>
+          <li><strong>१० मिनट:</strong> २०-प्रश्न अभ्यास परीक्षा में ९०%+ लक्ष्य।</li>
+        `;
+      } else {
+        planEl.innerHTML = `
+          <li><strong>२० मिनट:</strong> नए विषयों की अवधारणा और SVG आरेखों की समझ।</li>
+          <li><strong>१५ मिनट:</strong> १४ शब्दावली फ़्लैशकार्ड्स का सक्रिय स्मरण।</li>
+          <li><strong>१५ मिनट:</strong> २०-प्रश्न क्विज़ व विषयवार आत्मविश्वास जाँच।</li>
+        `;
+      }
+
+      const trDone = document.getElementById('tracker-done-count');
+      const trPct = document.getElementById('tracker-done-pct');
+      const trSW = document.getElementById('tracker-strong-weak');
+      if (trDone) trDone.textContent = doneCount + ' / ' + TRACKER_TOPICS.length;
+      if (trPct) trPct.textContent = Math.round((doneCount / TRACKER_TOPICS.length) * 100) + '% पुनरावृत्ति पूर्ण';
+      if (trSW) trSW.textContent = strongCount + ' / ' + weakTopics.length;
+    }
+
+    function updateAllProgressMetrics() {
+      const secDone = SECTION_IDS.filter(function (id) { return !!appState.completedSections[id]; }).length;
+      const heroSec = document.getElementById('hero-sections-count');
+      const heroPct = document.getElementById('hero-sections-pct');
+      if (heroSec) heroSec.textContent = secDone + ' / ' + SECTION_IDS.length;
+      if (heroPct) heroPct.textContent = Math.round((secDone / SECTION_IDS.length) * 100) + '% अध्ययन पूर्ण';
+
+      let weakCount = 0;
+      let strongCount = 0;
+      let doneTopics = 0;
+      TRACKER_TOPICS.forEach(function (t) {
+        if (appState.topicDone[t.id]) doneTopics++;
+        if (appState.topicConfidence[t.id] === 'weak') weakCount++;
+        if (appState.topicConfidence[t.id] === 'strong') strongCount++;
+      });
+
+      let correctQuiz = 0;
+      QUIZ_QUESTIONS.forEach(function (q, idx) {
+        if (appState.quizAnswers[idx] === q.ans) correctQuiz++;
+      });
+
+      const heroWeak = document.getElementById('hero-weak-count');
+      const heroQuiz = document.getElementById('hero-quiz-score');
+      if (heroWeak) heroWeak.textContent = weakCount + ' कमज़ोर';
+      if (heroQuiz) heroQuiz.textContent = 'क्विज़ स्कोर: ' + correctQuiz + ' / 20';
+
+      const secWeight = (secDone / SECTION_IDS.length) * 35;
+      const topicWeight = ((doneTopics + strongCount * 0.5) / (TRACKER_TOPICS.length * 1.5)) * 35;
+      const quizWeight = (correctQuiz / QUIZ_QUESTIONS.length) * 30;
+      const mastery = Math.min(100, Math.round(secWeight + topicWeight + quizWeight));
+
+      const mPct = document.getElementById('tracker-mastery-pct');
+      const mLabel = document.getElementById('tracker-mastery-label');
+      const mBar = document.getElementById('tracker-mastery-bar');
+      if (mPct) mPct.textContent = mastery + '%';
+      if (mLabel) mLabel.textContent = mastery + '%';
+      if (mBar) mBar.style.width = mastery + '%';
+    }
+
+    /* ============================================================
+       50-MINUTE STUDY TIMER
+       ============================================================ */
+
+    function formatTimer(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+    }
+
+    function updateTimerUI() {
+      const disp = document.getElementById('timer-display');
+      if (disp) disp.textContent = formatTimer(timerSeconds);
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById('timer-toggle-btn');
+      const badge = document.getElementById('timer-state-badge');
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        if (btn) btn.textContent = 'जारी रखें';
+        if (badge) badge.textContent = 'रुका हुआ';
+        return;
+      }
+      if (timerSeconds <= 0) timerSeconds = 50 * 60;
+      if (btn) btn.textContent = 'रोकें (Pause)';
+      if (badge) badge.textContent = 'अध्ययन जारी';
+      timerInterval = setInterval(function () {
+        timerSeconds--;
+        updateTimerUI();
+        if (timerSeconds <= 0) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          if (btn) btn.textContent = 'पुनः शुरू करें';
+          if (badge) badge.textContent = '५० मिनट पूर्ण ✓';
+        }
+      }, 1000);
+    }
+
+    function resetTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      timerSeconds = 50 * 60;
+      updateTimerUI();
+      const btn = document.getElementById('timer-toggle-btn');
+      const badge = document.getElementById('timer-state-badge');
+      if (btn) btn.textContent = 'शुरू करें';
+      if (badge) badge.textContent = 'तैयार';
+    }
+
+    /* ============================================================
+       INITIALIZATION
+       ============================================================ */
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) restoreFromState(saved);
+        }
+      } catch (e) {
+        /* Start with fresh state if shim unavailable */
+      }
+
+      updateCountdown();
+      selectProcess(appState.activeProcess || 'deflation');
+      selectErosion(appState.activeErosion || 'mushroom');
+      selectDeposition(appState.activeDeposition || 'barchan');
+      selectJoint(appState.activeJoint || 'pediment');
+      renderSectionButtons();
+      renderFlashcards();
+      renderQuiz();
+      renderTracker();
+      updateAllProgressMetrics();
+      updateTimerUI();
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
