@@ -1,0 +1,2867 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="terracotta">
+  <title>बहिर्जात प्रक्रिया और उनके द्वारा निर्मित भूमिरूप — कक्षा 10 WBBSE भूगोल (अध्याय 1.1)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Terracotta style base) */
+      --background: #f9f3eb;
+      --surface-container-low: #f3e9dc;
+      --surface-container: #ede0d0;
+      --surface-container-high: #e4d4c0;
+      --surface-elevated: #fdfaf5;
+
+      /* Ink */
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
+
+      /* Borders */
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+      --primary-border: #c98a6b;
+      --tertiary-border: #b5d6c9;
+      --button-outline: #c4b29e;
+
+      /* Accents */
+      --primary: #b84a24;
+      --on-primary: #ffffff;
+      --primary-container: #f7ebe0;
+      --on-primary-container: #7d2e12;
+      --secondary: #8f6524;
+      --tertiary: #1d6356;
+      --tertiary-container: #e1efe9;
+      --on-tertiary-container: #13473d;
+      --error: #b82929;
+      --on-error: #ffffff;
+      --error-container: #fbe8e8;
+      --on-error-container: #821b1b;
+
+      /* Semantic */
+      --positive: #1d6356;
+      --warning: #8f6524;
+      --warning-container: #f7eed6;
+      --on-warning-container: #634412;
+      --focus: #b84a24;
+
+      /* Data series */
+      --data-1: #b84a24;
+      --data-2: #1d6356;
+      --data-3: #b5893e;
+      --data-4: #8c3838;
+      --data-context: #a39384;
+
+      /* Fonts (Devanagari-first pairing) */
+      --font-headline: 'Noto Serif Devanagari', 'Cormorant Garamond', serif;
+      --font-body: 'Noto Sans Devanagari', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Noto Sans Devanagari', 'Plus Jakarta Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-arch: 28px 28px 6px 6px;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.04);
+      --soft-shadow-raised: 0 8px 28px rgb(38 27 21 / 0.08);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-gradient: linear-gradient(90deg, var(--outline-variant), var(--data-3), var(--outline-variant));
+      --focus-ring: 2px solid var(--focus);
+
+      /* Type scale (Narrative, tuned for Hindi legibility) */
+      --display-size: clamp(2.125rem, 1.35rem + 2.6vw, 3.35rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.3vw, 2.125rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1.03125rem, 0.98rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.84rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.7;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1080px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus visibility */
+    :focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      font-weight: 700;
+    }
+    p { margin: 0; max-width: 68ch; }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--tertiary-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+      margin-bottom: var(--space-md);
+    }
+
+    .hero-title {
+      font-size: var(--display-size);
+      line-height: 1.2;
+      margin-bottom: var(--space-md);
+    }
+    .hero-title em {
+      font-style: normal;
+      color: var(--primary);
+      text-decoration: underline;
+      text-decoration-color: var(--primary-border);
+      text-underline-offset: 6px;
+      text-decoration-thickness: 3px;
+    }
+    .hero-subtitle {
+      color: var(--on-surface-variant);
+      font-size: var(--subhead-size);
+      line-height: 1.65;
+      max-width: 62ch;
+    }
+
+    /* Brass ornament rule */
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      margin-block: var(--space-lg);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+
+    /* Arch metric grid */
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .arch-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .arch-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .arch-card.is-featured {
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+    }
+    .arch-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .arch-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.65rem, 1.3rem + 1vw, 2.25rem);
+      font-weight: 700;
+      color: var(--on-surface);
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+    }
+    .arch-card.is-featured .arch-value {
+      color: var(--on-primary-container);
+    }
+    .arch-caption {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+      margin-top: var(--space-xs);
+    }
+
+    /* Progress & Quick Nav Panel */
+    .progress-panel {
+      background: var(--surface-elevated);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .progress-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .progress-bar-track {
+      width: 100%;
+      height: 12px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--tertiary));
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-full);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: var(--label-size);
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-pill:hover {
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+      color: var(--on-primary-container);
+    }
+
+    /* Section Styling */
+    .study-section {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .section-header {
+      display: grid;
+      gap: var(--space-xs);
+      border-bottom: var(--warm-hairline);
+      padding-bottom: var(--space-md);
+    }
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .section-heading {
+      font-size: var(--headline-size);
+      line-height: 1.25;
+    }
+    .section-lead {
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--on-surface);
+      border-color: var(--button-outline);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-low);
+    }
+    .btn-tertiary {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-color: var(--tertiary-border);
+    }
+    .btn-tertiary.is-done {
+      background: var(--tertiary);
+      color: var(--on-primary);
+      border-color: var(--tertiary);
+    }
+
+    /* Badges */
+    .badge-emerald {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--tertiary-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .badge-terracotta {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--primary-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .badge-amber {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--warning-container);
+      color: var(--on-warning-container);
+      border: 1px solid var(--data-3);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    /* Audio Overview Player */
+    .audio-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .audio-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+    .audio-controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: var(--space-md);
+      background: var(--surface-elevated);
+      padding: var(--space-md);
+      border-radius: var(--rounded-lg);
+      border: var(--warm-hairline);
+    }
+    .audio-btn-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .audio-scrub-wrap {
+      flex: 1 1 220px;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      display: block;
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+      height: 24px;
+    }
+    select, input[type="number"], input[type="text"] {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+    }
+    select { padding-right: var(--space-xl); }
+    .audio-segments {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .seg-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-elevated);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .seg-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .transcript-box {
+      background: var(--surface-elevated);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      max-height: 280px;
+      overflow-y: auto;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .transcript-line {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border-left: 3px solid transparent;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .transcript-line:hover {
+      background: var(--surface-container-low);
+    }
+    .transcript-line.is-active {
+      background: var(--primary-container);
+      border-left-color: var(--primary);
+    }
+    .speaker-tag {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      margin-right: var(--space-sm);
+    }
+    .speaker-tag.is-host2 { color: var(--tertiary); }
+
+    /* Intro Importance Grid */
+    .importance-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .info-panel {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Concept Cards */
+    .concepts-list {
+      display: grid;
+      gap: var(--space-xl);
+    }
+    .concept-card {
+      background: var(--surface-elevated);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      display: grid;
+      gap: var(--space-md);
+      transition: border-color var(--dur-short) var(--ease-out);
+    }
+    .concept-card.is-completed {
+      border-color: var(--tertiary-border);
+      background: var(--surface-elevated);
+    }
+    .concept-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      border-bottom: var(--warm-hairline);
+      padding-bottom: var(--space-md);
+    }
+    .concept-title-wrap {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+    .concept-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      height: 44px;
+      border-radius: var(--rounded);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+    .concept-title {
+      font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.6rem);
+      line-height: 1.3;
+    }
+    .concept-subtitle {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+    .concept-body {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .concept-explanation {
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      line-height: 1.75;
+    }
+    .concept-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .example-box {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--tertiary-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .formula-box {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .formula-text {
+      font-family: var(--font-headline);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--on-primary-container);
+    }
+
+    /* Diagram Container */
+    .diagram-box {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .diagram-caption {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+      text-align: center;
+    }
+    .svg-responsive {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Interactive Calculator */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .calc-panel {
+      background: var(--surface-elevated);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .slider-field {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .slider-val {
+      font-weight: 700;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+    .calc-result-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .calc-big-num {
+      font-family: var(--font-headline);
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Flip Cards */
+    .flip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .flip-card {
+      perspective: 1000px;
+      min-height: 210px;
+      cursor: pointer;
+    }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 210px;
+      transform-style: preserve-3d;
+      transition: transform var(--dur-long) var(--ease-out);
+    }
+    .flip-card.is-flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--soft-shadow);
+    }
+    .flip-front {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+    }
+    .flip-back {
+      background: var(--primary-container);
+      border: 1px solid var(--primary-border);
+      color: var(--on-surface);
+      transform: rotateY(180deg);
+    }
+    .flip-term {
+      font-family: var(--font-headline);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .flip-hint {
+      font-size: var(--label-size);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* Common Mistakes */
+    .mistakes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .mistake-card {
+      background: var(--surface-elevated);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .mistake-wrong {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.95rem;
+    }
+    .mistake-right {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.95rem;
+    }
+
+    /* Quiz Section */
+    .quiz-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded-lg);
+      border: var(--warm-hairline);
+    }
+    .quiz-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quiz-item {
+      background: var(--surface-elevated);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quiz-q {
+      font-weight: 700;
+      font-size: 1.08rem;
+      line-height: 1.55;
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .quiz-opt {
+      min-height: 44px;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .quiz-opt.is-correct {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary);
+      color: var(--on-tertiary-container);
+      font-weight: 700;
+    }
+    .quiz-opt.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-error-container);
+    }
+    .quiz-feedback {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.95rem;
+      display: none;
+    }
+    .quiz-feedback.is-visible { display: block; }
+    .quiz-feedback.is-pass {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-left: 4px solid var(--tertiary);
+    }
+    .quiz-feedback.is-fail {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      border-left: 4px solid var(--error);
+    }
+
+    /* Exam Revision Tracker */
+    .countdown-banner {
+      background: var(--surface-container-low);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .countdown-boxes {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .cd-box {
+      background: var(--surface-elevated);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      text-align: center;
+    }
+    .cd-num {
+      font-family: var(--font-headline);
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2.25rem);
+      font-weight: 700;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+    .cd-unit {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+    .tracker-split {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .checklist-card, .focus-card {
+      background: var(--surface-elevated);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .topic-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: var(--space-sm);
+      align-items: center;
+      padding-block: var(--space-sm);
+      border-bottom: var(--warm-hairline);
+    }
+    .topic-row:last-child { border-bottom: none; }
+    .topic-check-label {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      cursor: pointer;
+      font-weight: 600;
+      min-height: 44px;
+    }
+    .topic-check-label input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--tertiary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .conf-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .conf-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .conf-btn.is-weak {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      border-color: var(--error);
+    }
+    .conf-btn.is-okay {
+      background: var(--warning-container);
+      color: var(--on-warning-container);
+      border-color: var(--data-3);
+    }
+    .conf-btn.is-strong {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-color: var(--tertiary);
+    }
+    .focus-item {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      border: 1px solid var(--error);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .focus-empty {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+    }
+
+    /* Study Schedule */
+    .schedule-card {
+      background: var(--surface-elevated);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .schedule-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .schedule-list {
+      display: grid;
+      gap: var(--space-sm);
+      max-height: 520px;
+      overflow-y: auto;
+      padding-right: var(--space-xs);
+    }
+    .schedule-row {
+      display: grid;
+      grid-template-columns: auto 135px 1fr auto;
+      gap: var(--space-md);
+      align-items: center;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+    }
+    .schedule-row.is-final3 {
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+    }
+    .schedule-row.is-done {
+      opacity: 0.72;
+      background: var(--tertiary-container);
+      border-color: var(--tertiary-border);
+    }
+    .schedule-date {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--primary);
+    }
+    .schedule-time {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+
+    footer {
+      border-top: var(--warm-hairline);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    @media (max-width: 780px) {
+      .tracker-split { grid-template-columns: 1fr; }
+      .schedule-row { grid-template-columns: auto 1fr; }
+      .schedule-row .schedule-badge { grid-column: 1 / -1; justify-self: start; }
+    }
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md); gap: var(--space-lg); }
+      .countdown-boxes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .topic-row { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- HERO HEADER -->
+    <header>
+      <div class="hero-kicker">
+        <i data-lucide="compass" width="16" height="16" aria-hidden="true"></i>
+        <span>WBBSE कक्षा 10 भूगोल · अध्याय 1.1</span>
+      </div>
+      <h1 class="hero-title">बहिर्जात प्रक्रिया और उनके द्वारा निर्मित <em>भूमिरूप</em></h1>
+      <p class="hero-subtitle">
+        माध्यमिक परीक्षा 2027 के लिए संपूर्ण इंटरैक्टिव अध्ययन मार्गदर्शिका — ऑडियो ओवरव्यू, सरल हिंदी व्याख्या, सूत्र, आरेख, फ्लिप कार्ड, 20 MCQ क्विज़ और दैनिक रिवीज़न ट्रैकर के साथ।
+      </p>
+
+      <div class="ornament-rule">
+        <span>◆ भू-संतुलन एवं परीक्षा तैयारी ◆</span>
+      </div>
+
+      <div class="arch-grid">
+        <div class="arch-card is-featured">
+          <div class="arch-label">अवधारणा प्रगति</div>
+          <div class="arch-value" id="metric-concepts">0 / 8</div>
+          <div class="arch-caption">अध्याय 1.1 के मुख्य खंड</div>
+        </div>
+        <div class="arch-card">
+          <div class="arch-label">MCQ क्विज़ स्कोर</div>
+          <div class="arch-value" id="metric-quiz">0 / 20</div>
+          <div class="arch-caption">तत्काल व्याख्या सहित</div>
+        </div>
+        <div class="arch-card">
+          <div class="arch-label">परीक्षा शेष समय</div>
+          <div class="arch-value" id="metric-days">72 दिन</div>
+          <div class="arch-caption">लक्ष्य: 15 फ़रवरी 2027</div>
+        </div>
+        <div class="arch-card">
+          <div class="arch-label">दैनिक अध्ययन बजट</div>
+          <div class="arch-value">50 मिनट</div>
+          <div class="arch-caption">नियमित स्मार्ट अभ्यास</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- PROGRESS BAR & QUICK NAVIGATION -->
+    <nav aria-label="अध्याय नेविगेशन और प्रगति" class="progress-panel">
+      <div class="progress-top">
+        <strong>अध्याय अध्ययन प्रगति: <span id="chapter-progress-text">0% पूर्ण (0/8 अवधारणाएँ)</span></strong>
+        <span class="badge-emerald" id="overall-readiness-badge">परीक्षा तैयारी: 0%</span>
+      </div>
+      <div class="progress-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="chapter-progress-bar">
+        <div class="progress-bar-fill" id="chapter-progress-fill"></div>
+      </div>
+      <div class="quick-nav">
+        <a class="nav-pill" href="#audio-overview">ऑडियो ओवरव्यू</a>
+        <a class="nav-pill" href="#chapter-intro">अध्याय महत्व</a>
+        <a class="nav-pill" href="#concepts-section">8 मुख्य अवधारणाएँ</a>
+        <a class="nav-pill" href="#calculator-section">सूत्र कैलकुलेटर</a>
+        <a class="nav-pill" href="#flipcards-section">फ्लिप कार्ड</a>
+        <a class="nav-pill" href="#mistakes-section">सामान्य गलतियाँ</a>
+        <a class="nav-pill" href="#quiz-section">20 MCQ क्विज़</a>
+        <a class="nav-pill" href="#tracker-section">परीक्षा ट्रैकर व शेड्यूल</a>
+      </div>
+    </nav>
+
+    <!-- 1. AUDIO OVERVIEW PLAYER -->
+    <section id="audio-overview" class="study-section">
+      <div class="section-header">
+        <div class="section-tag">
+          <i data-lucide="headphones" width="16" height="16" aria-hidden="true"></i>
+          <span>ऑडियो ओवरव्यू प्लेयर</span>
+        </div>
+        <h2 class="section-heading">बहिर्जात शक्तियों से बदलते भूमिरूप</h2>
+        <p class="section-lead">सुनें और साथ-साथ पढ़ें: प्रमुख प्रश्नोत्तर, अवरोहण (Degradation), आरोहण (Aggradation) और नग्नीभवन (Denudation) पर सरल संवाद।</p>
+      </div>
+
+      <div class="audio-card">
+        <div class="audio-header">
+          <div>
+            <span class="badge-terracotta">अध्याय सारांश संवाद · 5 भाग</span>
+            <p style="margin-top: var(--space-xs); color: var(--on-surface-variant); font-size: 0.95rem;" id="audio-status-text">तैयार — सुनने के लिए 'चलाएं' बटन दबाएं</p>
+          </div>
+          <div class="badge-emerald" id="audio-voice-status">सिंक मोड सक्रिय</div>
+        </div>
+
+        <div class="audio-controls-row">
+          <div class="audio-btn-group">
+            <button type="button" class="btn btn-secondary" onclick="prevAudioSegment()" aria-label="पिछला भाग">
+              <i data-lucide="skip-back" width="18" height="18" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="btn btn-primary" id="audio-play-btn" onclick="toggleAudioPlay()">
+              <i data-lucide="play" width="18" height="18" aria-hidden="true"></i>
+              <span id="audio-play-label">चलाएं</span>
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="nextAudioSegment()" aria-label="अगला भाग">
+              <i data-lucide="skip-forward" width="18" height="18" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <div class="audio-scrub-wrap">
+            <label class="field-label" for="audio-scrubber">
+              संवाद प्रगति (<span id="audio-time-display">01 / 12 पंक्ति</span>)
+            </label>
+            <input type="range" id="audio-scrubber" min="0" max="11" value="0" oninput="scrubAudioLine(this.value)">
+          </div>
+
+          <div>
+            <label class="field-label" for="audio-speed">गति (Speed)</label>
+            <select id="audio-speed" onchange="changeAudioSpeed(this.value)">
+              <option value="0.85">0.85x (धीमी)</option>
+              <option value="1" selected>1.0x (सामान्य)</option>
+              <option value="1.25">1.25x (तेज़)</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <span class="field-label" style="margin-bottom: var(--space-xs);">अध्याय के भाग चुनें:</span>
+          <div class="audio-segments" id="audio-segment-tabs">
+            <button type="button" class="seg-btn is-active" onclick="jumpToAudioSegment(0)">1. परिचय</button>
+            <button type="button" class="seg-btn" onclick="jumpToAudioSegment(1)">2. अवरोहण (Degradation)</button>
+            <button type="button" class="seg-btn" onclick="jumpToAudioSegment(2)">3. आरोहण (Aggradation)</button>
+            <button type="button" class="seg-btn" onclick="jumpToAudioSegment(3)">4. नग्नीभवन (Denudation)</button>
+            <button type="button" class="seg-btn" onclick="jumpToAudioSegment(4)">5. प्रमुख प्रश्नोत्तर (Q&amp;A)</button>
+          </div>
+        </div>
+
+        <div class="transcript-box" id="audio-transcript" aria-live="polite">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. INTRODUCTORY OVERVIEW -->
+    <section id="chapter-intro" class="study-section">
+      <div class="section-header">
+        <div class="section-tag">
+          <i data-lucide="book-open" width="16" height="16" aria-hidden="true"></i>
+          <span>अध्याय परिचय एवं महत्व</span>
+        </div>
+        <h2 class="section-heading">कक्षा 10 WBBSE में यह अध्याय क्यों महत्वपूर्ण है?</h2>
+      </div>
+
+      <div class="importance-grid">
+        <div class="info-panel">
+          <h3>अध्याय का मूल विचार</h3>
+          <p>हमारी पृथ्वी का धरातल कभी स्थिर नहीं रहता। जहाँ आंतरिक (अंतर्जात) शक्तियाँ पर्वत और पठार बनाती हैं, वहीं बाहरी (बहिर्जात) शक्तियाँ जैसे नदी, हवा और हिमनद उन्हें काटकर व जमाव करके समतल बनाने का कार्य करती हैं।</p>
+        </div>
+        <div class="info-panel">
+          <h3>माध्यमिक परीक्षा में अंक-भार</h3>
+          <p>WBBSE कक्षा 10 भूगोल के प्रथम अध्याय (1.1) से हर वर्ष <strong>5 से 8 अंकों</strong> के प्रश्न पूछे जाते हैं। इसमें 1-अंक के MCQ/रिक्त स्थान, 2-अंक की परिभाषाएँ, और 3-अंक के अंतर (जैसे अपक्षय बनाम अपरदन) नियमित आते हैं।</p>
+        </div>
+        <div class="info-panel">
+          <h3>अध्ययन रणनीति</h3>
+          <p>इस भाग से पूरे अंक पाने के लिए तीन चीज़ें पक्की करें: <strong>(1) अवरोहण व आरोहण का अंतर</strong>, <strong>(2) नग्नीभवन का सूत्र</strong>, और <strong>(3) प्रत्येक प्रक्रिया का एक वास्तविक उदाहरण</strong>।</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 8 CORE CONCEPTS IN SOURCE ORDER -->
+    <section id="concepts-section" class="study-section">
+      <div class="section-header">
+        <div class="section-tag">
+          <i data-lucide="layers" width="16" height="16" aria-hidden="true"></i>
+          <span>क्रमबद्ध अवधारणाएँ</span>
+        </div>
+        <h2 class="section-heading">अध्याय 1.1 की 8 प्रमुख अवधारणाएँ</h2>
+        <p class="section-lead">प्रत्येक अवधारणा को ध्यान से पढ़ें और नीचे दिए 'पूर्ण चिह्नित करें' बटन से अपनी प्रगति दर्ज करें।</p>
+      </div>
+
+      <div class="concepts-list">
+
+        <!-- CONCEPT 1 -->
+        <article class="concept-card" id="concept-1">
+          <div class="concept-top">
+            <div class="concept-title-wrap">
+              <span class="concept-num">01</span>
+              <div>
+                <h3 class="concept-title">बहिर्जात प्रक्रियाएं (Exogenic Processes)</h3>
+                <div class="concept-subtitle">पृथ्वी की सतह को समतल करने वाली बाहरी शक्तियाँ</div>
+              </div>
+            </div>
+            <button type="button" class="btn btn-tertiary" data-concept-id="c1" onclick="toggleConceptComplete('c1', this)">
+              <i data-lucide="check-circle" width="16" height="16" aria-hidden="true"></i>
+              <span>पूर्ण चिह्नित करें</span>
+            </button>
+          </div>
+          <div class="concept-body">
+            <p class="concept-explanation">
+              पृथ्वी की बाहरी सतह पर सूर्य के प्रकाश, वायुमंडल और जलमंडल के प्रभाव से जो धीमी और निरंतर क्रियाएं होती हैं, उन्हें बहिर्जात प्रक्रियाएं कहते हैं। ये प्रक्रियाएं मुख्य रूप से प्रवाहित जल (नदी), हिमनद, पवन, भूमिगत जल और समुद्री लहरों जैसे प्राकृतिक दूतों (Agents) के माध्यम से कार्य करती हैं। इनका मुख्य उद्देश्य ऊँची-नीची भूमि की विषमताओं को दूर करके धरातल को समतल बनाना है, जिसे 'समतलीकरण' या 'प्रवणन' (Gradation) कहा जाता है।
+            </p>
+            <div class="concept-meta-grid">
+              <div class="example-box">
+                <strong>वास्तविक उदाहरण:</strong>
+                <span>हिमालय की ऊँची पहाड़ियों से निकलने वाली गंगा नदी का चट्टानों को काटकर और मैदानी क्षेत्रों में मिट्टी बिछाकर विशाल मैदान बनाना।</span>
+              </div>
+              <div class="formula-box">
+                <strong>मुख्य संबंध:</strong>
+                <span class="formula-text">प्रवणन (समतलीकरण) = अवरोहण + आरोहण</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- CONCEPT 2 -->
+        <article class="concept-card" id="concept-2">
+          <div class="concept-top">
+            <div class="concept-title-wrap">
+              <span class="concept-num">02</span>
+              <div>
+                <h3 class="concept-title">सौर ऊर्जा व गुरुत्वाकर्षण की भूमिका (Role of Solar Energy &amp; Gravity)</h3>
+                <div class="concept-subtitle">बहिर्जात शक्तियों के दो मूल चालक</div>
+              </div>
+            </div>
+            <button type="button" class="btn btn-tertiary" data-concept-id="c2" onclick="toggleConceptComplete('c2', this)">
+              <i data-lucide="check-circle" width="16" height="16" aria-hidden="true"></i>
+              <span>पूर्ण चिह्नित करें</span>
+            </button>
+          </div>
+          <div class="concept-body">
+            <p class="concept-explanation">
+              सभी बहिर्जात प्रक्रियाओं को चलाने के लिए मुख्य ऊर्जा सूर्य (सौर ऊर्जा) और पृथ्वी के गुरुत्वाकर्षण बल से प्राप्त होती है। सौर ऊर्जा के कारण ही तापमान में उतार-चढ़ाव होता है, हवाएं चलती हैं, पानी का वाष्पीकरण होता है और वर्षा या हिमपात होता है। दूसरी ओर, पृथ्वी का गुरुत्वाकर्षण बल ढाल के सहारे टूटे हुए चट्टानी मलबे, नदी के बहते पानी और भारी हिमनदों को ऊँचाई से निचाई की ओर खींचता है। इन दोनों शक्तियों के बिना अपरदन या परिवहन संभव नहीं है।
+            </p>
+            <div class="concept-meta-grid">
+              <div class="example-box">
+                <strong>वास्तविक उदाहरण:</strong>
+                <span>दिन की धूप से चट्टानों का गर्म होकर फैलना और रात में सिकुड़कर टूटना (सौर ऊर्जा), तथा टूटे पत्थरों का ढलान से नीचे घाटी में लुढ़कना (गुरुत्वाकर्षण)।</span>
+              </div>
+              <div class="formula-box">
+                <strong>ऊर्जा समीकरण:</strong>
+                <span class="formula-text">बहिर्जात प्रक्रिया की गति = सौर ऊर्जा + गुरुत्वाकर्षण बल</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- CONCEPT 3 -->
+        <article class="concept-card" id="concept-3">
+          <div class="concept-top">
+            <div class="concept-title-wrap">
+              <span class="concept-num">03</span>
+              <div>
+                <h3 class="concept-title">अवरोहण / निम्नीकरण (Degradation)</h3>
+                <div class="concept-subtitle">उच्च भूमि की ऊँचाई में कमी आने की प्रक्रिया</div>
+              </div>
+            </div>
+            <button type="button" class="btn btn-tertiary" data-concept-id="c3" onclick="toggleConceptComplete('c3', this)">
+              <i data-lucide="check-circle" width="16" height="16" aria-hidden="true"></i>
+              <span>पूर्ण चिह्नित करें</span>
+            </button>
+          </div>
+          <div class="concept-body">
+            <p class="concept-explanation">
+              जब नदी, पवन या हिमनद जैसी बहिर्जात शक्तियाँ किसी ऊँचे भू-भाग (जैसे पर्वत या पठार) को काट-छाँटकर उसकी ऊँचाई को धीरे-धीरे कम कर देती हैं, तो इस प्रक्रिया को अवरोहण (Degradation) कहते हैं। इसमें अपक्षय, अपरदन और वृहद संचलन तीनों का योगदान होता है। यह प्रक्रिया उच्चावच को घिसकर उसे 'आधार तल' (Base Level — सामान्यतः समुद्र तल) के स्तर तक नीचे लाने का प्रयास करती है।
+            </p>
+            <div class="concept-meta-grid">
+              <div class="example-box">
+                <strong>वास्तविक उदाहरण:</strong>
+                <span>हिमालय के पर्वतीय भाग में तेज बहती नदियों द्वारा चट्टानों को काटकर गहरी 'V' आकार की घाटियाँ या गॉर्ज (Gorge) बनाना।</span>
+              </div>
+              <div class="formula-box">
+                <strong>अवरोहण प्रभाव:</strong>
+                <span class="formula-text">अंतिम ऊँचाई = प्रारंभिक ऊँचाई − अवरोहण (कटाव)</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- CONCEPT 4 -->
+        <article class="concept-card" id="concept-4">
+          <div class="concept-top">
+            <div class="concept-title-wrap">
+              <span class="concept-num">04</span>
+              <div>
+                <h3 class="concept-title">आरोहण / अभिवृद्धि (Aggradation)</h3>
+                <div class="concept-subtitle">निचले स्थानों पर अवसाद जमा होकर ऊँचाई बढ़ना</div>
+              </div>
+            </div>
+            <button type="button" class="btn btn-tertiary" data-concept-id="c4" onclick="toggleConceptComplete('c4', this)">
+              <i data-lucide="check-circle" width="16" height="16" aria-hidden="true"></i>
+              <span>पूर्ण चिह्नित करें</span>
+            </button>
+          </div>
+          <div class="concept-body">
+            <p class="concept-explanation">
+              जब बहिर्जात शक्तियों (जैसे नदी या हवा) का वेग कम हो जाता है या ढलान घट जाता है, तो वे अपने साथ बहाकर लाए गए कंकड़, रेत और मिट्टी (अवसाद) को आगे नहीं ले जा पातीं। वे इस मलबे को निचली घाटियों, झीलों या समुद्र के किनारों पर जमा (निक्षेपण) कर देती हैं। इस जमाव के कारण निचली भूमि की ऊँचाई बढ़ जाती है, जिसे आरोहण (Aggradation) कहा जाता है।
+            </p>
+            <div class="concept-meta-grid">
+              <div class="example-box">
+                <strong>वास्तविक उदाहरण:</strong>
+                <span>गंगा-ब्रह्मपुत्र नदियों के मुहाने पर गाद (Silt) जमा होने से विश्व प्रसिद्ध सुंदरवन डेल्टा और उत्तरी भारत के जलोढ़ मैदानों का निर्माण।</span>
+              </div>
+              <div class="formula-box">
+                <strong>आरोहण प्रभाव:</strong>
+                <span class="formula-text">अंतिम ऊँचाई = निचली सतह + आरोहण (निक्षेपण)</span>
+              </div>
+            </div>
+
+            <!-- DIAGRAM 1: GRADATION (DEGRADATION vs AGGRADATION) -->
+            <div class="diagram-box">
+              <svg class="svg-responsive" viewBox="0 0 760 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="अवरोहण और आरोहण द्वारा समतलीकरण का चित्र">
+                <rect x="0" y="0" width="760" height="230" rx="10" fill="var(--surface-elevated)" />
+                <!-- Base Level Dashed Line -->
+                <line x1="30" y1="185" x2="730" y2="185" stroke="var(--data-4)" stroke-width="2" stroke-dasharray="6 5" />
+                <text x="580" y="206" font-size="13" font-weight="700" fill="var(--data-4)">आधार तल (समुद्र तल)</text>
+                <!-- Sea water -->
+                <path d="M560 155 L730 155 L730 220 L560 220 Z" fill="var(--tertiary-container)" opacity="0.7" />
+                <text x="645" y="176" font-size="12" font-weight="700" fill="var(--tertiary)">समुद्र</text>
+                <!-- Original High Mountain outline (dashed) -->
+                <path d="M30 220 L30 130 L125 25 L230 95" fill="none" stroke="var(--primary)" stroke-width="2" stroke-dasharray="5 4" />
+                <!-- Eroded/Current Mountain Profile -->
+                <path d="M30 220 L30 140 L125 85 L260 130 L420 155 L560 155 L560 220 Z" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="2" />
+                <!-- Aggradation Fill Area -->
+                <path d="M260 130 Q360 175 470 175 L560 175 L560 155 L420 155 Z" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="1.5" />
+                <!-- Degradation arrows -->
+                <line x1="125" y1="36" x2="125" y2="76" stroke="var(--primary)" stroke-width="3" />
+                <polygon points="118,68 132,68 125,80" fill="var(--primary)" />
+                <text x="142" y="55" font-size="13" font-weight="700" fill="var(--primary)">अवरोहण (कटाव ↓)</text>
+                <!-- Transport arrow -->
+                <line x1="190" y1="95" x2="315" y2="125" stroke="var(--secondary)" stroke-width="2.5" />
+                <polygon points="308,118 320,127 306,130" fill="var(--secondary)" />
+                <text x="205" y="88" font-size="12" font-weight="700" fill="var(--secondary)">परिवहन →</text>
+                <!-- Aggradation arrow -->
+                <line x1="435" y1="168" x2="435" y2="132" stroke="var(--tertiary)" stroke-width="3" />
+                <polygon points="428,140 442,140 435,128" fill="var(--tertiary)" />
+                <text x="365" y="122" font-size="13" font-weight="700" fill="var(--tertiary)">आरोहण (जमाव ↑)</text>
+                <!-- Graded curve label -->
+                <text x="48" y="210" font-size="12" font-weight="700" fill="var(--on-surface)">उच्च भू-भाग</text>
+                <text x="350" y="210" font-size="12" font-weight="700" fill="var(--on-surface)">निम्न भू-भाग / मैदान</text>
+              </svg>
+              <div class="diagram-caption">चित्र 1: अवरोहण द्वारा उच्च भूमि का कटाव और आरोहण द्वारा निम्न भूमि का भराव (समतलीकरण)</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- CONCEPT 5 -->
+        <article class="concept-card" id="concept-5">
+          <div class="concept-top">
+            <div class="concept-title-wrap">
+              <span class="concept-num">05</span>
+              <div>
+                <h3 class="concept-title">नग्नीभवन (Denudation)</h3>
+                <div class="concept-subtitle">अपक्षय, अपरदन और वृहद संचलन की सम्मिलित क्रिया</div>
+              </div>
+            </div>
+            <button type="button" class="btn btn-tertiary" data-concept-id="c5" onclick="toggleConceptComplete('c5', this)">
+              <i data-lucide="check-circle" width="16" height="16" aria-hidden="true"></i>
+              <span>पूर्ण चिह्नित करें</span>
+            </button>
+          </div>
+          <div class="concept-body">
+            <p class="concept-explanation">
+              नग्नीभवन (Denudation) का शाब्दिक अर्थ है 'आवरण हटाना' या 'नग्न करना'। जब अपक्षय द्वारा चट्टानें अपने स्थान पर टूटती हैं, वृहद संचलन द्वारा वे ढाल से नीचे खिसकती हैं, और अपरदन द्वारा वह मलबा वहां से बहाकर दूर ले जाया जाता है, तो नीचे की कठोर मूल चट्टान (Bedrock) सतह पर अनावृत होकर दिखाई देने लगती है। इन तीनों क्रियाओं के सम्मिलित प्रभाव को ही नग्नीभवन कहते हैं। यह अवरोहण का सबसे प्रमुख माध्यम है।
+            </p>
+            <div class="concept-meta-grid">
+              <div class="example-box">
+                <strong>वास्तविक उदाहरण:</strong>
+                <span>राजस्थान के प्राचीन अरावली पर्वत और छोटानागपुर पठार की ऊपरी परत का लाखों वर्षों में कटकर हटना और नीचे की कठोर ग्रेनाइट चट्टानों का बाहर दिखना।</span>
+              </div>
+              <div class="formula-box">
+                <strong>अनिवार्य परीक्षा सूत्र:</strong>
+                <span class="formula-text">नग्नीभवन = अपक्षय + अपरदन + वृहद संचलन</span>
+              </div>
+            </div>
+
+            <!-- DIAGRAM 2: DENUDATION TRIAD -->
+            <div class="diagram-box">
+              <svg class="svg-responsive" viewBox="0 0 760 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="नग्नीभवन के तीन घटक: अपक्षय, अपरदन और वृहद संचलन">
+                <rect x="0" y="0" width="760" height="200" rx="10" fill="var(--surface-elevated)" />
+                <rect x="25" y="35" width="160" height="65" rx="8" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2" />
+                <text x="105" y="62" text-anchor="middle" font-size="15" font-weight="700" fill="var(--on-primary-container)">1. अपक्षय</text>
+                <text x="105" y="84" text-anchor="middle" font-size="12" fill="var(--on-surface-variant)">स्व-स्थान पर टूटना</text>
+
+                <text x="205" y="75" text-anchor="middle" font-size="22" font-weight="700" fill="var(--secondary)">+</text>
+
+                <rect x="225" y="35" width="160" height="65" rx="8" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="2" />
+                <text x="305" y="62" text-anchor="middle" font-size="15" font-weight="700" fill="var(--on-tertiary-container)">2. अपरदन</text>
+                <text x="305" y="84" text-anchor="middle" font-size="12" fill="var(--on-surface-variant)">कटाव व परिवहन</text>
+
+                <text x="405" y="75" text-anchor="middle" font-size="22" font-weight="700" fill="var(--secondary)">+</text>
+
+                <rect x="425" y="35" width="165" height="65" rx="8" fill="var(--warning-container)" stroke="var(--data-3)" stroke-width="2" />
+                <text x="507" y="62" text-anchor="middle" font-size="15" font-weight="700" fill="var(--on-warning-container)">3. वृहद संचलन</text>
+                <text x="507" y="84" text-anchor="middle" font-size="12" fill="var(--on-surface-variant)">गुरुत्व से खिसकाव</text>
+
+                <text x="608" y="75" text-anchor="middle" font-size="22" font-weight="700" fill="var(--on-surface)">=</text>
+
+                <rect x="625" y="30" width="115" height="75" rx="10" fill="var(--primary)" />
+                <text x="682" y="63" text-anchor="middle" font-size="15" font-weight="700" fill="var(--on-primary)">नग्नीभवन</text>
+                <text x="682" y="84" text-anchor="middle" font-size="11" fill="var(--on-primary)">(Denudation)</text>
+
+                <rect x="25" y="130" width="715" height="46" rx="8" fill="var(--surface-container-low)" stroke="var(--outline-variant)" />
+                <text x="382" y="158" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">परिणाम: ऊपरी ढीली परत हटती है और नीचे की कठोर मूल चट्टान (Bedrock) सतह पर प्रकट हो जाती है।</text>
+              </svg>
+              <div class="diagram-caption">चित्र 2: नग्नीभवन का त्रिसूत्री समीकरण (WBBSE परीक्षा में 2 अंक का अति महत्वपूर्ण प्रश्न)</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- CONCEPT 6 -->
+        <article class="concept-card" id="concept-6">
+          <div class="concept-top">
+            <div class="concept-title-wrap">
+              <span class="concept-num">06</span>
+              <div>
+                <h3 class="concept-title">अपक्षय (Weathering)</h3>
+                <div class="concept-subtitle">चट्टानों का अपने ही स्थान पर टूटना या सड़ना</div>
+              </div>
+            </div>
+            <button type="button" class="btn btn-tertiary" data-concept-id="c6" onclick="toggleConceptComplete('c6', this)">
+              <i data-lucide="check-circle" width="16" height="16" aria-hidden="true"></i>
+              <span>पूर्ण चिह्नित करें</span>
+            </button>
+          </div>
+          <div class="concept-body">
+            <p class="concept-explanation">
+              सूर्य की गर्मी, वर्षा, पाला, वायु और जीव-जंतुओं के प्रभाव से चट्टानों का अपने ही स्थान पर (स्व-स्थान / In-situ) टूटना, फूटना या रासायनिक रूप से घुलना-सड़ना अपक्षय कहलाता है। इसमें टूटे हुए चट्टानी कणों का एक स्थान से दूसरे स्थान पर परिवहन नहीं होता, इसलिए इसे एक 'स्थैतिक प्रक्रिया' (Static Process) कहते हैं। इसके तीन प्रकार हैं: भौतिक अपक्षय (तापमान व दाब से), रासायनिक अपक्षय (ऑक्सीकरण, कार्बनीकरण से) और जैविक अपक्षय (पेड़ों की जड़ों व जीवों से)।
+            </p>
+            <div class="concept-meta-grid">
+              <div class="example-box">
+                <strong>वास्तविक उदाहरण:</strong>
+                <span>मरुस्थल में दिन की गर्मी व रात की ठंडक से ग्रेनाइट चट्टानों की ऊपरी परत प्याज के छिलकों की तरह उखड़ना (अपशल्कन / Exfoliation) या लोहे वाली चट्टानों में जंग लगना।</span>
+              </div>
+              <div class="formula-box">
+                <strong>विशेष पहचान:</strong>
+                <span class="formula-text">अपक्षय = स्व-स्थान विघटन (परिवहन = शून्य)</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- CONCEPT 7 -->
+        <article class="concept-card" id="concept-7">
+          <div class="concept-top">
+            <div class="concept-title-wrap">
+              <span class="concept-num">07</span>
+              <div>
+                <h3 class="concept-title">अपरदन (Erosion)</h3>
+                <div class="concept-subtitle">गतिशील शक्तियों द्वारा कटाव एवं परिवहन</div>
+              </div>
+            </div>
+            <button type="button" class="btn btn-tertiary" data-concept-id="c7" onclick="toggleConceptComplete('c7', this)">
+              <i data-lucide="check-circle" width="16" height="16" aria-hidden="true"></i>
+              <span>पूर्ण चिह्नित करें</span>
+            </button>
+          </div>
+          <div class="concept-body">
+            <p class="concept-explanation">
+              जब नदी, पवन, हिमनद या समुद्री लहरें जैसी गतिशील प्राकृतिक शक्तियाँ चट्टानों को खुरचकर काटती हैं और उस कटे हुए मलबे को अपने साथ बहाकर या उड़ाकर दूसरे स्थान पर ले जाती हैं, तो इसे अपरदन (Erosion) कहते हैं। अपक्षय के विपरीत यह एक 'गतिशील प्रक्रिया' (Dynamic Process) है क्योंकि इसमें कटाव और परिवहन दोनों साथ-साथ चलते हैं। अपक्षय द्वारा ढीली की गई चट्टानों का अपरदन बहुत तेजी से होता है।
+            </p>
+            <div class="concept-meta-grid">
+              <div class="example-box">
+                <strong>वास्तविक उदाहरण:</strong>
+                <span>थार मरुस्थल में तेज हवा द्वारा रेत के कणों के टकराने से चट्टान के निचले भाग का घिसकर 'छत्रक शिला' (Mushroom Rock) बनना।</span>
+              </div>
+              <div class="formula-box">
+                <strong>अपरदन का सूत्र:</strong>
+                <span class="formula-text">अपरदन = चट्टानों का कटाव + मलबे का परिवहन</span>
+              </div>
+            </div>
+
+            <!-- DIAGRAM 3: WEATHERING VS EROSION -->
+            <div class="diagram-box">
+              <svg class="svg-responsive" viewBox="0 0 760 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="अपक्षय और अपरदन में अंतर दिखाने वाला आरेख">
+                <rect x="0" y="0" width="760" height="190" rx="10" fill="var(--surface-elevated)" />
+                <!-- Left: Weathering -->
+                <rect x="20" y="20" width="340" height="150" rx="8" fill="var(--surface-container-low)" stroke="var(--outline-variant)" />
+                <text x="190" y="45" text-anchor="middle" font-size="15" font-weight="700" fill="var(--primary)">अपक्षय (स्थैतिक क्रिया)</text>
+                <circle cx="80" cy="78" r="14" fill="var(--data-3)" />
+                <polygon points="145,140 175,85 215,92 225,140" fill="var(--outline)" />
+                <polygon points="228,140 236,115 248,140" fill="var(--primary)" />
+                <polygon points="128,140 138,122 143,140" fill="var(--primary)" />
+                <text x="190" y="160" text-anchor="middle" font-size="12" font-weight="600" fill="var(--on-surface-variant)">चट्टान वहीं टूटती है — कोई परिवहन नहीं</text>
+
+                <!-- Right: Erosion -->
+                <rect x="400" y="20" width="340" height="150" rx="8" fill="var(--surface-container-low)" stroke="var(--outline-variant)" />
+                <text x="570" y="45" text-anchor="middle" font-size="15" font-weight="700" fill="var(--tertiary)">अपरदन (गतिशील क्रिया)</text>
+                <polygon points="435,140 455,90 495,95 505,140" fill="var(--outline)" />
+                <path d="M505 125 Q570 112 630 125" fill="none" stroke="var(--tertiary)" stroke-width="3" />
+                <polygon points="625,118 638,125 625,132" fill="var(--tertiary)" />
+                <circle cx="545" cy="122" r="5" fill="var(--primary)" />
+                <circle cx="585" cy="120" r="4" fill="var(--primary)" />
+                <circle cx="665" cy="134" r="6" fill="var(--primary)" />
+                <text x="570" y="160" text-anchor="middle" font-size="12" font-weight="600" fill="var(--on-surface-variant)">नदी/पवन द्वारा कटाव + दूर तक परिवहन</text>
+              </svg>
+              <div class="diagram-caption">चित्र 3: अपक्षय (स्व-स्थान विघटन) बनाम अपरदन (कटाव और गतिशील परिवहन)</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- CONCEPT 8 -->
+        <article class="concept-card" id="concept-8">
+          <div class="concept-top">
+            <div class="concept-title-wrap">
+              <span class="concept-num">08</span>
+              <div>
+                <h3 class="concept-title">वृहद संचलन / बृहत् क्षरण (Mass Movement)</h3>
+                <div class="concept-subtitle">गुरुत्वाकर्षण के कारण ढाल से मलबे का नीचे खिसकना</div>
+              </div>
+            </div>
+            <button type="button" class="btn btn-tertiary" data-concept-id="c8" onclick="toggleConceptComplete('c8', this)">
+              <i data-lucide="check-circle" width="16" height="16" aria-hidden="true"></i>
+              <span>पूर्ण चिह्नित करें</span>
+            </button>
+          </div>
+          <div class="concept-body">
+            <p class="concept-explanation">
+              जब पहाड़ी या तीव्र ढालों पर अपक्षय से टूटे चट्टानी टुकड़े, मिट्टी और मलबा, नदी या हवा जैसे किसी बाहरी दूत की सहायता के बिना केवल पृथ्वी के गुरुत्वाकर्षण बल के कारण नीचे की ओर खिसक जाते हैं, तो इसे वृहद संचलन (Mass Movement) कहते हैं। इसमें वर्षा का जल केवल स्नेहक (Lubricant) का कार्य करता है, जिससे मिट्टी भारी हो जाती है और घर्षण कम होने से पूरा मलबा नीचे सरक आता है। यह क्रिया धीमी (मृदा सर्पण) या अचानक और विनाशकारी (भूस्खलन) हो सकती है।
+            </p>
+            <div class="concept-meta-grid">
+              <div class="example-box">
+                <strong>वास्तविक उदाहरण:</strong>
+                <span>मानसून के दिनों में दार्जिलिंग, सिक्किम और उत्तराखंड की पहाड़ियों पर होने वाला भूस्खलन (Landslide) व चट्टान पतन।</span>
+              </div>
+              <div class="formula-box">
+                <strong>मुख्य चालक:</strong>
+                <span class="formula-text">वृहद संचलन = अपक्षयित मलबा × गुरुत्वाकर्षण बल (तीव्र ढाल)</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 4. INTERACTIVE DENUDATION & ELEVATION CALCULATOR -->
+    <section id="calculator-section" class="study-section">
+      <div class="section-header">
+        <div class="section-tag">
+          <i data-lucide="sliders" width="16" height="16" aria-hidden="true"></i>
+          <span>इंटरैक्टिव सूत्र प्रयोगशाला</span>
+        </div>
+        <h2 class="section-heading">नग्नीभवन एवं धरातलीय ऊँचाई कैलकुलेटर</h2>
+        <p class="section-lead">स्लाइडर घुमाकर देखें कि अपक्षय, अपरदन, अवरोहण और आरोहण किसी भू-भाग की ऊँचाई को कैसे बदलते हैं।</p>
+      </div>
+
+      <div class="calc-grid">
+        <!-- Left: Denudation Formula Simulator -->
+        <div class="calc-panel">
+          <h3>1. नग्नीभवन तीव्रता कैलकुलेटर</h3>
+          <p style="font-size: 0.92rem; color: var(--on-surface-variant);">सूत्र: <strong>नग्नीभवन (D) = अपक्षय (W) + अपरदन (E) + वृहद संचलन (M)</strong></p>
+
+          <div class="slider-field">
+            <div class="slider-header">
+              <label class="field-label" for="slider-w">अपक्षय दर (Weathering, W)</label>
+              <span class="slider-val" id="val-w">40</span>
+            </div>
+            <input type="range" id="slider-w" min="0" max="100" value="40" oninput="updateCalculator()">
+          </div>
+
+          <div class="slider-field">
+            <div class="slider-header">
+              <label class="field-label" for="slider-e">अपरदन दर (Erosion, E)</label>
+              <span class="slider-val" id="val-e">50</span>
+            </div>
+            <input type="range" id="slider-e" min="0" max="100" value="50" oninput="updateCalculator()">
+          </div>
+
+          <div class="slider-field">
+            <div class="slider-header">
+              <label class="field-label" for="slider-m">वृहद संचलन (Mass Movement, M)</label>
+              <span class="slider-val" id="val-m">30</span>
+            </div>
+            <input type="range" id="slider-m" min="0" max="100" value="30" oninput="updateCalculator()">
+          </div>
+
+          <div class="calc-result-card">
+            <div class="arch-label" style="text-align: left;">कुल नग्नीभवन सूचकांक (W + E + M)</div>
+            <div class="calc-big-num" id="calc-denudation-total">120 / 300 इकाई</div>
+            <div id="calc-denudation-status" class="badge-terracotta" style="justify-self: start;">मध्यम नग्नीभवन — सतह का क्रमिक अनावृतीकरण</div>
+          </div>
+        </div>
+
+        <!-- Right: Landscape Elevation Simulator -->
+        <div class="calc-panel">
+          <h3>2. धरातलीय ऊँचाई परिवर्तन (अवरोहण बनाम आरोहण)</h3>
+          <p style="font-size: 0.92rem; color: var(--on-surface-variant);">सूत्र: <strong>अंतिम ऊँचाई = प्रारंभिक ऊँचाई − अवरोहण + आरोहण</strong></p>
+
+          <div class="preset-row">
+            <button type="button" class="btn btn-secondary" onclick="applyCalcPreset(2400, 650, 100)">युवा पर्वत (अवरोहण)</button>
+            <button type="button" class="btn btn-secondary" onclick="applyCalcPreset(150, 40, 320)">नदी डेल्टा (आरोहण)</button>
+            <button type="button" class="btn btn-secondary" onclick="applyCalcPreset(600, 200, 200)">प्रवणित संतुलन</button>
+          </div>
+
+          <div class="slider-field">
+            <div class="slider-header">
+              <label class="field-label" for="slider-h0">प्रारंभिक ऊँचाई (मीटर में)</label>
+              <span class="slider-val" id="val-h0">1500 मी</span>
+            </div>
+            <input type="range" id="slider-h0" min="100" max="3000" step="50" value="1500" oninput="updateCalculator()">
+          </div>
+
+          <div class="slider-field">
+            <div class="slider-header">
+              <label class="field-label" for="slider-deg">अवरोहण / कटाव (Degradation)</label>
+              <span class="slider-val" id="val-deg">450 मी</span>
+            </div>
+            <input type="range" id="slider-deg" min="0" max="1000" step="25" value="450" oninput="updateCalculator()">
+          </div>
+
+          <div class="slider-field">
+            <div class="slider-header">
+              <label class="field-label" for="slider-agg">आरोहण / निक्षेपण (Aggradation)</label>
+              <span class="slider-val" id="val-agg">150 मी</span>
+            </div>
+            <input type="range" id="slider-agg" min="0" max="1000" step="25" value="150" oninput="updateCalculator()">
+          </div>
+
+          <div class="calc-result-card">
+            <div class="arch-label" style="text-align: left;">परिणामी भू-ऊँचाई (आधार तल: 0 मी)</div>
+            <div class="calc-big-num" id="calc-final-height">1200 मीटर (−300 मी परिवर्तन)</div>
+            <div id="calc-balance-status" class="badge-emerald" style="justify-self: start;">अवरोहण प्रधान — कटाव अधिक है</div>
+          </div>
+
+          <!-- Live Dynamic SVG Elevation Preview -->
+          <div class="diagram-box" style="padding: var(--space-sm);">
+            <svg id="calc-live-svg" class="svg-responsive" viewBox="0 0 420 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ऊँचाई परिवर्तन का लाइव ग्राफिक">
+              <rect x="0" y="0" width="420" height="120" rx="8" fill="var(--surface-elevated)" />
+              <line x1="15" y1="102" x2="405" y2="102" stroke="var(--data-4)" stroke-width="1.5" stroke-dasharray="4 3" />
+              <text x="315" y="114" font-size="10" fill="var(--data-4)">आधार तल (0 मी)</text>
+              <polygon id="svg-initial-peak" points="30,102 150,40 270,102" fill="none" stroke="var(--outline)" stroke-width="1.5" stroke-dasharray="4 3" />
+              <polygon id="svg-final-peak" points="30,102 150,52 270,102" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2" />
+              <polygon id="svg-agg-fill" points="250,102 325,94 395,102" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="1.5" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FLIP CARDS FOR KEY TERMS -->
+    <section id="flipcards-section" class="study-section">
+      <div class="section-header">
+        <div class="section-tag">
+          <i data-lucide="repeat" width="16" height="16" aria-hidden="true"></i>
+          <span>इंटरैक्टिव शब्दावली</span>
+        </div>
+        <h2 class="section-heading">प्रमुख शब्दों के फ्लिप कार्ड्स (Flip Cards)</h2>
+        <p class="section-lead">परिभाषा देखने के लिए किसी भी कार्ड पर क्लिक करें (या कीबोर्ड से Enter दबाएं)।</p>
+      </div>
+
+      <div style="display: flex; gap: var(--space-sm); flex-wrap: wrap;">
+        <button type="button" class="btn btn-secondary" onclick="resetAllFlipCards()">सभी कार्ड रीसेट करें</button>
+      </div>
+
+      <div class="flip-grid" id="flipcards-container">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- 6. COMMON EXAM MISTAKES -->
+    <section id="mistakes-section" class="study-section">
+      <div class="section-header">
+        <div class="section-tag">
+          <i data-lucide="alert-triangle" width="16" height="16" aria-hidden="true"></i>
+          <span>परीक्षा सावधानी</span>
+        </div>
+        <h2 class="section-heading">परीक्षा में छात्र अक्सर ये 6 गलतियाँ करते हैं</h2>
+        <p class="section-lead">माध्यमिक परीक्षा में 1-अंक या 2-अंक के प्रश्नों में कटने वाले अंकों को बचाने के लिए इन अंतरों को याद रखें।</p>
+      </div>
+
+      <div class="mistakes-grid">
+        <div class="mistake-card">
+          <strong>1. अपक्षय बनाम अपरदन</strong>
+          <div class="mistake-wrong"><strong>गलत:</strong> अपक्षय और अपरदन दोनों में चट्टानें एक स्थान से दूसरे स्थान तक बहती हैं।</div>
+          <div class="mistake-right"><strong>सही:</strong> अपक्षय एक स्थैतिक क्रिया है (परिवहन नहीं होता), जबकि अपरदन गतिशील है (कटाव + परिवहन)।</div>
+        </div>
+
+        <div class="mistake-card">
+          <strong>2. अवरोहण बनाम आरोहण</strong>
+          <div class="mistake-wrong"><strong>गलत:</strong> अवरोहण से ज़मीन की ऊँचाई बढ़ती है और आरोहण से घटती है।</div>
+          <div class="mistake-right"><strong>सही:</strong> ट्रिक याद रखें — 'अव' (नीचे उतरना = कटाव से ऊँचाई घटना), 'आ' (ऊपर चढ़ना = जमाव से ऊँचाई बढ़ना)।</div>
+        </div>
+
+        <div class="mistake-card">
+          <strong>3. नग्नीभवन का अधूरा सूत्र</strong>
+          <div class="mistake-wrong"><strong>गलत:</strong> नग्नीभवन का अर्थ केवल अपक्षय और अपरदन का योग है।</div>
+          <div class="mistake-right"><strong>सही:</strong> नग्नीभवन = अपक्षय + अपरदन + वृहद संचलन (तीनों का शामिल होना ज़रूरी है)।</div>
+        </div>
+
+        <div class="mistake-card">
+          <strong>4. वृहद संचलन का मुख्य कारण</strong>
+          <div class="mistake-wrong"><strong>गलत:</strong> भूस्खलन या वृहद संचलन नदी के पानी द्वारा होता है।</div>
+          <div class="mistake-right"><strong>सही:</strong> मुख्य शक्ति पृथ्वी का गुरुत्वाकर्षण बल है; वर्षा का पानी केवल घर्षण कम करने (स्नेहक) में मदद करता है।</div>
+        </div>
+
+        <div class="mistake-card">
+          <strong>5. बहिर्जात शक्तियों का स्रोत</strong>
+          <div class="mistake-wrong"><strong>गलत:</strong> बहिर्जात प्रक्रियाओं को पृथ्वी के अंदर के मैग्मा से ऊर्जा मिलती है।</div>
+          <div class="mistake-right"><strong>सही:</strong> भू-आंतरिक ऊर्जा से अंतर्जात क्रियाएं होती हैं; बहिर्जात प्रक्रियाओं का स्रोत सौर ऊर्जा व गुरुत्वाकर्षण है।</div>
+        </div>
+
+        <div class="mistake-card">
+          <strong>6. अपरदन की अंतिम सीमा (आधार तल)</strong>
+          <div class="mistake-wrong"><strong>गलत:</strong> नदियाँ पहाड़ों को काटकर पृथ्वी के केंद्र तक गहरा कर सकती हैं।</div>
+          <div class="mistake-right"><strong>सही:</strong> अपरदन की अंतिम निचली सीमा 'आधार तल' (समुद्र तल) है, उससे नीचे नदी सामान्यतः कटाव नहीं करती।</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. 20-QUESTION MCQ QUIZ -->
+    <section id="quiz-section" class="study-section">
+      <div class="section-header">
+        <div class="section-tag">
+          <i data-lucide="help-circle" width="16" height="16" aria-hidden="true"></i>
+          <span>अभ्यास परीक्षा</span>
+        </div>
+        <h2 class="section-heading">20 प्रश्नों का वस्तुनिष्ठ क्विज़ (MCQs)</h2>
+        <p class="section-lead">प्रत्येक प्रश्न के उत्तर पर क्लिक करते ही सही विकल्प और एक-पंक्ति की स्पष्ट व्याख्या दिखाई देगी।</p>
+      </div>
+
+      <div class="quiz-controls">
+        <div>
+          <strong>वर्तमान स्कोर: <span id="quiz-score-text">0 / 20 सही</span></strong>
+          <span style="margin-left: var(--space-md); color: var(--on-surface-variant);" id="quiz-attempted-text">(0 उत्तरित)</span>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+          <button type="button" class="btn btn-secondary" onclick="filterQuiz('all')">सभी (20)</button>
+          <button type="button" class="btn btn-secondary" onclick="filterQuiz('wrong')">केवल गलत</button>
+          <button type="button" class="btn btn-secondary" onclick="filterQuiz('unanswered')">अनुत्तरित</button>
+          <button type="button" class="btn btn-primary" id="quiz-reset-btn" onclick="resetQuiz(this)">क्विज़ रीसेट करें</button>
+        </div>
+      </div>
+
+      <div class="quiz-list" id="quiz-container">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- 8. EXAM REVISION TRACKER & SCHEDULE -->
+    <section id="tracker-section" class="study-section">
+      <div class="section-header">
+        <div class="section-tag">
+          <i data-lucide="calendar-check" width="16" height="16" aria-hidden="true"></i>
+          <span>परीक्षा पुनरावृत्ति ट्रैकर</span>
+        </div>
+        <h2 class="section-heading">माध्यमिक परीक्षा 2027 तैयारी योजना (50 मिनट / दिन)</h2>
+        <p class="section-lead">लक्ष्य तिथि: 15 फ़रवरी 2027। अपनी कमजोर अवधारणाओं को चिह्नित करें और अंतिम 3 दिनों के मॉक टेस्ट तक दैनिक शेड्यूल का पालन करें।</p>
+      </div>
+
+      <!-- Live Countdown Banner -->
+      <div class="countdown-banner">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+          <div>
+            <span class="badge-terracotta">लक्ष्य परीक्षा: 15 फ़रवरी 2027 (सुबह 9:00 बजे)</span>
+            <p style="margin-top: var(--space-xs); font-weight: 600;">दैनिक अध्ययन समय: 50 मिनट प्रतिदिन · समग्र तैयारी: <span id="tracker-overall-pct">0%</span></p>
+          </div>
+          <span class="badge-emerald" id="tracker-mastery-badge">मास्टरी: 0 / 10 विषय</span>
+        </div>
+
+        <div class="countdown-boxes" aria-live="polite">
+          <div class="cd-box">
+            <div class="cd-num" id="cd-days">72</div>
+            <div class="cd-unit">दिन</div>
+          </div>
+          <div class="cd-box">
+            <div class="cd-num" id="cd-hours">00</div>
+            <div class="cd-unit">घंटे</div>
+          </div>
+          <div class="cd-box">
+            <div class="cd-num" id="cd-mins">00</div>
+            <div class="cd-unit">मिनट</div>
+          </div>
+          <div class="cd-box">
+            <div class="cd-num" id="cd-secs">00</div>
+            <div class="cd-unit">सेकंड</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Checklist + Dynamic Focus List -->
+      <div class="tracker-split">
+        <div class="checklist-card">
+          <h3>टॉपिक चेकलिस्ट एवं आत्मविश्वास स्तर</h3>
+          <p style="font-size: 0.92rem; color: var(--on-surface-variant);">प्रत्येक विषय का अध्ययन पूरा होने पर टिक करें और अपना आत्मविश्वास चुनें (कमजोर / ठीक-ठाक / मज़बूत):</p>
+          <div id="topic-checklist-container">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <div class="focus-card">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+            <h3>फोकस सूची (कमजोर विषय)</h3>
+            <span class="badge-terracotta" id="weak-count-badge">0 कमजोर</span>
+          </div>
+          <p style="font-size: 0.92rem; color: var(--on-surface-variant);">बाएँ कॉलम में जिन विषयों को आप <strong>'कमजोर'</strong> चिह्नित करेंगे, वे स्वतः यहाँ प्राथमिकता सूची में दिखेंगे:</p>
+          <div id="focus-list-container" style="display: grid; gap: var(--space-sm);">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Day-by-Day Study Schedule -->
+      <div class="schedule-card">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md);">
+          <div>
+            <h3>दैनिक अध्ययन समय-सारणी (5 दिसंबर 2026 – 14 फ़रवरी 2027)</h3>
+            <p style="font-size: 0.92rem; color: var(--on-surface-variant);">कुल 72 दिन · प्रतिदिन 50 मिनट (25 मि अवधारणा + 15 मि सूत्र/आरेख + 10 मि प्रश्नोत्तर) · अंतिम 3 दिन पूर्ण पुनरावृत्ति व मॉक अभ्यास</p>
+          </div>
+          <span class="badge-emerald" id="schedule-done-badge">0 / 72 दिन पूर्ण</span>
+        </div>
+
+        <div class="schedule-filters">
+          <button type="button" class="seg-btn is-active" onclick="filterSchedule('phase1', this)">सप्ताह 1–2 (अध्याय निर्माण)</button>
+          <button type="button" class="seg-btn" onclick="filterSchedule('weakfocus', this)">कमजोर विषय फोकस दिन</button>
+          <button type="button" class="seg-btn" onclick="filterSchedule('final3', this)">अंतिम 3 दिन (मॉक अभ्यास)</button>
+          <button type="button" class="seg-btn" onclick="filterSchedule('all', this)">सभी 72 दिन देखें</button>
+        </div>
+
+        <div class="schedule-list" id="schedule-list-container">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>कक्षा 10 WBBSE भूगोल · अध्याय 1.1: बहिर्जात प्रक्रिया और उनके द्वारा निर्मित भूमिरूप</span>
+      <span>माध्यमिक 2027 अध्ययन एवं पुनरावृत्ति मार्गदर्शिका (स्रोत-आधारित)</span>
+    </footer>
+
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* ================= DATA DEFINITIONS ================= */
+
+    const AUDIO_SEGMENTS = [
+      {
+        title: `1. परिचय`,
+        lines: [
+          { spk: `मीरा दीदी`, cls: ``, text: `नमस्ते छात्रों! आज हम कक्षा 10 भूगोल के अध्याय 1.1 — बहिर्जात प्रक्रिया और उनसे बनने वाले भूमिरूपों को समझेंगे।` },
+          { spk: `आरव`, cls: `is-host2`, text: `दीदी, पृथ्वी की सतह पर पर्वत और मैदान हमेशा एक जैसे क्यों नहीं रहते? इन्हें कौन बदलता है?` },
+          { spk: `मीरा दीदी`, cls: ``, text: `बहुत अच्छा सवाल! अंदर की अंतर्जात शक्तियाँ पर्वत बनाती हैं, लेकिन बाहर की बहिर्जात शक्तियाँ — जैसे नदी, हवा और हिमनद — सौर ऊर्जा और गुरुत्वाकर्षण की मदद से उन्हें समतल करने में लगी रहती हैं।` }
+        ]
+      },
+      {
+        title: `2. अवरोहण (Degradation)`,
+        lines: [
+          { spk: `आरव`, cls: `is-host2`, text: `अच्छा, तो जब नदी पहाड़ों को काटकर उनकी ऊँचाई कम करती है, उसे क्या कहते हैं?` },
+          { spk: `मीरा दीदी`, cls: ``, text: `उसे 'अवरोहण' यानी Degradation कहते हैं। जैसे हिमालय में नदियाँ गहरी V-आकार की घाटी काटकर पहाड़ को नीचे लाती हैं — इसे आधार तल तक लाने की क्रिया समझो।` }
+        ]
+      },
+      {
+        title: `3. आरोहण (Aggradation)`,
+        lines: [
+          { spk: `आरव`, cls: `is-host2`, text: `फिर पहाड़ से कटी हुई वह सारी मिट्टी और रेत कहाँ जाती है?` },
+          { spk: `मीरा दीदी`, cls: ``, text: `जब नदी मैदान या समुद्र के पास धीमी पड़ती है, तो वह सारी गाद नीचे जमा कर देती है। इससे निचली भूमि ऊँची होती है — यही 'आरोहण' यानी Aggradation है, जैसे हमारा सुंदरवन डेल्टा!` }
+        ]
+      },
+      {
+        title: `4. नग्नीभवन (Denudation)`,
+        lines: [
+          { spk: `आरव`, cls: `is-host2`, text: `परीक्षा में 'नग्नीभवन' पर सूत्र बहुत पूछा जाता है। यह कैसे काम करता है?` },
+          { spk: `मीरा दीदी`, cls: ``, text: `याद रखो: नग्नीभवन = अपक्षय + अपरदन + वृहद संचलन। जब चट्टान टूटती है, ढाल से खिसकती है और नदी से बह जाती है, तब नीचे की असली कठोर चट्टान बाहर दिखने लगती है।` }
+        ]
+      },
+      {
+        title: `5. प्रमुख प्रश्नोत्तर (Q&A)`,
+        lines: [
+          { spk: `आरव`, cls: `is-host2`, text: `एक अंतिम प्रश्न — अपक्षय और अपरदन में सबसे मुख्य अंतर क्या लिखें ताकि पूरे अंक मिलें?` },
+          { spk: `मीरा दीदी`, cls: ``, text: `सीधा अंतर लिखो: अपक्षय स्थैतिक है, इसमें चट्टान अपनी जगह टूटती है (परिवहन नहीं होता)। अपरदन गतिशील है, जिसमें कटाव और परिवहन दोनों साथ होते हैं।` },
+          { spk: `आरव`, cls: `is-host2`, text: `धन्यवाद दीदी! अब तो अवरोहण, आरोहण और नग्नीभवन का हर प्रश्न चुटकियों में हल हो जाएगा!` }
+        ]
+      }
+    ];
+
+    const FLIP_CARDS = [
+      { term: `बहिर्जात प्रक्रिया`, en: `Exogenic Process`, def: `पृथ्वी की सतह पर बाहर से कार्य करने वाली शक्तियाँ (नदी, पवन, हिमनद) जो धरातल को समतल बनाती हैं।` },
+      { term: `अवरोहण`, en: `Degradation`, def: `अपक्षय और अपरदन द्वारा उच्च भू-भाग के कटकर नीचे आने व ऊँचाई घटने की प्रक्रिया।` },
+      { term: `आरोहण`, en: `Aggradation`, def: `नदी या हवा द्वारा लाए गए अवसादों के जमाव (निक्षेपण) से निम्न भूमि की ऊँचाई बढ़ने की प्रक्रिया।` },
+      { term: `प्रवणन / समतलीकरण`, en: `Gradation`, def: `अवरोहण और आरोहण दोनों के सम्मिलित प्रभाव से विषम धरातल के समतल होने की प्रक्रिया।` },
+      { term: `नग्नीभवन`, en: `Denudation`, def: `अपक्षय + अपरदन + वृहद संचलन के संयुक्त प्रभाव से ऊपरी परत हटकर मूल चट्टान का बाहर दिखना।` },
+      { term: `अपक्षय`, en: `Weathering`, def: `मौसम के तत्वों से चट्टानों का अपने ही स्थान पर (बिना परिवहन के) टूटना या सड़ना। यह स्थैतिक क्रिया है।` },
+      { term: `अपरदन`, en: `Erosion`, def: `गतिशील दूतों (नदी, पवन, हिमनद) द्वारा चट्टानों को खुरचकर काटना व कटे मलबे का परिवहन करना।` },
+      { term: `वृहद संचलन`, en: `Mass Movement`, def: `केवल गुरुत्वाकर्षण बल के कारण पहाड़ी ढाल से टूटे चट्टानी मलबे का नीचे खिसकना (जैसे भूस्खलन)।` },
+      { term: `आधार तल`, en: `Base Level`, def: `अपरदन की वह अंतिम निचली सीमा (सामान्यतः समुद्र तल) जिसके नीचे नदी कटाव नहीं कर पाती।` },
+      { term: `निक्षेपण`, en: `Deposition`, def: `परिवहन शक्ति का वेग कम होने पर अवसादों (गाद, रेत, कंकड़) का एक स्थान पर जमा होना।` }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        q: `1. निम्नलिखित में से कौन-सी एक बहिर्जात प्रक्रिया (Exogenic Process) है?`,
+        opts: [`ज्वालामुखी विस्फोट`, `पर्वत निर्माण`, `अपक्षय एवं अपरदन`, `भूकंप`],
+        ans: 2,
+        exp: `अपक्षय एवं अपरदन पृथ्वी की बाहरी सतह पर कार्य करने वाली बहिर्जात प्रक्रियाएँ हैं।`
+      },
+      {
+        q: `2. सभी बहिर्जात प्रक्रियाओं का मूल ऊर्जा स्रोत क्या है?`,
+        opts: [`पृथ्वी का केंद्रीय ताप`, `सौर ऊर्जा और गुरुत्वाकर्षण`, `चंद्रमा का आकर्षण`, `समुद्री लवणता`],
+        ans: 1,
+        exp: `सौर ऊर्जा मौसम व जल चक्र चलाती है और गुरुत्वाकर्षण मलबे व जल को ढाल से नीचे खींचता है।`
+      },
+      {
+        q: `3. 'अवरोहण' (Degradation) प्रक्रिया का मुख्य परिणाम क्या होता है?`,
+        opts: [`धरातल की ऊँचाई बढ़ती है`, `ज्वालामुखी शंकु बनता है`, `उच्च भूमि की ऊँचाई घटती है`, `समुद्र तल ऊपर उठता है`],
+        ans: 2,
+        exp: `अवरोहण कटाव की प्रक्रिया है जिससे पर्वत-पठार जैसे ऊँचे भाग घिसकर नीचे हो जाते हैं।`
+      },
+      {
+        q: `4. नदी के मुहाने पर गाद जमा होकर 'सुंदरवन डेल्टा' का बनना किस प्रक्रिया का उदाहरण है?`,
+        opts: [`अवरोहण`, `आरोहण`, `अपक्षय`, `वृहद संचलन`],
+        ans: 1,
+        exp: `निक्षेपण द्वारा निचली भूमि की ऊँचाई व भू-भाग में वृद्धि होने की क्रिया आरोहण (Aggradation) कहलाती है।`
+      },
+      {
+        q: `5. नग्नीभवन (Denudation) का सही समीकरण कौन-सा है?`,
+        opts: [`अपक्षय + निक्षेपण`, `अपक्षय + अपरदन + वृहद संचलन`, `अवरोहण − आरोहण`, `केवल अपरदन + परिवहन`],
+        ans: 1,
+        exp: `अपक्षय, अपरदन और वृहद संचलन तीनों के संयुक्त प्रभाव से ही नग्नीभवन होता है।`
+      },
+      {
+        q: `6. 'Grade' शब्द का सर्वप्रथम प्रयोग किस भूगोलवेत्ता ने किया था?`,
+        opts: [`डब्ल्यू.एम. डेविस`, `जी.के. गिलबर्ट`, `ए. वेगेनर`, `पेंक`],
+        ans: 1,
+        exp: `प्रवणन (Grade) शब्द का प्रयोग सर्वप्रथम जी.के. गिलबर्ट ने नदी की संतुलित अवस्था के लिए किया था।`
+      },
+      {
+        q: `7. किस प्रक्रिया को 'स्थैतिक प्रक्रिया' (Static Process) कहा जाता है?`,
+        opts: [`अपरदन`, `परिवहन`, `अपक्षय`, `डेल्टा निर्माण`],
+        ans: 2,
+        exp: `अपक्षय में चट्टान अपने ही स्थान (स्व-स्थान) पर टूटती है, इसमें परिवहन नहीं होता।`
+      },
+      {
+        q: `8. अपरदन (Erosion) में कटाव के साथ-साथ क्या अनिवार्य रूप से जुड़ा होता है?`,
+        opts: [`परिवहन (Transportation)`, `ज्वालामुखी क्रिया`, `चट्टान का स्थिर रहना`, `तापमान का घटना`],
+        ans: 0,
+        exp: `अपरदन एक गतिशील प्रक्रिया है जिसमें चट्टानों का कटाव और कटे मलबे का परिवहन दोनों शामिल हैं।`
+      },
+      {
+        q: `9. पहाड़ी ढालों पर भूस्खलन (Landslide) किस प्रक्रिया का उदाहरण है?`,
+        opts: [`रासायनिक अपक्षय`, `आरोहण`, `वृहद संचलन`, `समुद्री निक्षेपण`],
+        ans: 2,
+        exp: `गुरुत्वाकर्षण बल के कारण मलबे का ढाल से नीचे खिसकना वृहद संचलन (Mass Movement) है।`
+      },
+      {
+        q: `10. वृहद संचलन (Mass Movement) में वर्षा का जल किस रूप में कार्य करता है?`,
+        opts: [`ऊर्जा स्रोत के रूप में`, `स्नेहक (Lubricant) के रूप में`, `हवा के दबाव के रूप में`, `निक्षेपण दूत के रूप में`],
+        ans: 1,
+        exp: `पानी कणों के बीच घर्षण कम करके स्नेहक का काम करता है, जिससे गुरुत्वाकर्षण से मलबा फिसल जाता है।`
+      },
+      {
+        q: `11. किसी नदी के अपरदन की अंतिम निचली सीमा (आधार तल / Base Level) सामान्यतः क्या होती है?`,
+        opts: [`पर्वत शिखर`, `पठार की सतह`, `समुद्र तल`, `बादलों की ऊँचाई`],
+        ans: 2,
+        exp: `समुद्र तल वह अंतिम आधार तल है जहाँ पहुँचकर नदी का कटाव समाप्त हो जाता है।`
+      },
+      {
+        q: `12. समतलीकरण (Gradation) किन दो प्रक्रियाओं का योग है?`,
+        opts: [`ज्वालामुखी और भूकंप`, `अवरोहण और आरोहण`, `हिमनद और पवन`, `ताप और दाब`],
+        ans: 1,
+        exp: `अवरोहण (ऊँचाई घटना) और आरोहण (निचाई भरना) मिलकर धरातल का समतलीकरण करते हैं।`
+      },
+      {
+        q: `13. रेगिस्तान में दिन की गर्मी और रात की ठंडक से चट्टानों का परत-दर-परत उखड़ना क्या कहलाता है?`,
+        opts: [`अपशल्कन (Exfoliation / भौतिक अपक्षय)`, `आरोहण`, `कार्बनीकरण`, `डेल्टा निक्षेपण`],
+        ans: 0,
+        exp: `तापांतर के कारण चट्टानों की ऊपरी परत का छिलके की तरह उखड़ना भौतिक अपक्षय (अपशल्कन) है।`
+      },
+      {
+        q: `14. अरावली पर्वत की ऊँचाई घटकर प्राचीन अवशिष्ट पर्वत बन जाने के पीछे मुख्य कारण क्या है?`,
+        opts: [`केवल आरोहण`, `दीर्घकालीन नग्नीभवन व अवरोहण`, `समुद्री लहरों का जमाव`, `भूकंप`],
+        ans: 1,
+        exp: `लाखों वर्षों के नग्नीभवन (अपक्षय + अपरदन + वृहद संचलन) से अरावली की ऊँचाई घट गई है।`
+      },
+      {
+        q: `15. 'Denudation' शब्द की उत्पत्ति लैटिन शब्द 'Denudare' से हुई है, जिसका अर्थ है:`,
+        opts: [`ऊँचा उठाना`, `नग्न करना / आवरण हटाना`, `जमाव करना`, `पिघलना`],
+        ans: 1,
+        exp: `Denudare का अर्थ ऊपरी आवरण हटाना है, जिससे नीचे की मूल चट्टान प्रकट होती है।`
+      },
+      {
+        q: `16. थार मरुस्थल में पवन अपरदन द्वारा बनी प्रमुख भू-आकृति कौन-सी है?`,
+        opts: [`V-आकार की घाटी`, `छत्रक शिला (Mushroom Rock)`, `सुंदरवन डेल्टा`, `प्रवाल भित्ति`],
+        ans: 1,
+        exp: `मरुस्थल में हवा के रेत कणों के घर्षण से निचला भाग कटकर छत्रक शिला बनती है।`
+      },
+      {
+        q: `17. निम्नलिखित में से कौन-सा बहिर्जात प्रक्रिया का प्राकृतिक दूत (Agent) नहीं है?`,
+        opts: [`नदी (प्रवाहित जल)`, `हिमनद`, `पवन`, `भू-आंतरिक मैग्मा`],
+        ans: 3,
+        exp: `मैग्मा अंतर्जात प्रक्रिया से जुड़ा है, जबकि नदी, हिमनद और पवन बहिर्जात दूत हैं।`
+      },
+      {
+        q: `18. लोहे से समृद्ध चट्टानों में ऑक्सीजन और नमी के कारण जंग लगकर कमजोर होना किस प्रकार का अपक्षय है?`,
+        opts: [`भौतिक अपक्षय`, `रासायनिक अपक्षय (ऑक्सीकरण)`, `जैविक अपक्षय`, `आरोहण`],
+        ans: 1,
+        exp: `जल और ऑक्सीजन की रासायनिक क्रिया से चट्टान का विघटन रासायनिक अपक्षय कहलाता है।`
+      },
+      {
+        q: `19. यदि किसी स्थान पर अवरोहण = 500 मी और आरोहण = 500 मी हो, तो धरातल की अवस्था क्या होगी?`,
+        opts: [`तेजी से ऊँचा उठता हुआ`, `प्रवणित / संतुलित धरातल`, `पूर्णतः जलमग्न`, `अत्यधिक खड़ी ढाल`],
+        ans: 1,
+        exp: `जब कटाव (अवरोहण) और जमाव (आरोहण) बराबर होते हैं, तो धरातल संतुलित (Graded) होता है।`
+      },
+      {
+        q: `20. बहिर्जात प्रक्रियाओं की मुख्य विशेषता क्या है?`,
+        opts: [`ये अचानक और क्षणिक होती हैं`, `ये अत्यंत धीमी व निरंतर चलती हैं`, `ये केवल ध्रुवों पर होती हैं`, `इनका असर केवल समुद्र के अंदर होता है`],
+        ans: 1,
+        exp: `बहिर्जात प्रक्रियाएं पृथ्वी की सतह पर बहुत धीमी गति से निरंतर कार्य करके बड़े भू-परिवर्तन लाती हैं।`
+      }
+    ];
+
+    const TRACKER_TOPICS = [
+      { id: `t1`, name: `बहिर्जात प्रक्रियाएं व समतलीकरण`, target: `#concept-1` },
+      { id: `t2`, name: `सौर ऊर्जा व गुरुत्वाकर्षण की भूमिका`, target: `#concept-2` },
+      { id: `t3`, name: `अवरोहण (Degradation) व कटाव`, target: `#concept-3` },
+      { id: `t4`, name: `आरोहण (Aggradation) व डेल्टा`, target: `#concept-4` },
+      { id: `t5`, name: `नग्नीभवन (Denudation) व सूत्र`, target: `#concept-5` },
+      { id: `t6`, name: `अपक्षय (Weathering) — स्थैतिक क्रिया`, target: `#concept-6` },
+      { id: `t7`, name: `अपरदन (Erosion) — गतिशील क्रिया`, target: `#concept-7` },
+      { id: `t8`, name: `वृहद संचलन (Mass Movement) व भूस्खलन`, target: `#concept-8` },
+      { id: `t9`, name: `सूत्र व आरेख (चित्र) अभ्यास`, target: `#calculator-section` },
+      { id: `t10`, name: `20 MCQ एवं सामान्य गलतियाँ अभ्यास`, target: `#quiz-section` }
+    ];
+
+    /* ================= STATE ================= */
+
+    const DEFAULT_STATE = {
+      completedConcepts: [],
+      quizAnswers: {},
+      topicChecks: {},
+      topicConfidence: {},
+      scheduleDone: [],
+      calcValues: { w: 40, e: 50, m: 30, h0: 1500, deg: 450, agg: 150 }
+    };
+
+    let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    let currentQuizFilter = `all`;
+    let currentScheduleFilter = `phase1`;
+
+    /* Audio State */
+    let flatAudioLines = [];
+    let currentAudioIndex = 0;
+    let isAudioPlaying = false;
+    let audioTimer = null;
+    let audioSpeed = 1;
+
+    /* ================= PERSISTENCE HELPERS ================= */
+
+    async function loadAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = Object.assign({}, DEFAULT_STATE, saved);
+          }
+        }
+      } catch (err) {
+        // Fallback cleanly to default state
+      }
+    }
+
+    async function saveAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Ignore storage errors silently in standalone mode
+      }
+    }
+
+    /* ================= AUDIO OVERVIEW PLAYER ================= */
+
+    function buildAudioPlayer() {
+      flatAudioLines = [];
+      AUDIO_SEGMENTS.forEach(function (seg, segIdx) {
+        seg.lines.forEach(function (line) {
+          flatAudioLines.push({
+            segIdx: segIdx,
+            segTitle: seg.title,
+            spk: line.spk,
+            cls: line.cls,
+            text: line.text
+          });
+        });
+      });
+
+      const scrubber = document.getElementById('audio-scrubber');
+      if (scrubber) {
+        scrubber.max = String(Math.max(0, flatAudioLines.length - 1));
+        scrubber.value = `0`;
+      }
+
+      const transcriptBox = document.getElementById('audio-transcript');
+      if (!transcriptBox) return;
+      transcriptBox.innerHTML = flatAudioLines.map(function (item, idx) {
+        return `<div class="transcript-line" id="tr-line-${idx}" onclick="selectAudioLine(${idx})">
+          <span class="speaker-tag ${item.cls}">${item.spk}:</span>
+          <span>${item.text}</span>
+        </div>`;
+      }).join('');
+
+      const voiceBadge = document.getElementById('audio-voice-status');
+      if (voiceBadge) {
+        const hasSpeech = ('speechSynthesis' in window);
+        voiceBadge.textContent = hasSpeech ? `हिंदी वॉइस + सिंक स्क्रिप्ट तैयार` : `लाइव सिंक स्क्रिप्ट मोड`;
+      }
+      highlightAudioLine(0, false);
+    }
+
+    function highlightAudioLine(idx, shouldScroll, skipScrubberSync) {
+      if (flatAudioLines.length === 0) return;
+      currentAudioIndex = Math.max(0, Math.min(idx, flatAudioLines.length - 1));
+      const allLines = document.querySelectorAll('.transcript-line');
+      allLines.forEach(function (el) { el.classList.remove('is-active'); });
+
+      const activeEl = document.getElementById(`tr-line-${currentAudioIndex}`);
+      if (activeEl) {
+        activeEl.classList.add('is-active');
+        if (shouldScroll) {
+          activeEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        }
+      }
+
+      if (!skipScrubberSync) {
+        const scrubber = document.getElementById('audio-scrubber');
+        if (scrubber) scrubber.value = String(currentAudioIndex);
+      }
+
+      const timeDisp = document.getElementById('audio-time-display');
+      if (timeDisp) {
+        const numStr = String(currentAudioIndex + 1).padStart(2, '0');
+        const totStr = String(flatAudioLines.length).padStart(2, '0');
+        timeDisp.textContent = `${numStr} / ${totStr} पंक्ति`;
+      }
+
+      const activeSeg = flatAudioLines[currentAudioIndex] ? flatAudioLines[currentAudioIndex].segIdx : 0;
+      const segBtns = document.querySelectorAll('#audio-segment-tabs .seg-btn');
+      segBtns.forEach(function (b, i) {
+        b.classList.toggle('is-active', i === activeSeg);
+      });
+    }
+
+    function speakLineAndScheduleNext() {
+      if (!isAudioPlaying) return;
+      clearTimeout(audioTimer);
+      if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+
+      const lineObj = flatAudioLines[currentAudioIndex];
+      if (!lineObj) {
+        stopAudioPlayback();
+        return;
+      }
+
+      highlightAudioLine(currentAudioIndex, true);
+      const statusEl = document.getElementById('audio-status-text');
+      if (statusEl) statusEl.textContent = `चल रहा है: ${lineObj.segTitle} — ${lineObj.spk}`;
+
+      const approxMs = Math.max(2600, Math.round((lineObj.text.length * 72) / audioSpeed));
+      let usedSpeech = false;
+
+      if ('speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined') {
+        try {
+          const utter = new SpeechSynthesisUtterance(lineObj.text);
+          utter.lang = `hi-IN`;
+          utter.rate = audioSpeed;
+          const voices = window.speechSynthesis.getVoices();
+          const hiVoice = voices.find(function (v) { return v.lang && v.lang.toLowerCase().startsWith('hi'); });
+          if (hiVoice) utter.voice = hiVoice;
+
+          let advanced = false;
+          utter.onend = function () {
+            if (advanced || !isAudioPlaying) return;
+            advanced = true;
+            clearTimeout(audioTimer);
+            advanceAudioLine();
+          };
+          utter.onerror = function () {
+            if (advanced || !isAudioPlaying) return;
+            advanced = true;
+          };
+          window.speechSynthesis.speak(utter);
+          usedSpeech = true;
+          audioTimer = setTimeout(function () {
+            if (!advanced && isAudioPlaying) {
+              advanced = true;
+              advanceAudioLine();
+            }
+          }, approxMs + 1500);
+        } catch (e) {
+          usedSpeech = false;
+        }
+      }
+
+      if (!usedSpeech) {
+        audioTimer = setTimeout(advanceAudioLine, approxMs);
+      }
+    }
+
+    function advanceAudioLine() {
+      if (!isAudioPlaying) return;
+      if (currentAudioIndex + 1 < flatAudioLines.length) {
+        currentAudioIndex += 1;
+        speakLineAndScheduleNext();
+      } else {
+        stopAudioPlayback();
+        const statusEl = document.getElementById('audio-status-text');
+        if (statusEl) statusEl.textContent = `ऑडियो ओवरव्यू पूर्ण हुआ — दोबारा सुनने के लिए 'चलाएं' दबाएं`;
+      }
+    }
+
+    function stopAudioPlayback() {
+      isAudioPlaying = false;
+      clearTimeout(audioTimer);
+      if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+      const label = document.getElementById('audio-play-label');
+      if (label) label.textContent = `चलाएं`;
+    }
+
+    function toggleAudioPlay() {
+      if (isAudioPlaying) {
+        stopAudioPlayback();
+        const statusEl = document.getElementById('audio-status-text');
+        if (statusEl) statusEl.textContent = `रोका गया (Paused)`;
+      } else {
+        if (currentAudioIndex >= flatAudioLines.length - 1) currentAudioIndex = 0;
+        isAudioPlaying = true;
+        const label = document.getElementById('audio-play-label');
+        if (label) label.textContent = `रोकें`;
+        speakLineAndScheduleNext();
+      }
+    }
+
+    function jumpToAudioSegment(segIdx) {
+      const targetIdx = flatAudioLines.findIndex(function (l) { return l.segIdx === segIdx; });
+      if (targetIdx >= 0) {
+        currentAudioIndex = targetIdx;
+        highlightAudioLine(currentAudioIndex, true);
+        if (isAudioPlaying) speakLineAndScheduleNext();
+      }
+    }
+
+    function selectAudioLine(idx) {
+      currentAudioIndex = idx;
+      highlightAudioLine(currentAudioIndex, false);
+      if (isAudioPlaying) speakLineAndScheduleNext();
+    }
+
+    function prevAudioSegment() {
+      const curSeg = flatAudioLines[currentAudioIndex] ? flatAudioLines[currentAudioIndex].segIdx : 0;
+      const target = Math.max(0, curSeg - 1);
+      jumpToAudioSegment(target);
+    }
+
+    function nextAudioSegment() {
+      const curSeg = flatAudioLines[currentAudioIndex] ? flatAudioLines[currentAudioIndex].segIdx : 0;
+      const target = Math.min(AUDIO_SEGMENTS.length - 1, curSeg + 1);
+      jumpToAudioSegment(target);
+    }
+
+    function scrubAudioLine(val) {
+      const idx = Math.round(parseFloat(val)) || 0;
+      currentAudioIndex = idx;
+      highlightAudioLine(idx, true, true);
+      if (isAudioPlaying) speakLineAndScheduleNext();
+    }
+
+    function changeAudioSpeed(val) {
+      audioSpeed = parseFloat(val) || 1;
+      if (isAudioPlaying) speakLineAndScheduleNext();
+    }
+
+    /* ================= CONCEPT PROGRESS ================= */
+
+    function toggleConceptComplete(conceptId, btn) {
+      const idx = appState.completedConcepts.indexOf(conceptId);
+      if (idx === -1) {
+        appState.completedConcepts.push(conceptId);
+      } else {
+        appState.completedConcepts.splice(idx, 1);
+      }
+      renderConceptProgress();
+      saveAppState();
+    }
+
+    function renderConceptProgress() {
+      const total = 8;
+      const doneCount = appState.completedConcepts.length;
+      const pct = Math.round((doneCount / total) * 100);
+
+      const buttons = document.querySelectorAll('[data-concept-id]');
+      buttons.forEach(function (btn) {
+        const cid = btn.getAttribute('data-concept-id');
+        const isDone = appState.completedConcepts.indexOf(cid) !== -1;
+        btn.classList.toggle('is-done', isDone);
+        const span = btn.querySelector('span');
+        if (span) span.textContent = isDone ? `पूर्ण हो गया ✓` : `पूर्ण चिह्नित करें`;
+        const card = btn.closest('.concept-card');
+        if (card) card.classList.toggle('is-completed', isDone);
+      });
+
+      const mConcepts = document.getElementById('metric-concepts');
+      if (mConcepts) mConcepts.textContent = `${doneCount} / ${total}`;
+
+      const progText = document.getElementById('chapter-progress-text');
+      if (progText) progText.textContent = `${pct}% पूर्ण (${doneCount}/${total} अवधारणाएँ)`;
+
+      const progFill = document.getElementById('chapter-progress-fill');
+      if (progFill) progFill.style.width = `${pct}%`;
+
+      const progBar = document.getElementById('chapter-progress-bar');
+      if (progBar) progBar.setAttribute('aria-valuenow', String(pct));
+
+      updateOverallReadiness();
+    }
+
+    /* ================= CALCULATOR ================= */
+
+    function applyCalcPreset(h0, deg, agg) {
+      const sH0 = document.getElementById('slider-h0');
+      const sDeg = document.getElementById('slider-deg');
+      const sAgg = document.getElementById('slider-agg');
+      if (sH0) sH0.value = String(h0);
+      if (sDeg) sDeg.value = String(deg);
+      if (sAgg) sAgg.value = String(agg);
+      updateCalculator();
+    }
+
+    function updateCalculator() {
+      const sW = document.getElementById('slider-w');
+      const sE = document.getElementById('slider-e');
+      const sM = document.getElementById('slider-m');
+      const sH0 = document.getElementById('slider-h0');
+      const sDeg = document.getElementById('slider-deg');
+      const sAgg = document.getElementById('slider-agg');
+      if (!sW || !sE || !sM || !sH0 || !sDeg || !sAgg) return;
+
+      const w = parseInt(sW.value, 10) || 0;
+      const e = parseInt(sE.value, 10) || 0;
+      const m = parseInt(sM.value, 10) || 0;
+      const h0 = parseInt(sH0.value, 10) || 0;
+      const deg = parseInt(sDeg.value, 10) || 0;
+      const agg = parseInt(sAgg.value, 10) || 0;
+
+      appState.calcValues = { w: w, e: e, m: m, h0: h0, deg: deg, agg: agg };
+
+      const vw = document.getElementById('val-w'); if (vw) vw.textContent = `${w}`;
+      const ve = document.getElementById('val-e'); if (ve) ve.textContent = `${e}`;
+      const vm = document.getElementById('val-m'); if (vm) vm.textContent = `${m}`;
+      const vh0 = document.getElementById('val-h0'); if (vh0) vh0.textContent = `${h0} मी`;
+      const vdeg = document.getElementById('val-deg'); if (vdeg) vdeg.textContent = `${deg} मी`;
+      const vagg = document.getElementById('val-agg'); if (vagg) vagg.textContent = `${agg} मी`;
+
+      const dTotal = w + e + m;
+      const dEl = document.getElementById('calc-denudation-total');
+      if (dEl) dEl.textContent = `${dTotal} / 300 इकाई`;
+
+      const dStatus = document.getElementById('calc-denudation-status');
+      if (dStatus) {
+        if (dTotal >= 200) {
+          dStatus.textContent = `तीव्र नग्नीभवन — कठोर मूल चट्टान तेजी से अनावृत होगी`;
+        } else if (dTotal >= 100) {
+          dStatus.textContent = `मध्यम नग्नीभवन — सतह का क्रमिक अनावृतीकरण`;
+        } else {
+          dStatus.textContent = `धीमा नग्नीभवन — चट्टानी आवरण लगभग सुरक्षित है`;
+        }
+      }
+
+      const rawFinal = h0 - deg + agg;
+      const finalH = Math.max(0, rawFinal);
+      const delta = finalH - h0;
+      const signStr = delta > 0 ? `+${delta}` : `${delta}`;
+
+      const fEl = document.getElementById('calc-final-height');
+      if (fEl) fEl.textContent = `${finalH} मीटर (${signStr} मी परिवर्तन)`;
+
+      const bStatus = document.getElementById('calc-balance-status');
+      if (bStatus) {
+        if (deg > agg) {
+          bStatus.textContent = `अवरोहण प्रधान — कटाव अधिक, ऊँचाई घट रही है`;
+        } else if (agg > deg) {
+          bStatus.textContent = `आरोहण प्रधान — निक्षेपण अधिक, निचला भाग भर रहा है`;
+        } else {
+          bStatus.textContent = `प्रवणित / संतुलित धरातल — कटाव और जमाव बराबर`;
+        }
+      }
+
+      // Update live SVG preview
+      const initPeakY = Math.max(15, 102 - Math.round((h0 / 3000) * 82));
+      const afterDegH = Math.max(0, h0 - deg);
+      const finalPeakY = Math.max(15, 102 - Math.round((afterDegH / 3000) * 82));
+      const aggPeakY = Math.max(45, 102 - Math.round((agg / 1000) * 52));
+
+      const pInit = document.getElementById('svg-initial-peak');
+      if (pInit) pInit.setAttribute('points', `30,102 150,${initPeakY} 270,102`);
+      const pFinal = document.getElementById('svg-final-peak');
+      if (pFinal) pFinal.setAttribute('points', `30,102 150,${finalPeakY} 270,102`);
+      const pAgg = document.getElementById('svg-agg-fill');
+      if (pAgg) pAgg.setAttribute('points', `250,102 325,${aggPeakY} 395,102`);
+
+      saveAppState();
+    }
+
+    function restoreCalcInputs() {
+      const cv = appState.calcValues || DEFAULT_STATE.calcValues;
+      const map = [
+        ['slider-w', cv.w], ['slider-e', cv.e], ['slider-m', cv.m],
+        ['slider-h0', cv.h0], ['slider-deg', cv.deg], ['slider-agg', cv.agg]
+      ];
+      map.forEach(function (pair) {
+        const el = document.getElementById(pair[0]);
+        if (el) el.value = String(pair[1]);
+      });
+      updateCalculator();
+    }
+
+    /* ================= FLIP CARDS ================= */
+
+    function renderFlipCards() {
+      const container = document.getElementById('flipcards-container');
+      if (!container) return;
+      container.innerHTML = FLIP_CARDS.map(function (c, i) {
+        return `<div class="flip-card" id="flip-${i}" role="button" tabindex="0" aria-pressed="false" onclick="toggleFlipCard(${i})" onkeydown="handleFlipKey(event, ${i})">
+          <div class="flip-inner">
+            <div class="flip-face flip-front">
+              <div>
+                <div class="arch-label" style="text-align: left;">प्रमुख शब्दावली ${i + 1}</div>
+                <div class="flip-term">${c.term}</div>
+                <div style="color: var(--on-surface-variant); font-size: 0.9rem; margin-top: var(--space-xs);">${c.en}</div>
+              </div>
+              <div class="flip-hint">परिभाषा देखने के लिए क्लिक करें →</div>
+            </div>
+            <div class="flip-face flip-back">
+              <div>
+                <div class="arch-label" style="text-align: left; color: var(--on-primary-container);">${c.term}</div>
+                <p style="font-size: 0.95rem; line-height: 1.55; margin-top: var(--space-xs);">${c.def}</p>
+              </div>
+              <div class="flip-hint">← वापस मोड़ें</div>
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function toggleFlipCard(idx) {
+      const card = document.getElementById(`flip-${idx}`);
+      if (!card) return;
+      const flipped = card.classList.toggle('is-flipped');
+      card.setAttribute('aria-pressed', flipped ? 'true' : 'false');
+    }
+
+    function handleFlipKey(evt, idx) {
+      if (evt.key === 'Enter' || evt.key === ' ') {
+        evt.preventDefault();
+        toggleFlipCard(idx);
+      }
+    }
+
+    function resetAllFlipCards() {
+      document.querySelectorAll('.flip-card').forEach(function (card) {
+        card.classList.remove('is-flipped');
+        card.setAttribute('aria-pressed', 'false');
+      });
+    }
+
+    /* ================= 20-QUESTION QUIZ ================= */
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      if (!container) return;
+
+      let correctCount = 0;
+      let answeredCount = 0;
+
+      const htmlParts = QUIZ_QUESTIONS.map(function (qObj, qIdx) {
+        const chosen = appState.quizAnswers[String(qIdx)];
+        const isAnswered = (chosen !== undefined && chosen !== null);
+        const isCorrect = isAnswered && chosen === qObj.ans;
+
+        if (isAnswered) answeredCount += 1;
+        if (isCorrect) correctCount += 1;
+
+        if (currentQuizFilter === 'wrong' && (!isAnswered || isCorrect)) return '';
+        if (currentQuizFilter === 'unanswered' && isAnswered) return '';
+
+        const optsHtml = qObj.opts.map(function (optText, oIdx) {
+          let cls = 'quiz-opt';
+          if (isAnswered) {
+            if (oIdx === qObj.ans) cls += ' is-correct';
+            else if (oIdx === chosen) cls += ' is-wrong';
+          }
+          return `<button type="button" class="${cls}" ${isAnswered ? 'disabled' : ''} onclick="answerQuiz(${qIdx}, ${oIdx})">${optText}</button>`;
+        }).join('');
+
+        let fbClass = 'quiz-feedback';
+        let fbText = '';
+        if (isAnswered) {
+          fbClass += isCorrect ? ' is-visible is-pass' : ' is-visible is-fail';
+          const prefix = isCorrect ? `सही उत्तर!` : `गलत उत्तर — सही विकल्प "${qObj.opts[qObj.ans]}" है।`;
+          fbText = `<strong>${prefix}</strong> ${qObj.exp}`;
+        }
+
+        return `<div class="quiz-item">
+          <div class="quiz-q">${qObj.q}</div>
+          <div class="quiz-options">${optsHtml}</div>
+          <div class="${fbClass}">${fbText}</div>
+        </div>`;
+      });
+
+      const rendered = htmlParts.filter(Boolean).join('');
+      container.innerHTML = rendered || `<div class="info-panel"><p>इस फ़िल्टर के लिए कोई प्रश्न नहीं है। सभी प्रश्न देखने के लिए 'सभी (20)' चुनें।</p></div>`;
+
+      const scoreEl = document.getElementById('quiz-score-text');
+      if (scoreEl) scoreEl.textContent = `${correctCount} / 20 सही`;
+      const attEl = document.getElementById('quiz-attempted-text');
+      if (attEl) attEl.textContent = `(${answeredCount} उत्तरित)`;
+      const mQuiz = document.getElementById('metric-quiz');
+      if (mQuiz) mQuiz.textContent = `${correctCount} / 20`;
+
+      updateOverallReadiness();
+    }
+
+    function answerQuiz(qIdx, oIdx) {
+      appState.quizAnswers[String(qIdx)] = oIdx;
+      renderQuiz();
+      saveAppState();
+    }
+
+    function filterQuiz(mode) {
+      currentQuizFilter = mode;
+      renderQuiz();
+    }
+
+    function resetQuiz(btn) {
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `पक्का रीसेट करें? (दोबारा क्लिक करें)`;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `क्विज़ रीसेट करें`;
+      appState.quizAnswers = {};
+      currentQuizFilter = `all`;
+      renderQuiz();
+      saveAppState();
+    }
+
+    /* ================= EXAM COUNTDOWN & TRACKER ================= */
+
+    function updateCountdown() {
+      const target = new Date(`2027-02-15T09:00:00`).getTime();
+      const now = Date.now();
+      const diff = Math.max(0, target - now);
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      const dEl = document.getElementById('cd-days'); if (dEl) dEl.textContent = String(days);
+      const hEl = document.getElementById('cd-hours'); if (hEl) hEl.textContent = String(hours).padStart(2, '0');
+      const mEl = document.getElementById('cd-mins'); if (mEl) mEl.textContent = String(mins).padStart(2, '0');
+      const sEl = document.getElementById('cd-secs'); if (sEl) sEl.textContent = String(secs).padStart(2, '0');
+      const topDays = document.getElementById('metric-days');
+      if (topDays) topDays.textContent = `${days} दिन`;
+    }
+
+    function renderTopicTracker() {
+      const checklistEl = document.getElementById('topic-checklist-container');
+      const focusEl = document.getElementById('focus-list-container');
+      if (!checklistEl || !focusEl) return;
+
+      let masteredCount = 0;
+      const weakTopics = [];
+
+      checklistEl.innerHTML = TRACKER_TOPICS.map(function (t) {
+        const checked = !!appState.topicChecks[t.id];
+        const conf = appState.topicConfidence[t.id] || `okay`;
+        if (checked) masteredCount += 1;
+        if (conf === 'weak') weakTopics.push(t);
+
+        return `<div class="topic-row">
+          <label class="topic-check-label">
+            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleTopicCheck('${t.id}', this.checked)">
+            <span>${t.name}</span>
+          </label>
+          <div class="conf-group" role="group" aria-label="${t.name} आत्मविश्वास स्तर">
+            <button type="button" class="conf-btn ${conf === 'weak' ? 'is-weak' : ''}" onclick="setTopicConfidence('${t.id}', 'weak')">कमजोर</button>
+            <button type="button" class="conf-btn ${conf === 'okay' ? 'is-okay' : ''}" onclick="setTopicConfidence('${t.id}', 'okay')">ठीक-ठाक</button>
+            <button type="button" class="conf-btn ${conf === 'strong' ? 'is-strong' : ''}" onclick="setTopicConfidence('${t.id}', 'strong')">मज़बूत</button>
+          </div>
+        </div>`;
+      }).join('');
+
+      const masteryBadge = document.getElementById('tracker-mastery-badge');
+      if (masteryBadge) masteryBadge.textContent = `मास्टरी: ${masteredCount} / ${TRACKER_TOPICS.length} विषय`;
+
+      const weakBadge = document.getElementById('weak-count-badge');
+      if (weakBadge) weakBadge.textContent = `${weakTopics.length} कमजोर`;
+
+      if (weakTopics.length === 0) {
+        focusEl.innerHTML = `<div class="focus-empty">शाबाश! अभी कोई भी विषय 'कमजोर' श्रेणी में नहीं है। किसी विषय का अतिरिक्त अभ्यास करना हो तो उसे 'कमजोर' चुनें।</div>`;
+      } else {
+        focusEl.innerHTML = weakTopics.map(function (wt) {
+          return `<div class="focus-item">
+            <span><strong>प्राथमिकता:</strong> ${wt.name}</span>
+            <a href="${wt.target}" class="nav-pill" style="min-height: 36px;">पुनः पढ़ें →</a>
+          </div>`;
+        }).join('');
+      }
+
+      updateOverallReadiness();
+      renderStudySchedule();
+    }
+
+    function toggleTopicCheck(tid, isChecked) {
+      appState.topicChecks[tid] = isChecked;
+      renderTopicTracker();
+      saveAppState();
+    }
+
+    function setTopicConfidence(tid, level) {
+      appState.topicConfidence[tid] = level;
+      renderTopicTracker();
+      saveAppState();
+    }
+
+    function updateOverallReadiness() {
+      const cScore = (appState.completedConcepts.length / 8) * 40;
+      const checkedTopics = TRACKER_TOPICS.filter(function (t) { return !!appState.topicChecks[t.id]; }).length;
+      const tScore = (checkedTopics / TRACKER_TOPICS.length) * 30;
+      let qRight = 0;
+      QUIZ_QUESTIONS.forEach(function (q, i) {
+        if (appState.quizAnswers[String(i)] === q.ans) qRight += 1;
+      });
+      const qScore = (qRight / QUIZ_QUESTIONS.length) * 30;
+      const totalPct = Math.round(cScore + tScore + qScore);
+
+      const badge = document.getElementById('overall-readiness-badge');
+      if (badge) badge.textContent = `परीक्षा तैयारी: ${totalPct}%`;
+      const tPct = document.getElementById('tracker-overall-pct');
+      if (tPct) tPct.textContent = `${totalPct}%`;
+    }
+
+    /* ================= 72-DAY STUDY SCHEDULE ================= */
+
+    function buildStudyScheduleData() {
+      const startDate = new Date(`2026-12-05T00:00:00`);
+      const endDate = new Date(`2027-02-14T00:00:00`);
+      const monthsHi = [`जन`, `फ़र`, `मार्च`, `अप्रैल`, `मई`, `जून`, `जुल`, `अग`, `सितं`, `अक्टू`, `नवं`, `दिसं`];
+
+      const weakNames = TRACKER_TOPICS
+        .filter(function (t) { return appState.topicConfidence[t.id] === 'weak'; })
+        .map(function (t) { return t.name; });
+
+      const coreCycle = [
+        `अध्याय परिचय + बहिर्जात प्रक्रियाएं (25 मि पठन + 15 मि नोट्स + 10 मि फ्लिप कार्ड)`,
+        `सौर ऊर्जा व गुरुत्वाकर्षण की भूमिका + 2-अंक के प्रश्न (50 मि)`,
+        `अवरोहण (Degradation) + चित्र 1 का अभ्यास (50 मि)`,
+        `आरोहण (Aggradation) + सुंदरवन डेल्टा उदाहरण व अंतर सारणी (50 मि)`,
+        `नग्नीभवन (Denudation = W + E + M) सूत्र व चित्र 2 अभ्यास (50 मि)`,
+        `अपक्षय (Weathering) — भौतिक, रासायनिक व जैविक उदाहरण (50 मि)`,
+        `अपरदन (Erosion) + अपक्षय बनाम अपरदन अंतर लेखन (50 मि)`,
+        `वृहद संचलन (Mass Movement) + भूस्खलन कारण व नोट्स (50 मि)`,
+        `सूत्र कैलकुलेटर प्रयोग + 6 सामान्य गलतियों का सुधार (50 मि)`,
+        `20-प्रश्न वस्तुनिष्ठ क्विज़ अभ्यास व व्याख्या समीक्षा (50 मि)`
+      ];
+
+      const days = [];
+      let cur = new Date(startDate);
+      let dayNum = 1;
+      while (cur <= endDate) {
+        const iso = cur.toISOString().slice(0, 10);
+        const dateLabel = `${cur.getDate()} ${monthsHi[cur.getMonth()]} ${cur.getFullYear()}`;
+        days.push({ iso: iso, dayNum: dayNum, dateLabel: dateLabel });
+        cur.setDate(cur.getDate() + 1);
+        dayNum += 1;
+      }
+
+      const totalDays = days.length;
+      return days.map(function (d, idx) {
+        const isFinal3 = idx >= totalDays - 3;
+        let task = ``;
+        let phase = `mid`;
+        let badge = `50 मिनट`;
+
+        if (isFinal3) {
+          phase = `final3`;
+          const fNum = idx - (totalDays - 3) + 1;
+          badge = `अंतिम 3 दिन: मॉक अभ्यास`;
+          if (fNum === 1) {
+            task = `पूर्ण पुनरावृत्ति दिवस 1: सभी 8 अवधारणाएँ, नग्नीभवन सूत्र व 3 प्रमुख आरेख (चित्र) बिना देखे बनाएं (50 मि)`;
+          } else if (fNum === 2) {
+            task = `पूर्ण पुनरावृत्ति दिवस 2: 20 MCQ पूर्ण मॉक टेस्ट + 2-अंक व 3-अंक के अंतर प्रश्नों का समयबद्ध लेखन अभ्यास (50 मि)`;
+          } else {
+            task = `पूर्ण पुनरावृत्ति दिवस 3 (परीक्षा पूर्व संध्या): केवल फ्लिप कार्ड्स, सामान्य गलतियाँ और त्वरित मॉक पुनरावृत्ति (50 मि)`;
+          }
+        } else if (idx < 14) {
+          phase = `phase1`;
+          task = coreCycle[idx % coreCycle.length];
+        } else {
+          phase = `weakfocus`;
+          if (weakNames.length > 0) {
+            const wTopic = weakNames[idx % weakNames.length];
+            task = `कमजोर विषय फोकस अभ्यास: "${wTopic}" — 25 मि पुनः पठन + 15 मि चित्र/सूत्र + 10 मि MCQ (50 मि)`;
+          } else {
+            task = `गहन पुनरावृत्ति चक्र: ${coreCycle[idx % coreCycle.length]}`;
+          }
+        }
+        return {
+          iso: d.iso,
+          dayNum: d.dayNum,
+          dateLabel: d.dateLabel,
+          task: task,
+          phase: phase,
+          isFinal3: isFinal3,
+          badge: badge
+        };
+      });
+    }
+
+    function filterSchedule(mode, btn) {
+      currentScheduleFilter = mode;
+      const btns = document.querySelectorAll('.schedule-filters .seg-btn');
+      btns.forEach(function (b) { b.classList.remove('is-active'); });
+      if (btn) btn.classList.add('is-active');
+      renderStudySchedule();
+    }
+
+    function renderStudySchedule() {
+      const container = document.getElementById('schedule-list-container');
+      if (!container) return;
+      const allDays = buildStudyScheduleData();
+
+      const doneCount = appState.scheduleDone.length;
+      const doneBadge = document.getElementById('schedule-done-badge');
+      if (doneBadge) doneBadge.textContent = `${doneCount} / ${allDays.length} दिन पूर्ण`;
+
+      const filtered = allDays.filter(function (d) {
+        if (currentScheduleFilter === 'all') return true;
+        if (currentScheduleFilter === 'phase1') return d.phase === 'phase1';
+        if (currentScheduleFilter === 'weakfocus') return d.phase === 'weakfocus';
+        if (currentScheduleFilter === 'final3') return d.isFinal3;
+        return true;
+      });
+
+      container.innerHTML = filtered.map(function (d) {
+        const isDone = appState.scheduleDone.indexOf(d.iso) !== -1;
+        const rowCls = `schedule-row${d.isFinal3 ? ' is-final3' : ''}${isDone ? ' is-done' : ''}`;
+        return `<div class="${rowCls}">
+          <input type="checkbox" aria-label="दिन ${d.dayNum} पूर्ण चिह्नित करें" style="width:20px; height:20px; accent-color: var(--primary); cursor:pointer;" ${isDone ? 'checked' : ''} onchange="toggleScheduleDay('${d.iso}')">
+          <div>
+            <div class="schedule-date">दिन ${d.dayNum} · ${d.dateLabel}</div>
+            <div class="schedule-time">दैनिक समय: 50 मिनट</div>
+          </div>
+          <div>${d.task}</div>
+          <span class="schedule-badge ${d.isFinal3 ? 'badge-terracotta' : 'badge-emerald'}">${d.badge}</span>
+        </div>`;
+      }).join('');
+    }
+
+    function toggleScheduleDay(iso) {
+      const idx = appState.scheduleDone.indexOf(iso);
+      if (idx === -1) appState.scheduleDone.push(iso);
+      else appState.scheduleDone.splice(idx, 1);
+      renderStudySchedule();
+      saveAppState();
+    }
+
+    /* ================= INITIALIZATION ================= */
+
+    async function initApp() {
+      buildAudioPlayer();
+      renderFlipCards();
+      restoreCalcInputs();
+      renderConceptProgress();
+      renderQuiz();
+      renderTopicTracker();
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      await loadAppState();
+
+      restoreCalcInputs();
+      renderConceptProgress();
+      renderQuiz();
+      renderTopicTracker();
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
